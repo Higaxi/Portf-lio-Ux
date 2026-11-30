@@ -109,7 +109,7 @@
 <body>
 <header class="top">
   <a class="marca" href="#" aria-label="Trilhão"><img src="img/brasao-gold.svg" alt=""><span class="nome">Trilhão</span></a>
-  <div class="t"><b>Trilhão · fluxograma do protótipo</b><small>Familhão decupado no visual do Trilhão (cara do SBT) · 28/11/2026</small></div>
+  <div class="t"><b>Trilhão · fluxograma do protótipo</b><small>Familhão decupado no visual do Trilhão (cara do SBT) · 30/11/2026</small></div>
   <nav class="tabs">
     <a href="#testar">Testar</a><a href="#arquitetura">Arquitetura</a><a href="#fluxograma">Fluxograma</a><a href="#trilha">Trilha e personagem</a><a href="#telas">Telas</a><a href="#decupagem">Decupagem</a>
   </nav>
@@ -122,8 +122,9 @@
     <p>Protótipo que pega o produto do Familhão (assinatura, sorteios, pacotes, cupons, Lojão, álbum e missões), veste com a identidade do Trilhão (a marca da Trilha de Prêmios com a cara do SBT: azul, laranja e o arco-íris do logo) e junta duas coisas da Trilha: os <b>social games</b> e a <b>personalização do personagem</b>, ligadas por uma trilha de prêmios com baús. Tudo com dados mocados, sem backend. O protótipo está logo abaixo, para testar.</p>
     <div class="stats">
       <div class="stat"><b class="display">23</b><span>rotas no app</span></div>
-      <div class="stat"><b class="display">12</b><span>módulos</span></div>
-      <div class="stat"><b class="display">11</b><span>jogos (2 valem créditos)</span></div>
+      <div class="stat"><b class="display">16</b><span>módulos</span></div>
+      <div class="stat"><b class="display">23</b><span>conquistas</span></div>
+      <div class="stat"><b class="display">11</b><span>jogos valendo créditos, 1 contra 1</span></div>
       <div class="stat"><b class="display">6×5</b><span>mundos e paradas na trilha</span></div>
       <div class="stat"><b class="display">23</b><span>roupas trancadas em baús</span></div>
     </div>
@@ -132,20 +133,22 @@
   <section id="testar">
     <h2 class="sec display">Teste o protótipo</h2>
     <div class="testar">
-      <div class="celular"><iframe id="app" src="app/home/" title="Protótipo do Trilhão" allow="autoplay; fullscreen"></iframe></div>
+      <div class="celular"><iframe id="app" src="app/" title="Protótipo do Trilhão" allow="autoplay; fullscreen"></iframe></div>
       <div>
         <p class="lead" style="margin-bottom:8px">É o app de verdade, rodando aqui dentro com dados de mentira. O progresso fica salvo neste navegador (cada pessoa tem o seu) e nada é cobrado.</p>
         <div class="botoes">
-          <a class="btn p" href="app/home/" target="_blank" rel="noopener">Abrir em tela cheia</a>
+          <a class="btn p" href="app/" target="_blank" rel="noopener">Abrir em tela cheia</a>
           <button class="btn s" type="button" id="zerar">Começar do zero</button>
         </div>
         <div class="card">
           <h3>Roteiro para testar</h3>
           <ol class="roteiro">
+            <li>O celular abre no <b>site</b>: toque em <b>Assinar</b>, faça o cadastro (código <b>123456</b>), pague o Pix de mentira e veja as boas-vindas. Quem já entrou pode ir direto em <b>Entrar</b>.</li>
             <li><b>Abra o pacote</b> da Home: entram créditos, figuras e números da sorte, e a trilha ganha XP.</li>
             <li>Na <b>Trilha</b>, troque de mundo pelas setas ou arrastando o mapa, faça o check-in e abra um <b>baú</b>.</li>
             <li>Vista a roupa nova no <b>personagem</b> (as trancadas abrem pelos baús).</li>
-            <li>Em <b>Jogos</b>, aposte no <b>Chute a Gol</b> e saque antes do goleiro pegar; depois pegue a moeda na <b>Raspadinha</b>.</li>
+            <li>Em <b>Jogos</b>, aposte os seus créditos no Poker, na Roleta ou no <b>Chute a Gol</b>; depois pegue a moeda na <b>Raspadinha</b>.</li>
+            <li>Toque no <b>rosto do personagem</b> no topo para editar e veja as <b>Conquistas</b> no menu.</li>
             <li>Troque créditos no <b>Lojão</b>, resgate um <b>cupom</b> e responda uma <b>missão</b>.</li>
             <li>No menu, abra o <b>Manual da marca</b> para ver cores, fontes e ícones.</li>
           </ol>
@@ -264,17 +267,20 @@
 <script>
 const T = (f) => "telas/" + f;
 const MOD = [
+  { id: "m-entrada", t: "Entrada", s: "site, login, cadastro e primeiro acesso", c: "#ff6400", lanes: [["Antes do login", [["site.jpg", "Site de entrada", "banners, prêmios, planos, app"], ["entrar.jpg", "Entrar", "celular ou CPF + código por SMS"], ["cadastro-1.jpg", "Cadastro", "5 passos com progresso"], ["cadastro-plano.jpg", "Plano e extras", "R$ 20 + extras de R$ 20"], ["cadastro-pix.jpg", "Pagamento", "Pix com QR ou cartão"]]], ["Primeiro acesso", [["boas-vindas-personagem.jpg", "Boas-vindas", "pacote, trilha, personagem e app"], ["popup-endereco.jpg", "Aviso de endereço", "uma vez, na Home"]]]], note: "No protótipo o código do SMS é <b>123456</b>. Pagamento simulado." },
+  { id: "m-app", t: "Baixar o app", s: "celular e PC", c: "#00a21b", lanes: [["Convites", [["home.jpg", "Faixa no topo", "em todas as telas, no celular"], ["boas-vindas-app.jpg", "Primeiro acesso", "botão da loja ou QR e SMS"], ["pc-convite.jpg", "No PC", "QR e Enviar o link por SMS ao lado do app", true]]]], note: "No PC o link da Google Play vai para o celular do cadastro por SMS, ou pelo QR code." },
   { id: "m-casca", t: "Casca do app", s: "aparece em toda tela", c: "#1d1b26", lanes: [["Navegação", [["home.jpg", "Cabeçalho", "montanha com o nome Trilhão, créditos e sino"], ["social-games.jpg", "Barra de baixo", "Início · Trilha · Jogos · Lojão · Mais"]]]], note: "O <b>menu</b> (Mais) leva a Trilha, Personagem, Sorteios, Mais benefícios, Cupons, Lojão, Álbum, Missões, Social Games, Conta, Vale, Indique e Ajuda. O <b>sino</b> abre as notificações." },
   { id: "m-home", t: "Início", s: "o hub", c: "#2b4fa8", lanes: [["Abrir o app", [["home.jpg", "Home", "pacote para abrir, card da trilha, campanhas, recompensas, social games, missões, cupons e livros"]]]], note: "Tudo começa aqui: cada card leva a um módulo." },
   { id: "m-trilha", t: "Sua trilha", s: "mapa, XP e baús", c: "#a8641f", lanes: [["Andar e abrir baús", [["trilha.jpg", "Mapa do mundo", "personagem na última parada alcançada"], ["bau-aberto.jpg", "Baú aberto", "a roupa ganha e Vestir agora"]]]], note: "6 mundos com 5 paradas cada, troca de mundo por setas, pontos ou arrastando. O mapa ocupa a tela toda, sem rolar a página; check-in e baú pronto ficam nos cantos e o como ganhar XP abre num botão." },
-  { id: "m-personagem", t: "Meu personagem", s: "o editor da Trilha", c: "#7a2bd1", lanes: [["Vestir", [["personagem.jpg", "Editor", "corpo, pele, cabelo, barba, olhos, looks"], ["editor-trancadas.jpg", "Roupas trancadas", "cadeado nas peças da trilha"]]]], note: "As 23 roupas do catálogo que saem nos baús ficam trancadas até o baú certo. Quatro peças são livres desde o início." },
-  { id: "m-jogos", t: "Social Games", s: "11 jogos", c: "#0b4fae", lanes: [["Jogar com créditos", [["social-games.jpg", "Lobby", "os que valem créditos primeiro"], ["chute-a-gol-aposta.jpg", "Chute a Gol", "aposta com os créditos do Lojão"], ["chute-a-gol.jpg", "Cobrança", "cada gol sobe o prêmio; Sacar a qualquer hora"], ["raspadinha.jpg", "Raspadinha", "pega a moeda e raspa; 3 iguais pagam"]]], ["Treino", [["jogo-memoria.jpg", "Memória", "modo treino"], ["jogo-sinuca.jpg", "Sinuca", "só na horizontal", true]]]], note: "Chute a Gol (1 jogador, o goleiro fica mais esperto a cada gol) e Raspadinha valem créditos. Sinuca, Dominó, Memória, Poker, Blackjack, Bacará, Bac Bo, Roleta e Jockey Club são treino. Abrir um jogo dá <b>+20 XP</b> na trilha." },
+  { id: "m-personagem", t: "Meu personagem", s: "editar de qualquer tela", c: "#7a2bd1", lanes: [["Personalizar", [["boas-vindas-personagem.jpg", "No primeiro acesso", "editor completo: corpo, pele, olhos, cabelo, barba e roupa"], ["gaveta-personagem.jpg", "Em qualquer tela", "o rosto no topo abre o editor numa gaveta"], ["personagem.jpg", "Guarda-roupa", "peças trancadas e em que parada saem"]]]], note: "Salvar guarda, fechar desfaz. A primeira personalização dá a conquista <b>Estilo próprio</b>." },
+  { id: "m-jogos", t: "Social Games", s: "11 jogos valendo créditos", c: "#0b4fae", lanes: [["Jogar com créditos, 1 contra 1", [["social-games.jpg", "Lobby", "Desafie e leve os créditos"], ["poker.jpg", "Poker", "1V1 e torneio valendo créditos"], ["roleta.jpg", "Roleta", "no visual do Trilhão"], ["jogo-memoria.jpg", "Memória", "contra outro jogador"]]], ["Jogos do Trilhão", [["chute-a-gol-aposta.jpg", "Chute a Gol", "aposta"], ["chute-a-gol.jpg", "Cobrança", "saque antes do goleiro pegar"], ["raspadinha.jpg", "Raspadinha", "pega a moeda e raspa"]]]], note: "Todos os jogos usam os créditos do Lojão: o saldo entra no jogo ao abrir e cada aposta e prêmio voltam para o extrato. O outro jogador é simulado no protótipo. Abrir um jogo dá <b>+20 XP</b>." },
+  { id: "m-conquistas", t: "Conquistas", s: "23 medalhas", c: "#d08a1e", lanes: [["Ganhar e resgatar", [["conquistas.jpg", "Medalhas", "por categoria, com progresso"], ["conquista-detalhe.jpg", "Detalhe", "meta, barra e recompensa"]]]], note: "Aviso <b>Conquista desbloqueada!</b> em qualquer tela. Recompensas em XP ou créditos." },
   { id: "m-sorteios", t: "Sorteios", s: "chances e ganhadores", c: "#1f7a5c", lanes: [["Conferir", [["sorteios.jpg", "Sorteios", "meses, cards, números da sorte, ganhadores e vídeo"]]]], note: "Os números da sorte chegam pelos pacotes e pelos baús da trilha." },
-  { id: "m-beneficios", t: "Mais benefícios", s: "pacotes extras", c: "#b02f6a", lanes: [["Comprar", [["mais-beneficios.jpg", "Pacotes", "7 pacotes de R$ 20, quantidade e total"]]]], note: "Pagamento simulado por Pix (QR de mentira) ou cartão: vira um pacote para abrir e +60 XP por unidade." },
+  { id: "m-beneficios", t: "Mais benefícios", s: "pacotes extras", c: "#b02f6a", lanes: [["Comprar", [["mais-beneficios.jpg", "Pacotes", "7 pacotes de R$ 20, quantidade e total"], ["parceiro.jpg", "Parceiro ativo", "Fluency ativo, acessar e compartilhar"]]]], note: "Pagamento simulado por Pix (QR de mentira) ou cartão: vira um pacote para abrir e +60 XP por unidade." },
   { id: "m-pacote", t: "Pacote de boas notícias", s: "o motor que entrega", c: "#5a3ad1", lanes: [["Abrir", [["pacote.jpg", "Pacotes fechados", "da mensalidade, extra, missão, vale ou trilha"], ["meus-pacotes.jpg", "Meus pacotes", "histórico aberto e fechado"]]]], note: "Abrir um pacote dá +40 XP e entrega números, figuras, créditos e cupom." },
   { id: "m-missoes", t: "Missões", s: "quiz", c: "#c2384f", lanes: [["Cumprir", [["missoes.jpg", "Lista", "pendentes e cumpridas"], ["missao.jpg", "Missão", "recompensa e Fazer a missão"]]]], note: "Respondeu certo: valida, manda a figura num pacote e dá +80 XP." },
   { id: "m-album", t: "Álbum", s: "48 figuras", c: "#2b8a6e", lanes: [["Completar", [["album.jpg", "Álbum", "metas 16, 32 e 48, repetidas e detalhe"]]]], note: "Cada meta dá créditos no Lojão e +100 XP." },
-  { id: "m-lojao", t: "Lojão", s: "troca de créditos", c: "#cb7349", lanes: [["Resgatar", [["lojao.jpg", "Vitrine", "vitrines por marca, viagens e livros"], ["produto.jpg", "Produto", "frete por CEP e Eu quero"], ["pedidos.jpg", "Meus pedidos", "o Fluency mora aqui"]]]], note: "Resgatar um produto dá +30 XP." },
+  { id: "m-lojao", t: "Lojão", s: "troca de créditos", c: "#cb7349", lanes: [["Resgatar", [["lojao.jpg", "Vitrine", "vitrines por marca, viagens e livros"], ["produto.jpg", "Produto", "frete por CEP e Eu quero"], ["pedidos.jpg", "Meus pedidos", "o Fluency mora aqui"], ["extrato.jpg", "Extrato", "recebidos, utilizados e expirados"]]]], note: "Resgatar um produto dá +30 XP." },
   { id: "m-cupons", t: "Cupons", s: "1 por mês", c: "#2b8aa8", lanes: [["Resgatar", [["cupons.jpg", "Vitrine", "disponíveis e resgatados"], ["cupom.jpg", "Cupom", "regras, prazo e resgate com e-mail"]]]], note: "Resgatar o cupom do mês dá +50 XP. O cupom aparece em Resgatados na hora." },
   { id: "m-conta", t: "Conta", s: "pelo menu", c: "#003d98", lanes: [["Sua conta", [["conta.jpg", "Meus Dados", "assinatura, pagamento, e-mail, endereço"], ["historico.jpg", "Histórico", "filtro de meses e comprovante"], ["vale.jpg", "Vale Trilhão", "código TRILHA2026"], ["indique.jpg", "Indique e Ganhe", "+10 créditos"], ["ajuda.jpg", "Dúvidas", "FAQ"]]]], note: "O cancelamento mostra o fluxo inteiro, mas não faz nada de propósito." },
   { id: "m-manual", t: "Manual da marca", s: "pelo menu", c: "#9b00ff", lanes: [["Consultar", [["manual.jpg", "Manual", "marca, cores do SBT, fontes, componentes e ícones"]]]], note: "Traçado dos materiais públicos do SBT (o site e o logo), porque a emissora não publica manual." },
@@ -307,7 +313,7 @@ addEventListener("keydown", (e) => e.key === "Escape" && lb.classList.remove("on
 // Começar do zero: apaga o progresso salvo do protótipo (mesmo site) e recarrega o celular
 document.getElementById("zerar").addEventListener("click", () => {
   for (const k of Object.keys(localStorage)) if (k.startsWith("familhao-trilha") || k.startsWith("tdp.")) localStorage.removeItem(k);
-  document.getElementById("app").src = "app/home/";
+  document.getElementById("app").src = "app/";
 });
 </script>
 </body>
