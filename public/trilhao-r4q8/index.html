@@ -120,6 +120,7 @@
     <span class="eyebrow">Projeto secreto</span>
     <h1><img src="img/brasao-gold.svg" alt=""><span class="nome">Trilhão</span></h1>
     <p>Protótipo que pega o produto do Familhão (assinatura, sorteios, pacotes, cupons, Lojão, álbum e missões), veste com a identidade do Trilhão (a marca da Trilha de Prêmios com a cara do SBT: azul, laranja e o arco-íris do logo) e junta duas coisas da Trilha: os <b>social games</b> e a <b>personalização do personagem</b>, ligadas por uma trilha de prêmios com baús. Tudo com dados mocados, sem backend. O protótipo está logo abaixo, para testar.</p>
+    <div class="botoes" style="position:relative;z-index:1"><button class="btn p" type="button" data-jornada>Fazer a jornada completa</button><a class="btn s" href="#testar">Testar aqui na página</a></div>
     <div class="stats">
       <div class="stat"><b class="display">23</b><span>rotas no app</span></div>
       <div class="stat"><b class="display">16</b><span>módulos</span></div>
@@ -137,7 +138,8 @@
       <div>
         <p class="lead" style="margin-bottom:8px">É o app de verdade, rodando aqui dentro com dados de mentira. O progresso fica salvo neste navegador (cada pessoa tem o seu) e nada é cobrado.</p>
         <div class="botoes">
-          <a class="btn p" href="app/" target="_blank" rel="noopener">Abrir em tela cheia</a>
+          <button class="btn p" type="button" data-jornada>Fazer a jornada completa</button>
+          <a class="btn s" href="app/" target="_blank" rel="noopener">Abrir em tela cheia</a>
           <button class="btn s" type="button" id="zerar">Começar do zero</button>
         </div>
         <div class="card">
@@ -310,11 +312,20 @@ document.addEventListener("click", (e) => {
   if (g) document.getElementById(g.dataset.go)?.scrollIntoView({ behavior: "smooth", block: "start" });
 });
 addEventListener("keydown", (e) => e.key === "Escape" && lb.classList.remove("on"));
-// Começar do zero: apaga o progresso salvo do protótipo (mesmo site) e recarrega o celular
+// Apaga o progresso salvo do protótipo (mesmo site): a próxima abertura é de quem nunca entrou
+const zerar = () => {
+  for (const k of Object.keys(localStorage)) if (k.startsWith("familhao-trilha") || k.startsWith("tdp.") || k.includes("-save:") || k.includes("-arena:")) localStorage.removeItem(k);
+};
 document.getElementById("zerar").addEventListener("click", () => {
-  for (const k of Object.keys(localStorage)) if (k.startsWith("familhao-trilha") || k.startsWith("tdp.")) localStorage.removeItem(k);
+  zerar();
   document.getElementById("app").src = "app/";
 });
+// Jornada completa: do zero, em tela cheia, começando no site de entrada (Assinar → cadastro → boas-vindas → app)
+document.querySelectorAll("[data-jornada]").forEach((b) => b.addEventListener("click", () => {
+  zerar();
+  document.getElementById("app").src = "app/";
+  window.open("app/", "_blank", "noopener");
+}));
 </script>
 </body>
 </html>
