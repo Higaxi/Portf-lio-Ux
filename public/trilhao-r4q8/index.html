@@ -6,7 +6,7 @@
 <meta name="robots" content="noindex, nofollow, noarchive">
 <!-- O Next tira a barra do fim (/trilhao-r4q8): sem a base, img/ e telas/ iriam para a raiz do site -->
 <base href="/trilhao-r4q8/">
-<title>Trilhão · fluxograma do protótipo</title>
+<title>Trilha de Prêmios · fluxograma do protótipo</title>
 <link rel="icon" href="img/brasao-gold.svg">
 <style>
   @font-face { font-family: "Public Sans"; src: url(fontes/PublicSans-Variable.ttf) format("truetype"); font-weight: 100 900; font-display: swap; }
@@ -26,7 +26,7 @@
   .nome { font-family: "Kumbh Sans", sans-serif; font-weight: 900; text-transform: uppercase; letter-spacing: .01em; line-height: 1; background: linear-gradient(180deg,#fff0c2 0%,#fbd38a 35%,#f6b76f 70%,#e3954a 100%); -webkit-background-clip: text; background-clip: text; color: transparent; filter: drop-shadow(0 .06em 0 #7a3814) drop-shadow(0 0 .02em #7a3814); }
   header.top .nome { background-image: linear-gradient(180deg,#f5b94a,#e8963a 45%,#c9621c); filter: none; }
   header.top { position: sticky; top: 0; z-index: 20; display: flex; align-items: center; gap: 16px; padding: 12px 24px; background: rgba(255,255,255,.92); backdrop-filter: blur(14px); border-bottom: 1px solid var(--line); }
-  header.top .marca { display: flex; align-items: center; gap: 6px; text-decoration: none; } header.top .marca img { height: 38px; } header.top .marca .nome { font-size: 24px; }
+  header.top .marca { display: flex; align-items: center; gap: 6px; text-decoration: none; } header.top .marca img { height: 46px; } header.top .marca .nome { font-size: 24px; }
   header.top::after { content: ""; position: absolute; left: 0; right: 0; bottom: -2px; height: 2px; background: var(--arco); opacity: .8; }
   header.top .t { flex: 1; min-width: 0; }
   header.top b { display: block; font-size: 15px; }
@@ -43,7 +43,7 @@
   .hero { --cream: #f5f8fc; --muted: #c4d2e6; --gold-l: #ff9654; color: var(--cream); position: relative; overflow: hidden; border-radius: 26px; border: 1px solid rgba(255,100,0,.25); background: linear-gradient(160deg, var(--panel-l) 0%, var(--panel) 55%, #001e48 100%); padding: 38px 34px 34px; }
   .hero::before { content: ""; position: absolute; left: 0; right: 0; top: 0; height: 6px; background: var(--arco); }
   .hero::after { content: ""; position: absolute; right: -80px; top: -80px; width: 340px; height: 340px; border-radius: 50%; background: radial-gradient(circle, rgba(0,110,255,.35), transparent 65%); }
-  .hero h1 { margin: 6px 0 12px; position: relative; z-index: 1; display: flex; align-items: center; gap: 12px; } .hero h1 img { height: 86px; } .hero h1 .nome { font-size: 64px; }
+  .hero h1 { margin: 6px 0 12px; position: relative; z-index: 1; display: flex; align-items: center; gap: 12px; } .hero h1 img { height: 110px; } .hero h1 .nome { font-size: 64px; }
   .hero .eyebrow { font-size: 12px; font-weight: 700; letter-spacing: .24em; text-transform: uppercase; color: var(--gold-l); position: relative; z-index: 1; }
   .hero p { position: relative; z-index: 1; max-width: 640px; color: var(--muted); font-size: 16px; line-height: 1.55; }
   .stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 12px; margin-top: 22px; position: relative; z-index: 1; }
@@ -109,8 +109,8 @@
 </head>
 <body>
 <header class="top">
-  <a class="marca" href="#" aria-label="Trilhão"><img src="img/brasao-gold.svg" alt=""><span class="nome">Trilhão</span></a>
-  <div class="t"><b>Trilhão · fluxograma do protótipo</b><small>Familhão decupado no visual do Trilhão (cara do SBT) · 30/11/2026</small></div>
+  <a class="marca" href="#" aria-label="Trilha de Prêmios"><img src="img/horizontal-gold.svg" alt="Trilha de Prêmios"></a>
+  <div class="t"><b>Trilha de Prêmios · fluxograma do protótipo</b><small>Familhão decupado no visual da Trilha de Prêmios (cara do SBT) · 30/11/2026</small></div>
   <nav class="tabs">
     <a href="#testar">Testar</a><a href="#arquitetura">Arquitetura</a><a href="#fluxograma">Fluxograma</a><a href="#trilha">Trilha e personagem</a><a href="#telas">Telas</a><a href="#decupagem">Decupagem</a>
   </nav>
@@ -119,8 +119,8 @@
 <main>
   <div class="hero">
     <span class="eyebrow">Projeto secreto</span>
-    <h1><img src="img/brasao-gold.svg" alt=""><span class="nome">Trilhão</span></h1>
-    <p>Protótipo que pega o produto do Familhão (assinatura, sorteios, pacotes, cupons, Lojão, álbum e missões), veste com a identidade do Trilhão (a marca da Trilha de Prêmios com a cara do SBT: azul, laranja e o arco-íris do logo) e junta duas coisas da Trilha: os <b>social games</b> e a <b>personalização do personagem</b>, ligadas por uma trilha de prêmios com baús. Tudo com dados mocados, sem backend. O protótipo está logo abaixo, para testar.</p>
+    <h1><img src="img/horizontal-gold.svg" alt="Trilha de Prêmios"></h1>
+    <p>Protótipo que pega o produto do Familhão (assinatura, sorteios, pacotes, cupons, Lojão, álbum e missões), veste com a identidade da Trilha de Prêmios (o logo original com a cara do SBT: azul, laranja e o arco-íris do logo, em dois tons, claro e escuro) e junta duas coisas da Trilha: os <b>social games</b> e a <b>personalização do personagem</b>, ligadas por uma trilha de prêmios com baús. Tudo com dados mocados, sem backend. O protótipo está logo abaixo, para testar.</p>
     <div class="botoes" style="position:relative;z-index:1"><button class="btn p" type="button" data-jornada>Fazer a jornada completa</button><a class="btn s" href="#testar">Testar aqui na página</a></div>
     <div class="stats">
       <div class="stat"><b class="display">23</b><span>rotas no app</span></div>
@@ -135,7 +135,7 @@
   <section id="testar">
     <h2 class="sec display">Teste o protótipo</h2>
     <div class="testar">
-      <div class="celular"><iframe id="app" src="app/" title="Protótipo do Trilhão" allow="autoplay; fullscreen"></iframe></div>
+      <div class="celular"><iframe id="app" src="app/" title="Protótipo da Trilha de Prêmios" allow="autoplay; fullscreen"></iframe></div>
       <div>
         <p class="lead" style="margin-bottom:8px">É o app de verdade, rodando aqui dentro com dados de mentira. O progresso fica salvo neste navegador (cada pessoa tem o seu) e nada é cobrado.</p>
         <div class="botoes">
@@ -165,7 +165,7 @@
     <h2 class="sec display">Arquitetura</h2>
     <p class="lead">O app como sistema: entrada, módulos abertos pela barra de baixo e pelo menu, os motores que ligam um módulo ao outro e o que sai do app. Clique numa caixa para ir ao fluxo do módulo.</p>
     <div class="card">
-      <svg class="arq" viewBox="0 0 1130 560" role="img" aria-label="Arquitetura do Trilhão">
+      <svg class="arq" viewBox="0 0 1130 560" role="img" aria-label="Arquitetura da Trilha de Prêmios">
         <defs><marker id="aq" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#8fa3c2"/></marker></defs>
         <text class="q" x="10" y="16" style="font-weight:700;fill:#de5000">ENTRADA</text>
         <g data-go="m-casca"><rect class="b" x="330" y="24" width="190" height="46" rx="10"/><text class="t" x="425" y="44" text-anchor="middle">App (sessão mocada)</text><text class="q" x="425" y="60" text-anchor="middle">localStorage, sem login</text></g>
@@ -257,14 +257,14 @@
     <h2 class="sec display">Decupagem</h2>
     <p class="lead">O que veio de onde, e o que ainda precisa virar Trilha.</p>
     <div class="duas">
-      <div class="card"><h3>Já é Trilhão</h3><p style="color:var(--muted);font-size:14px;line-height:1.6;margin:8px 0 0">
-        <span class="pill">Montanha da Trilha com o nome Trilhão</span><span class="pill">Cores e fontes do SBT</span><span class="pill">Ícones novos</span><span class="pill">Manual da marca</span><span class="pill">Layout de desktop no PC</span><span class="pill">10 social games</span><span class="pill">Chute a Gol e Raspadinha com créditos</span><span class="pill">Editor de personagem</span><span class="pill">Mapas e baús</span><span class="pill">Textos sem "Familhão"</span><span class="pill">Vale Trilhão</span><span class="pill">Códigos de cupom</span></p></div>
+      <div class="card"><h3>Já é Trilha de Prêmios</h3><p style="color:var(--muted);font-size:14px;line-height:1.6;margin:8px 0 0">
+        <span class="pill">Logo original da Trilha de Prêmios</span><span class="pill">Tons claro e escuro</span><span class="pill">Cores e fontes do SBT</span><span class="pill">Ícones novos</span><span class="pill">Manual da marca</span><span class="pill">Layout de desktop no PC</span><span class="pill">10 social games</span><span class="pill">Chute a Gol e Raspadinha com créditos</span><span class="pill">Editor de personagem</span><span class="pill">Mapas e baús</span><span class="pill">Textos sem "Familhão"</span><span class="pill">Vale Trilha</span><span class="pill">Códigos de cupom</span></p></div>
       <div class="card"><h3>Ainda é regra do Familhão</h3><p style="color:var(--muted);font-size:14px;line-height:1.6;margin:8px 0 0">
         <span class="pill x">Assinatura de R$ 20 com pacote mensal</span><span class="pill x">Sorteios do milhão pela Loteria Federal</span><span class="pill x">Pacotes de celebridades</span><span class="pill x">Fluency como benefício</span><span class="pill x">1 cupom por mês</span><span class="pill x">Lojão em créditos</span><span class="pill x">Álbum de 48 figuras</span><span class="pill x">Pix de 24 h</span></p></div>
     </div>
   </section>
 </main>
-<footer>Trilhão · protótipo de estudo com dados mocados · página escondida, fora de buscadores</footer>
+<footer>Trilha de Prêmios · protótipo de estudo com dados mocados · página escondida, fora de buscadores</footer>
 <div id="lb"><img alt=""><div></div></div>
 
 <script>
@@ -272,12 +272,12 @@ const T = (f) => "telas/" + f;
 const MOD = [
   { id: "m-entrada", t: "Entrada", s: "site, login, cadastro e primeiro acesso", c: "#ff6400", lanes: [["Antes do login", [["site.jpg", "Site de entrada", "banners, prêmios, planos, app"], ["entrar.jpg", "Entrar", "celular ou CPF + código por SMS"], ["cadastro-1.jpg", "Cadastro", "5 passos com progresso"], ["cadastro-plano.jpg", "Plano e extras", "R$ 20 + extras de R$ 20"], ["cadastro-pix.jpg", "Pagamento", "Pix com QR ou cartão"]]], ["Primeiro acesso", [["boas-vindas-personagem.jpg", "Boas-vindas", "pacote, trilha, personagem e app"], ["popup-endereco.jpg", "Aviso de endereço", "uma vez, na Home"]]]], note: "No protótipo o código do SMS é <b>123456</b>. Pagamento simulado." },
   { id: "m-app", t: "Baixar o app", s: "celular e PC", c: "#00a21b", lanes: [["Convites", [["popup-app.jpg", "Pop-up no celular", "uma vez por visita; leva à Play Store"], ["boas-vindas-app.jpg", "Primeiro acesso", "botão da Play Store"], ["pc-convite.jpg", "Pop-up no PC", "abre a Google Play numa guia nova para mandar ao celular", true], ["pc-pilula.jpg", "Depois de fechar", "botão Baixar o app fica na barra lateral", true]]]], note: "No celular o botão leva direto à Play Store. No PC a Google Play abre numa guia nova: Instalar, escolher o celular e o download vai para ele (ou pelo QR). O pop-up também abre pelo menu." },
-  { id: "m-casca", t: "Casca do app", s: "aparece em toda tela", c: "#1d1b26", lanes: [["Navegação", [["home.jpg", "Cabeçalho", "montanha com o nome Trilhão, créditos e sino"], ["social-games.jpg", "Barra de baixo", "Início · Trilha · Jogos · Lojão · Mais"]]]], note: "O <b>menu</b> (Mais) leva a Trilha, Personagem, Sorteios, Mais benefícios, Cupons, Lojão, Álbum, Missões, Social Games, Conta, Vale, Indique e Ajuda. O <b>sino</b> abre as notificações." },
+  { id: "m-casca", t: "Casca do app", s: "aparece em toda tela", c: "#1d1b26", lanes: [["Navegação", [["home.jpg", "Cabeçalho", "logo da Trilha de Prêmios, créditos e sino; faixa em degradê embaixo"], ["social-games.jpg", "Barra de baixo", "Início · Trilha · Jogos · Lojão · Mais"]]]], note: "O <b>menu</b> (Mais) leva a Trilha, Personagem, Sorteios, Mais benefícios, Cupons, Lojão, Álbum, Missões, Social Games, Conta, Vale, Indique e Ajuda. O <b>sino</b> abre as notificações." },
   { id: "m-pc", t: "O app no PC", s: "layout de desktop", c: "#ff6400", lanes: [["Casca", [["pc-pilula.jpg", "Barra lateral", "menu inteiro, tela atual marcada, Baixar o app e Sair", true], ["pc-notificacoes.jpg", "Gavetas viram janelas", "notificações e editor no centro da tela", true]]], ["Trilha e personagem", [["pc-trilha.jpg", "Mapa e painel", "XP, baús, check-in e Como ganhar XP sempre abertos", true], ["pc-personagem.jpg", "Personagem", "boneco grande e peças em grade", true]]], ["Lojão", [["pc-lojao.jpg", "Vitrines em grade", "categorias numa linha no topo", true], ["pc-produto.jpg", "Produto", "foto ao lado da compra", true], ["pc-extrato.jpg", "Extrato", "movimentações em tabela", true]]], ["Jogos", [["pc-social-games.jpg", "Lobby", "destaque largo e grade com os 10 jogos", true], ["pc-raspadinha.jpg", "Raspadinha", "cartela de um lado, prêmios do outro", true], ["pc-memoria.jpg", "Dentro do jogo", "barra de topo com Sair, nome e saldo", true]]], ["Benefícios e conta", [["pc-album.jpg", "Álbum", "48 figuras em 8 colunas", true], ["pc-conta.jpg", "Meus dados", "duas colunas", true]]]], note: "Com a janela de <b>1024 px ou mais</b> o app inteiro vira desktop: o menu sai da gaveta e vira barra lateral fixa, o conteúdo usa a largura da tela e as gavetas viram janelas. Abaixo disso, volta o layout de celular, sem nenhuma mudança." },
   { id: "m-home", t: "Início", s: "o hub", c: "#2b4fa8", lanes: [["Abrir o app", [["home.jpg", "Home", "pacote para abrir, card da trilha, campanhas, recompensas, social games, missões, cupons e livros"]]]], note: "Tudo começa aqui: cada card leva a um módulo." },
   { id: "m-trilha", t: "Sua trilha", s: "mapa, XP e baús", c: "#a8641f", lanes: [["Andar e abrir baús", [["trilha.jpg", "Mapa do mundo", "personagem na última parada alcançada"], ["bau-aberto.jpg", "Baú aberto", "a roupa ganha e Vestir agora"]]]], note: "6 mundos com 5 paradas cada, troca de mundo por setas, pontos ou arrastando. O mapa ocupa a tela toda, sem rolar a página; check-in e baú pronto ficam nos cantos e o como ganhar XP abre num botão." },
   { id: "m-personagem", t: "Meu personagem", s: "editar de qualquer tela", c: "#7a2bd1", lanes: [["Personalizar", [["boas-vindas-personagem.jpg", "No primeiro acesso", "editor completo: corpo, pele, olhos, cabelo, barba e roupa"], ["gaveta-personagem.jpg", "Em qualquer tela", "o rosto no topo abre o editor numa gaveta"], ["personagem.jpg", "Guarda-roupa", "peças trancadas e em que parada saem"]]]], note: "Salvar guarda, fechar desfaz. A primeira personalização dá a conquista <b>Estilo próprio</b>." },
-  { id: "m-jogos", t: "Social Games", s: "11 jogos valendo créditos", c: "#0b4fae", lanes: [["Jogar com créditos, 1 contra 1", [["social-games.jpg", "Lobby", "Desafie e leve os créditos"], ["poker.jpg", "Poker", "1V1 e torneio valendo créditos"], ["roleta.jpg", "Roleta", "no visual do Trilhão"], ["jogo-memoria.jpg", "Memória", "contra outro jogador"]]], ["Jogos do Trilhão", [["chute-a-gol-aposta.jpg", "Chute a Gol", "aposta"], ["chute-a-gol.jpg", "Cobrança", "saque antes do goleiro pegar"], ["raspadinha.jpg", "Raspadinha", "pega a moeda e raspa"]]]], note: "Todos os jogos usam os créditos do Lojão: o saldo entra no jogo ao abrir e cada aposta e prêmio voltam para o extrato. O outro jogador é simulado no protótipo. Abrir um jogo dá <b>+20 XP</b>." },
+  { id: "m-jogos", t: "Social Games", s: "11 jogos valendo créditos", c: "#0b4fae", lanes: [["Jogar com créditos, 1 contra 1", [["social-games.jpg", "Lobby", "Desafie e leve os créditos"], ["poker.jpg", "Poker", "1V1 e torneio valendo créditos"], ["roleta.jpg", "Roleta", "no visual da Trilha de Prêmios"], ["jogo-memoria.jpg", "Memória", "contra outro jogador"]]], ["Jogos da Trilha de Prêmios", [["chute-a-gol-aposta.jpg", "Chute a Gol", "aposta"], ["chute-a-gol.jpg", "Cobrança", "saque antes do goleiro pegar"], ["raspadinha.jpg", "Raspadinha", "pega a moeda e raspa"]]]], note: "Todos os jogos usam os créditos do Lojão: o saldo entra no jogo ao abrir e cada aposta e prêmio voltam para o extrato. O outro jogador é simulado no protótipo. Abrir um jogo dá <b>+20 XP</b>." },
   { id: "m-conquistas", t: "Conquistas", s: "23 medalhas", c: "#d08a1e", lanes: [["Ganhar e resgatar", [["conquistas.jpg", "Medalhas", "por categoria, com progresso"], ["conquista-detalhe.jpg", "Detalhe", "meta, barra e recompensa"]]]], note: "Aviso <b>Conquista desbloqueada!</b> em qualquer tela. Recompensas em XP ou créditos." },
   { id: "m-sorteios", t: "Sorteios", s: "chances e ganhadores", c: "#1f7a5c", lanes: [["Conferir", [["sorteios.jpg", "Sorteios", "meses, cards, números da sorte, ganhadores e vídeo"]]]], note: "Os números da sorte chegam pelos pacotes e pelos baús da trilha." },
   { id: "m-beneficios", t: "Mais benefícios", s: "pacotes extras", c: "#b02f6a", lanes: [["Comprar", [["mais-beneficios.jpg", "Pacotes", "7 pacotes de R$ 20, quantidade e total"], ["parceiro.jpg", "Parceiro ativo", "Fluency ativo, acessar e compartilhar"]]]], note: "Pagamento simulado por Pix (QR de mentira) ou cartão: vira um pacote para abrir e +60 XP por unidade." },
@@ -286,7 +286,7 @@ const MOD = [
   { id: "m-album", t: "Álbum", s: "48 figuras", c: "#2b8a6e", lanes: [["Completar", [["album.jpg", "Álbum", "metas 16, 32 e 48, repetidas e detalhe"]]]], note: "Cada meta dá créditos no Lojão e +100 XP." },
   { id: "m-lojao", t: "Lojão", s: "troca de créditos", c: "#cb7349", lanes: [["Resgatar", [["lojao.jpg", "Vitrine", "vitrines por marca, viagens e livros"], ["produto.jpg", "Produto", "frete por CEP e Eu quero"], ["pedidos.jpg", "Meus pedidos", "o Fluency mora aqui"], ["extrato.jpg", "Extrato", "recebidos, utilizados e expirados"]]]], note: "Resgatar um produto dá +30 XP." },
   { id: "m-cupons", t: "Cupons", s: "1 por mês", c: "#2b8aa8", lanes: [["Resgatar", [["cupons.jpg", "Vitrine", "disponíveis e resgatados"], ["cupom.jpg", "Cupom", "regras, prazo e resgate com e-mail"]]]], note: "Resgatar o cupom do mês dá +50 XP. O cupom aparece em Resgatados na hora." },
-  { id: "m-conta", t: "Conta", s: "pelo menu", c: "#003d98", lanes: [["Sua conta", [["conta.jpg", "Meus Dados", "assinatura, pagamento, e-mail, endereço"], ["historico.jpg", "Histórico", "filtro de meses e comprovante"], ["vale.jpg", "Vale Trilhão", "código TRILHA2026"], ["indique.jpg", "Indique e Ganhe", "+10 créditos"], ["ajuda.jpg", "Dúvidas", "FAQ"]]]], note: "O cancelamento mostra o fluxo inteiro, mas não faz nada de propósito." },
+  { id: "m-conta", t: "Conta", s: "pelo menu", c: "#003d98", lanes: [["Sua conta", [["conta.jpg", "Meus Dados", "assinatura, pagamento, e-mail, endereço"], ["historico.jpg", "Histórico", "filtro de meses e comprovante"], ["vale.jpg", "Vale Trilha", "código TRILHA2026"], ["indique.jpg", "Indique e Ganhe", "+10 créditos"], ["ajuda.jpg", "Dúvidas", "FAQ"]]]], note: "O cancelamento mostra o fluxo inteiro, mas não faz nada de propósito." },
   { id: "m-manual", t: "Manual da marca", s: "pelo menu", c: "#9b00ff", lanes: [["Consultar", [["manual.jpg", "Manual", "marca, cores do SBT, fontes, componentes e ícones"]]]], note: "Traçado dos materiais públicos do SBT (o site e o logo), porque a emissora não publica manual." },
 ];
 const XP = [["Abrir um pacote de boas notícias", 40], ["Cumprir uma missão", 80], ["Resgatar o cupom do mês", 50], ["Comprar um pacote extra (por unidade)", 60], ["Resgatar um produto no Lojão", 30], ["Bater uma meta do álbum", 100], ["Jogar uma partida nos Social Games", 20], ["Fazer o check-in do dia", 15]];
