@@ -1,0 +1,602 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex, nofollow">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mock · Home mobile · Trilha de Prêmios</title>
+<style>
+  :root{
+    --azul-1:#13306a; --azul-2:#0c1f4a; --azul-3:#07122f;
+    --azul-grad:linear-gradient(165deg,var(--azul-1) 0%,var(--azul-2) 55%,var(--azul-3) 100%);
+    --bege:#fbf7ee; --bege-card:#fffaf3; --bege-borda:#f3e4d3; --pessego:#fee3cf;
+    --laranja:#f26a12; --laranja-2:#e04d00;
+    --texto:#1d2340; --texto-2:#6b6f80;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{background:#d9d4cb;font-family:"Instrument Sans",system-ui,-apple-system,"Segoe UI",sans-serif;color:var(--texto);display:flex;justify-content:center}
+  .app{width:100%;max-width:420px;min-height:100vh;background:var(--bege);position:relative;padding-bottom:96px}
+  img{display:block}
+
+  /* Header separado */
+  .header{position:sticky;top:0;z-index:5;background:var(--azul-grad);border-radius:0 0 15px 15px;
+    padding:12px 16px 14px;display:grid;grid-template-columns:48px 1fr 48px;align-items:center;box-shadow:0 6px 18px rgba(7,18,47,.25)}
+  .avatar{width:44px;height:44px;border-radius:50%;background:radial-gradient(circle at 50% 35%,#f4c9a0 0 32%,#6b3e22 33% 48%,#2f6fd6 49%);border:2px solid #e9b44c}
+  .logo{justify-self:center;height:45px;max-width:100%}
+  .sino{justify-self:end;width:42px;height:42px;border-radius:50%;background:rgba(255,255,255,.1);display:grid;place-items:center;position:relative}
+  .sino svg{width:20px;height:20px;stroke:#fff}
+  .sino b{position:absolute;top:-2px;right:-2px;background:#e8322b;color:#fff;font-size:11px;min-width:18px;height:18px;border-radius:9px;display:grid;place-items:center;border:2px solid var(--azul-2)}
+
+  .conteudo{padding:16px}
+
+  /* Stories */
+  .stories{display:flex;gap:12px;overflow-x:auto;padding:2px 0 4px;scrollbar-width:none}
+  .stories::-webkit-scrollbar{display:none}
+  .story{flex:0 0 auto;width:70px;text-align:center;font-size:12px;font-weight:600}
+  .story .anel{width:66px;height:66px;border-radius:50%;padding:3px;margin:0 auto 6px;background:conic-gradient(#f26a12,#f7b733,#8a5cf6,#2f6fd6,#f26a12)}
+  .story img{width:100%;height:100%;border-radius:50%;object-fit:cover;border:3px solid var(--bege);background:var(--azul-2)}
+
+  /* Botões principais */
+  .cartao{background:var(--bege-card);border:1px solid var(--bege-borda);border-radius:16px;padding:12px 14px;display:flex;align-items:center;gap:12px;margin-top:12px}
+  .cartao .ic{width:40px;height:40px;border-radius:12px;display:grid;place-items:center;flex:0 0 auto}
+  .cartao .ic img{width:30px;height:30px}
+  .cartao p{flex:1;font-size:14px;line-height:1.25;font-weight:600}
+  .cartao small{display:block;font-weight:400;color:var(--texto-2);font-size:12.5px;margin-top:2px}
+  .cta{background:linear-gradient(180deg,var(--laranja),var(--laranja-2));color:#fff;border:0;border-radius:12px;padding:11px 18px;font:700 14px inherit;font-family:inherit;box-shadow:0 4px 10px rgba(224,77,0,.3);white-space:nowrap}
+  .seta{color:var(--laranja);font-size:22px;font-weight:700}
+
+  /* Carrossel */
+  .carrossel{margin-top:16px}
+  .slides{display:flex;gap:10px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;border-radius:16px}
+  .slides::-webkit-scrollbar{display:none}
+  .slide{flex:0 0 100%;scroll-snap-align:start;height:180px;border-radius:16px;position:relative;overflow:hidden;color:#fff;padding:16px;display:flex;flex-direction:column;justify-content:flex-end}
+  .slide img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:0}
+  .slide::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(7,18,47,.88) 0%,rgba(7,18,47,.35) 70%,transparent);z-index:1}
+  .slide *{position:relative;z-index:2}
+  .slide .tag{font-size:11px;letter-spacing:.08em;font-weight:700;color:#f7b733;text-transform:uppercase}
+  .slide h3{font-size:19px;line-height:1.15;margin:4px 0 8px;max-width:70%}
+  .slide .mini{align-self:flex-start;background:#fff;color:var(--laranja-2);border-radius:10px;padding:6px 12px;font-size:12.5px;font-weight:700}
+  .pontos{display:flex;justify-content:center;gap:6px;margin-top:8px}
+  .pontos i{width:6px;height:6px;border-radius:3px;background:#d8cbbb;transition:.3s}
+  .pontos i.on{width:18px;background:var(--laranja)}
+
+  /* Seções */
+  .secao{margin-top:24px}
+  .titulo{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px}
+  .titulo h2{font-size:19px}
+  .link{border:1.5px solid var(--laranja);color:var(--laranja-2);border-radius:20px;padding:6px 14px;font-size:13px;font-weight:600;background:transparent}
+
+  .grade{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+  .rec{background:var(--bege-card);border:1px solid var(--bege-borda);border-radius:16px;padding:14px;min-height:112px;position:relative;overflow:hidden}
+  .rec.ouro{background:linear-gradient(160deg,#ffd76a,#f7b733);border-color:#f2c048}
+  .rec img{position:absolute;top:10px;right:10px;width:36px;height:36px}
+  .rec.ouro img{width:60px;height:60px;top:-6px;right:-6px}
+  .rec strong{display:block;font-size:30px;margin-top:22px}
+  .rec span{font-size:12.5px;color:#4a4e60}
+  .rec .selo{display:inline-block;background:#c47b3a;color:#fff;font-size:10.5px;border-radius:6px;padding:1px 6px;margin-left:4px;font-weight:700}
+
+  /* 4 botões: base comum */
+  .selo{display:inline-block;background:#c47b3a;color:#fff;font-size:11px;font-style:normal;border-radius:6px;padding:2px 7px;font-weight:700;vertical-align:middle}
+  .fmt{display:none}
+  .fmt.ativo{display:grid}
+  .fmt a{cursor:pointer;color:inherit;text-decoration:none;-webkit-tap-highlight-color:transparent;transition:transform .12s}
+  .fmt a:active{transform:scale(.97)}
+  .bic{display:grid;place-items:center;border-radius:14px;background:var(--pessego);flex:0 0 auto}
+  .bic.ouro{background:linear-gradient(160deg,#ffe08a,#f7b733)}
+  .bic img{width:70%;height:70%;object-fit:contain}
+  .bic img.capa{width:100%;height:100%;object-fit:cover;border-radius:14px}
+
+  /* A · cartões de ação */
+  .fmt-a{grid-template-columns:1fr 1fr;gap:10px}
+  .ba{background:var(--bege-card);border:1px solid var(--bege-borda);border-radius:18px;padding:14px;display:flex;flex-direction:column;gap:2px;min-height:150px}
+  .ba.ouro{background:linear-gradient(160deg,#ffe7a3,#f9c64f);border-color:#f2c048}
+  .ba .bic{width:44px;height:44px;margin-bottom:8px}
+  .ba.ouro .bic{background:rgba(255,255,255,.55)}
+  .ba strong{font-size:28px;line-height:1.1}
+  .ba .rot{font-size:14px;color:#4a4e60}
+  .ba .acao{margin-top:auto;padding-top:10px;font-size:14px;font-weight:700;color:var(--laranja-2)}
+
+  /* B · lista em linhas */
+  .fmt-b{background:var(--bege-card);border:1px solid var(--bege-borda);border-radius:18px;overflow:hidden}
+  .bb{display:flex;align-items:center;gap:14px;padding:12px 14px;min-height:68px;border-top:1px solid var(--bege-borda)}
+  .bb:first-child{border-top:0}
+  .bb .bic{width:46px;height:46px}
+  .bb .bt{flex:1;display:flex;flex-direction:column}
+  .bb .rot{font-size:13.5px;color:var(--texto-2)}
+  .bb strong{font-size:19px}
+  .bb .chev{font-size:26px;color:var(--laranja);font-weight:700}
+
+  /* C · atalhos em linha */
+  .fmt-c{grid-template-columns:repeat(4,1fr);gap:8px}
+  .bc{background:var(--bege-card);border:1px solid var(--bege-borda);border-radius:16px;padding:12px 4px;text-align:center;display:flex;flex-direction:column;align-items:center;gap:2px}
+  .bc .bic{width:48px;height:48px;margin-bottom:6px}
+  .bc strong{font-size:17px}
+  .bc .rot{font-size:12.5px;color:var(--texto-2);font-weight:600}
+
+  /* D · carteira */
+  .fmt-d{grid-template-columns:repeat(4,1fr);background:var(--azul-grad);border-radius:20px;padding:16px 6px 0;color:#fff;box-shadow:0 8px 20px rgba(7,18,47,.22)}
+  .bd{display:flex;flex-direction:column;align-items:center;gap:2px;padding:4px 2px 14px;border-left:1px solid rgba(255,255,255,.12)}
+  .bd:first-child{border-left:0}
+  .bd img{width:42px;height:42px;object-fit:contain;margin-bottom:6px}
+  .bd img.capa{object-fit:cover;border-radius:12px}
+  .bd strong{font-size:19px}
+  .bd span{font-size:12.5px;color:#c3cbe6;font-weight:600}
+  .bd-rodape{grid-column:1/-1;text-align:center;font-size:12.5px;color:#aab4d4;padding:11px;border-top:1px solid rgba(255,255,255,.12)}
+  .bd-rodape b{color:#f7b733}
+
+  /* E · coloridos por tema */
+  .fmt-e{grid-template-columns:1fr 1fr;gap:10px}
+  .be{display:flex;align-items:center;gap:10px;border-radius:18px;padding:12px;min-height:76px;border:1px solid transparent}
+  .be .bic{width:46px;height:46px;background:rgba(255,255,255,.7)}
+  .be strong{display:block;font-size:21px;line-height:1.1}
+  .be small{font-size:12.5px;color:#4a4e60;line-height:1.2;display:block}
+  .e-ouro{background:#ffefc4;border-color:#f6d77e}
+  .e-laranja{background:#ffe3cf;border-color:#f8c19b}
+  .e-roxo{background:#ece5ff;border-color:#cfc0fa}
+  .e-verde{background:#ddf3e5;border-color:#a9dcbc}
+
+  /* F · destaque + 3 atalhos */
+  .fmt-f{gap:10px}
+  .bf-destaque{display:flex;align-items:center;gap:12px;background:linear-gradient(120deg,#ffe7a3,#f9c64f);border:1px solid #f2c048;border-radius:18px;padding:12px 14px}
+  .bf-destaque img{width:52px;height:52px}
+  .bf-txt{flex:1}
+  .bf-txt small{display:block;font-size:12px;color:#6a5420;font-weight:600}
+  .bf-txt strong{font-size:18px}
+  .bf-btn{background:var(--texto);color:#fff;border-radius:12px;padding:10px 14px;font-size:14px;font-weight:700}
+  .bf-linha{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+  .bf{background:var(--bege-card);border:1px solid var(--bege-borda);border-radius:16px;padding:12px 6px;display:flex;flex-direction:column;align-items:center;gap:2px;text-align:center}
+  .bf .bic{width:44px;height:44px;margin-bottom:6px}
+  .bf strong{font-size:18px}
+  .bf span{font-size:12.5px;color:var(--texto-2);font-weight:600}
+
+  /* G · botões 3D de jogo */
+  .fmt-g{grid-template-columns:1fr 1fr;gap:12px 10px;padding-bottom:6px}
+  .bg{display:flex;align-items:center;gap:10px;border-radius:18px;padding:12px;min-height:72px;color:#fff;position:relative;
+      box-shadow:0 6px 0 var(--sombra),0 10px 16px rgba(0,0,0,.18);transition:transform .08s,box-shadow .08s}
+  .bg:active{transform:translateY(5px)!important;box-shadow:0 1px 0 var(--sombra),0 3px 6px rgba(0,0,0,.15)}
+  .bg::before{content:"";position:absolute;inset:3px 3px auto 3px;height:45%;border-radius:15px 15px 30px 30px;background:linear-gradient(180deg,rgba(255,255,255,.28),rgba(255,255,255,0));pointer-events:none}
+  .bg img{width:42px;height:42px;object-fit:contain;flex:0 0 auto;filter:drop-shadow(0 2px 2px rgba(0,0,0,.25))}
+  .bg img.capa{object-fit:cover;border-radius:10px;border:2px solid rgba(255,255,255,.6)}
+  .bg strong{display:block;font-size:18px;line-height:1.1;text-shadow:0 1px 1px rgba(0,0,0,.2)}
+  .bg small{font-size:12.5px;opacity:.92;font-weight:600}
+  .g-ouro{background:linear-gradient(180deg,#ffcf4a,#f2a91c);--sombra:#b97a0c;color:#3b2800}
+  .g-ouro strong{text-shadow:none}
+  .g-laranja{background:linear-gradient(180deg,#ff8a3d,#e85a0c);--sombra:#a83a00}
+  .g-azul{background:linear-gradient(180deg,#2f5bc4,#173a8f);--sombra:#0b1f55}
+  .g-verde{background:linear-gradient(180deg,#34b36b,#1d8a4b);--sombra:#0f5b2f}
+
+  /* H · pílulas largura toda */
+  .fmt-h{gap:10px}
+  .bh{display:flex;align-items:center;gap:12px;border-radius:999px;padding:8px 18px 8px 8px;min-height:60px;color:#fff;box-shadow:0 4px 0 var(--sombra),0 8px 14px rgba(0,0,0,.15);transition:transform .08s,box-shadow .08s}
+  .bh:active{transform:translateY(3px)!important;box-shadow:0 1px 0 var(--sombra)}
+  .bh img{width:44px;height:44px;border-radius:50%;background:rgba(255,255,255,.25);padding:5px;object-fit:contain}
+  .bh img.capa{padding:0;object-fit:cover}
+  .bh-t{flex:1;font-size:16px;font-weight:700}
+  .bh-v{background:rgba(255,255,255,.22);border-radius:999px;padding:4px 12px;font-size:14px;font-weight:700}
+  .bh-s{font-size:24px;font-weight:700;line-height:1}
+  .h-ouro{background:linear-gradient(180deg,#ffcf4a,#f2a91c);--sombra:#b97a0c;color:#3b2800}
+  .h-laranja{background:linear-gradient(180deg,#ff8a3d,#e85a0c);--sombra:#a83a00}
+  .h-azul{background:linear-gradient(180deg,#2f5bc4,#173a8f);--sombra:#0b1f55}
+  .h-verde{background:linear-gradient(180deg,#34b36b,#1d8a4b);--sombra:#0f5b2f}
+
+  /* I · cartão com botão dentro */
+  .fmt-i{grid-template-columns:1fr 1fr;gap:10px}
+  .bi{background:var(--bege-card);border:1px solid var(--bege-borda);border-radius:18px;padding:12px;display:flex;flex-direction:column;gap:12px}
+  .bi-topo{display:flex;align-items:center;gap:10px}
+  .bi-topo img{width:40px;height:40px;object-fit:contain}
+  .bi-topo img.capa{object-fit:cover;border-radius:10px}
+  .bi-topo strong{display:block;font-size:20px;line-height:1.1}
+  .bi-topo small{font-size:12px;color:var(--texto-2);line-height:1.2;display:block}
+  .bi-btn{display:block;text-align:center;border-radius:12px;padding:11px 6px;font-size:14.5px;font-weight:700;color:#fff;
+      background:linear-gradient(180deg,#ff8a3d,#e85a0c);box-shadow:0 4px 0 #a83a00;transition:transform .08s,box-shadow .08s}
+  .bi-btn:active{transform:translateY(3px)!important;box-shadow:0 1px 0 #a83a00}
+  .bi-btn.ouro{background:linear-gradient(180deg,#ffcf4a,#f2a91c);box-shadow:0 4px 0 #b97a0c;color:#3b2800}
+  .bi-btn.azul{background:linear-gradient(180deg,#2f5bc4,#173a8f);box-shadow:0 4px 0 #0b1f55}
+  .bi-btn.verde{background:linear-gradient(180deg,#34b36b,#1d8a4b);box-shadow:0 4px 0 #0f5b2f}
+
+  /* ===== Novas sugestões 1 a 4 ===== */
+  .fmt svg{fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+  .ic-ouro{background:#fff1c7;color:#b7790a}
+  .ic-laranja{background:#ffe3cf;color:#d9530a}
+  .ic-azul{background:#dfe7fb;color:#1d3f99}
+  .ic-verde{background:#d9f2e3;color:#1b8048}
+
+  /* 1 · cartões com botão-seta */
+  .fmt-n1{grid-template-columns:1fr 1fr;gap:12px}
+  .n1{position:relative;background:#fff;border-radius:20px;padding:16px;min-height:142px;display:flex;flex-direction:column;
+      box-shadow:0 1px 2px rgba(29,35,64,.06),0 6px 16px rgba(120,84,40,.10);border:1px solid #f1e6d8}
+  .n1-ic{width:48px;height:48px;border-radius:14px;display:grid;place-items:center;margin-bottom:auto}
+  .n1-ic svg{width:26px;height:26px}
+  .n1-seta{position:absolute;top:16px;right:16px;width:36px;height:36px;border-radius:50%;background:var(--laranja);color:#fff;display:grid;place-items:center;box-shadow:0 3px 8px rgba(224,77,0,.35)}
+  .n1-seta svg{width:18px;height:18px;stroke-width:2.6}
+  .n1 strong{font-size:20px;margin-top:14px;line-height:1.15}
+  .n1-acao{font-size:15px;color:#d9530a;font-weight:700;margin-top:2px}
+
+  /* 1B · ícone sólido, seta na cor do tema */
+  .fmt-v1b,.fmt-v1c,.fmt-v1d,.fmt-v1e{grid-template-columns:1fr 1fr;gap:12px}
+  .v1b{border-top:4px solid var(--cor)}
+  .v1b .n1-ic{background:var(--cor);color:#fff;box-shadow:0 4px 10px var(--sombra)}
+  .v1b .n1-seta{background:var(--claro);color:var(--escuro);box-shadow:none}
+  .v1b .n1-acao{color:var(--escuro)}
+  .th-ouro{--cor:#f2a91c;--claro:#fff1c7;--escuro:#9a6400;--sombra:rgba(242,169,28,.35)}
+  .th-laranja{--cor:#ef6a1a;--claro:#ffe3cf;--escuro:#c24808;--sombra:rgba(239,106,26,.35)}
+  .th-azul{--cor:#2a52b8;--claro:#dfe7fb;--escuro:#1d3f99;--sombra:rgba(42,82,184,.35)}
+  .th-verde{--cor:#23995a;--claro:#d9f2e3;--escuro:#17703f;--sombra:rgba(35,153,90,.35)}
+
+  /* 1C · ação e seta no rodapé */
+  .v1c{background:#fff;border-radius:20px;padding:16px 16px 12px;display:flex;flex-direction:column;border:1px solid #f1e6d8;
+       box-shadow:0 1px 2px rgba(29,35,64,.06),0 6px 16px rgba(120,84,40,.10)}
+  .v1c .n1-ic{margin-bottom:12px}
+  .v1c strong{margin-bottom:14px}
+  .v1c small{font-size:13px;color:var(--texto-2);font-weight:600}
+  .v1c strong{font-size:20px;line-height:1.15;white-space:nowrap}
+  .v1c small{white-space:nowrap}
+  .v1c-pe{margin-top:auto;padding-top:10px;border-top:1px solid #f3ebe0;display:flex;align-items:center;justify-content:space-between;font-size:15px;font-weight:700;color:#d9530a}
+  .v1c-pe .n1-seta{position:static;width:34px;height:34px}
+
+  /* 1D · azul-escuro */
+  .fmt a.v1d{color:#fff}
+  .v1d{background:var(--azul-grad);border:0;box-shadow:0 8px 18px rgba(7,18,47,.25)}
+  .v1d .n1-ic{background:rgba(255,255,255,.1);color:#f7b733;border:1px solid rgba(247,183,51,.35)}
+  .v1d .n1-acao{color:#ffb27a}
+
+  /* 1E · com detalhe de informação */
+  .v1e{min-height:168px}
+  .v1e strong{margin-top:12px}
+  .v1e-info{font-size:12.5px;color:var(--texto-2);margin-top:8px;padding-top:8px;border-top:1px dashed #eadccb}
+  .v1e-barra{display:block;height:5px;border-radius:3px;background:#e9edf7;margin-top:8px;overflow:hidden}
+  .v1e-barra i{display:block;height:100%;background:#2a52b8;min-width:6px}
+  .v1e-barra + .v1e-info{border-top:0;padding-top:0;margin-top:4px}
+
+  /* 2 · atalhos de app de banco */
+  .fmt-n2{grid-template-columns:repeat(4,1fr);gap:8px;text-align:center}
+  .n2{display:flex;flex-direction:column;align-items:center;gap:8px;font-size:14px;font-weight:700;line-height:1.2;color:var(--texto)}
+  .n2-q{position:relative;width:72px;height:72px;border-radius:22px;display:grid;place-items:center;
+        box-shadow:inset 0 0 0 1.5px rgba(0,0,0,.05),0 4px 10px rgba(120,84,40,.12)}
+  .n2-q svg{width:32px;height:32px}
+  .n2-q b{position:absolute;top:-8px;right:-10px;background:var(--texto);color:#fff;font-size:12px;border-radius:999px;padding:3px 8px;border:2px solid var(--bege)}
+
+  /* 3 · lista com botão de ação */
+  .fmt-n3{background:#fff;border-radius:20px;border:1px solid #f1e6d8;box-shadow:0 6px 16px rgba(120,84,40,.08);overflow:hidden}
+  .n3{display:flex;align-items:center;gap:14px;padding:14px 16px;border-top:1px solid #f3ebe0}
+  .n3:first-child{border-top:0}
+  .n3-ic{width:48px;height:48px;border-radius:14px;display:grid;place-items:center;flex:0 0 auto}
+  .n3-ic svg{width:24px;height:24px}
+  .n3-t{flex:1;min-width:0}
+  .n3-t strong{display:block;font-size:17px}
+  .n3-t small{display:block;font-size:13.5px;color:var(--texto-2);margin-top:1px}
+  .n3-btn{background:var(--laranja);color:#fff;border-radius:999px;padding:10px 18px;font-size:15px;font-weight:700;min-width:76px;text-align:center;box-shadow:0 3px 8px rgba(224,77,0,.3)}
+
+  /* 4 · ilustração + barra de ação */
+  .fmt-n4{grid-template-columns:1fr 1fr;gap:12px}
+  .n4{position:relative;border-radius:20px;padding:16px 14px 0;display:flex;flex-direction:column;overflow:hidden;min-height:176px;
+      box-shadow:0 6px 16px rgba(120,84,40,.10)}
+  .n4 img{position:absolute;top:10px;right:10px;width:54px;height:54px;object-fit:contain}
+  .n4 img.capa{object-fit:cover;border-radius:14px;width:48px;height:48px;top:14px;right:14px}
+  .n4 strong{font-size:22px;margin-top:52px;line-height:1.1}
+  .n4 small{font-size:13.5px;color:#4a4e60;margin-bottom:12px}
+  .n4-barra{margin:auto -14px 0;padding:12px 14px;display:flex;justify-content:space-between;align-items:center;font-size:15px;font-weight:700;color:#fff}
+  .n4-barra svg{width:18px;height:18px;stroke-width:2.6}
+  .t-ouro{background:#fff4d6}.t-ouro .n4-barra{background:#e9a40f;color:#2f2200}
+  .t-laranja{background:#ffeadb}.t-laranja .n4-barra{background:#e85a0c}
+  .t-azul{background:#e5ecfc}.t-azul .n4-barra{background:#1d3f99}
+  .t-verde{background:#ddf3e5}.t-verde .n4-barra{background:#1b8048}
+
+  /* Chave para comparar formatos (só no mock) */
+  .chave{position:fixed;top:50%;transform:translateY(-50%);left:calc(50% + 214px);z-index:9;display:flex;flex-direction:column;gap:4px;background:#1d2340;padding:6px;border-radius:12px;box-shadow:0 4px 14px rgba(0,0,0,.3)}
+  @media (max-width:520px){.chave{flex-direction:row;left:50%;right:auto;top:auto;bottom:100px;transform:translateX(-50%);opacity:.92}.chave button{width:30px;height:30px}}
+  .chave button{width:34px;height:34px;border-radius:8px;border:0;background:#33395a;color:#fff;font:700 14px inherit;font-family:inherit;cursor:pointer}
+  .chave button.on{background:var(--laranja)}
+
+  /* Suas missões em lista */
+  .trilha-mini{display:flex;align-items:center;gap:10px;font-size:12.5px;color:var(--texto-2);margin-bottom:10px}
+  .trilha-mini img{width:28px;height:28px;border-radius:8px;object-fit:cover}
+  .trilha-mini b{color:var(--texto)}
+  .barra{height:5px;border-radius:3px;background:#efe3d4;overflow:hidden;margin-top:6px}
+  .barra i{display:block;height:100%;background:linear-gradient(90deg,#f7b733,var(--laranja))}
+  .lista{background:var(--bege-card);border:1px solid var(--bege-borda);border-radius:16px;overflow:hidden}
+  .item{display:flex;align-items:center;gap:12px;padding:12px 14px;border-top:1px solid var(--bege-borda)}
+  .item:first-child{border-top:0}
+  .item .cap{width:38px;height:38px;border-radius:10px;object-fit:cover;flex:0 0 auto}
+  .item .txt{flex:1;min-width:0}
+  .item .txt b{display:block;font-size:13.5px;font-weight:600}
+  .item .txt small{display:flex;gap:8px;font-size:11.5px;color:var(--texto-2);margin-top:2px}
+  .item .xp{font-size:11.5px;font-weight:700;color:var(--laranja-2);background:var(--pessego);border-radius:8px;padding:3px 7px;white-space:nowrap}
+  .item .feito{color:#2e9b5b;background:#e3f4e9}
+  .item.destaque{background:#fff4ea}
+  .item .tag-trilha{font-size:10px;font-weight:700;letter-spacing:.06em;color:var(--laranja-2);text-transform:uppercase}
+
+  /* Cartão da trilha com baú (mantido do protótipo) */
+  .trilha-card{background:var(--azul-grad);border-radius:20px;padding:14px;color:#fff}
+  .tc-topo{display:flex;align-items:center;gap:10px}
+  .tc-topo img{width:44px;height:44px;border-radius:10px;object-fit:cover}
+  .tc-mes{display:block;font-size:10.5px;letter-spacing:.12em;text-transform:uppercase;color:#f7b733;font-weight:700}
+  .tc-topo b{font-size:18px}
+  .tc-ver{background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.25);color:#fff;border-radius:20px;padding:7px 12px;font:600 13px inherit;font-family:inherit}
+  .trajeto{position:relative;display:grid;grid-template-columns:repeat(5,1fr);align-items:end;margin:30px 0 14px;text-align:center}
+  .trajeto .linha{position:absolute;left:10%;right:10%;bottom:30px;height:4px;border-radius:2px;background:rgba(255,255,255,.18)}
+  .parada{position:relative;display:flex;flex-direction:column;align-items:center;gap:4px}
+  .parada small{font-size:11px;color:#aab4d4}
+  .parada.atual small{color:#f7b733;font-weight:700}
+  .parada img{width:46px;height:46px}
+  .cad{width:34px;height:34px;border-radius:50%;background:rgba(255,255,255,.1);display:grid;place-items:center;margin-bottom:6px}
+  .cad svg{width:14px;height:14px;fill:none;stroke:#aab4d4;stroke-width:2}
+  .voce{position:absolute;top:-26px;left:0;background:var(--laranja);border-radius:12px;padding:2px 8px 2px 2px;font-size:10px;font-weight:700;display:flex;align-items:center;gap:4px}
+  .voce i{width:16px;height:16px;border-radius:50%;background:radial-gradient(circle at 50% 35%,#f4c9a0 0 32%,#6b3e22 33%)}
+  .pegar{width:100%;display:flex;align-items:center;justify-content:center;gap:12px;border:0;border-radius:16px;padding:10px;background:linear-gradient(90deg,#f79a33,var(--laranja-2));color:#fff;font-family:inherit;text-align:left;margin-bottom:12px;box-shadow:0 4px 12px rgba(224,77,0,.35)}
+  .pegar img{width:38px;height:38px}
+  .pegar b{display:block;font-size:17px}
+  .pegar small{font-size:12.5px;opacity:.9}
+  .trilha-card .lista{color:var(--texto)}
+  .item .barra{margin-top:6px}
+  .proxima{margin-top:24px;opacity:.55;font-size:12px;text-align:center;color:var(--texto-2)}
+
+  /* Footer separado */
+  .footer{position:fixed;bottom:0;left:50%;transform:translateX(-50%);width:100%;max-width:420px;background:var(--azul-grad);border-radius:15px 15px 0 0;
+    display:grid;grid-template-columns:repeat(5,1fr);align-items:end;padding:10px 6px 14px;z-index:5;box-shadow:0 -6px 18px rgba(7,18,47,.25)}
+  .nav{text-align:center;color:#aab4d4;font-size:11.5px;font-weight:600}
+  .nav svg{width:22px;height:22px;stroke:currentColor;fill:none;stroke-width:1.8;margin:0 auto 3px;display:block}
+  .nav.on{color:#fff}
+  .nav.on svg{stroke:var(--laranja)}
+  .centro{position:relative;top:-14px}
+  .centro .bola{width:62px;height:62px;border-radius:50%;margin:0 auto 2px;background:radial-gradient(circle at 50% 40%,#1a3a80,#0a1a40);border:3px solid #f7b733;display:grid;place-items:center;box-shadow:0 4px 12px rgba(0,0,0,.35)}
+  .centro img{width:40px;height:40px}
+  .centro span{color:#fff;font-size:11px;font-weight:700}
+
+  .nota{position:fixed;top:10px;left:10px;background:#1d2340;color:#fff;font-size:11px;padding:6px 10px;border-radius:8px;z-index:9;opacity:.85}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute"><symbol id="i-ticket" viewBox="0 0 24 24"><path d="M3 9a3 3 0 0 0 0 6v3a1 1 0 0 0 1 1h16a1 1 0 0 0 1-1v-3a3 3 0 0 1 0-6V6a1 1 0 0 0-1-1H4a1 1 0 0 0-1 1z"/><path d="M14 5v2M14 11v2M14 17v2"/></symbol><symbol id="i-moeda" viewBox="0 0 24 24"><circle cx="9" cy="9" r="6"/><path d="M15.2 9.3A6 6 0 1 1 9.3 15.2"/><path d="M9 6.5v5M7.5 8h2.5"/></symbol><symbol id="i-trofeu" viewBox="0 0 24 24"><path d="M8 21h8M12 17v4M7 4h10v5a5 5 0 0 1-10 0z"/><path d="M17 5h3v2a3 3 0 0 1-3 3M7 5H4v2a3 3 0 0 0 3 3"/></symbol><symbol id="i-controle" viewBox="0 0 24 24"><path d="M6 11h4M8 9v4M15 12h.01M18 10h.01"/><path d="M17.3 5H6.7a4 4 0 0 0-4 3.6L2 15a3 3 0 0 0 5.4 1.8L9 15h6l1.6 1.8A3 3 0 0 0 22 15l-.7-6.4A4 4 0 0 0 17.3 5z"/></symbol><symbol id="i-seta" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></symbol></svg>
+<div class="app">
+  <header class="header">
+    <div class="avatar" aria-label="Seu personagem"></div>
+    <img class="logo" src="assets/brand/wordmark-gold.svg" alt="Trilha de Prêmios">
+    <div class="sino" aria-label="Notificações">
+      <svg viewBox="0 0 24 24" fill="none" stroke-width="1.8"><path d="M6 8a6 6 0 1 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/></svg>
+      <b>2</b>
+    </div>
+  </header>
+
+  <main class="conteudo">
+    <div class="stories">
+      <div class="story"><div class="anel"><img src="assets/arte/icones/moeda.webp" alt=""></div>R$ de volta</div>
+      <div class="story"><div class="anel"><img src="assets/maps/capa/praia.webp" alt=""></div>Praia do Rio</div>
+      <div class="story"><div class="anel"><img src="assets/covers/loja/viagem-300.webp" alt=""></div>Viagem</div>
+      <div class="story"><div class="anel"><img src="assets/covers/loja/panettone.webp" alt=""></div>Natal</div>
+      <div class="story"><div class="anel"><img src="assets/covers/games/raspadinha.webp" alt=""></div>Raspadinha</div>
+      <div class="story"><div class="anel"><img src="assets/arte/icones/trevo.webp" alt=""></div>R$ 1 milhão</div>
+    </div>
+
+    <!-- Botões principais -->
+    <div class="cartao">
+      <div class="ic" style="background:var(--pessego)"><img src="assets/arte/icones/trevo.webp" alt=""></div>
+      <p>Você quer ter mais chances de ganhar?</p>
+      <button class="cta">Eu quero</button>
+    </div>
+    <!-- Minhas recompensas: 4 botões principais, 3 formatos para comparar -->
+    <section class="secao">
+      <div class="titulo"><h2>Minhas recompensas</h2><button class="link">Ver extrato</button></div>
+
+      <!-- A · Cartões de ação (2x2) -->
+      <div class="fmt fmt-a">
+        <a class="ba ouro"><span class="bic"><img src="assets/arte/icones/trevo.webp" alt=""></span><strong>3</strong><span class="rot">números no sorteio</span><span class="acao">Ver números ›</span></a>
+        <a class="ba"><span class="bic"><img src="assets/arte/icones/moeda.webp" alt=""></span><strong>1000</strong><span class="rot">créditos no Lojão</span><span class="acao">Trocar ›</span></a>
+        <a class="ba"><span class="bic"><img src="assets/arte/icones/estrela.webp" alt=""></span><strong>0 <em class="selo">Bronze</em></strong><span class="rot">XP e nível</span><span class="acao">Meu nível ›</span></a>
+        <a class="ba"><span class="bic"><img src="assets/covers/games/chute-a-gol.webp" alt="" class="capa"></span><strong>11</strong><span class="rot">social games</span><span class="acao">Jogar ›</span></a>
+      </div>
+
+      <!-- B · Lista em linhas -->
+      <div class="fmt fmt-b">
+        <a class="bb"><span class="bic ouro"><img src="assets/arte/icones/trevo.webp" alt=""></span><span class="bt"><span class="rot">Números no sorteio do milhão</span><strong>3 números</strong></span><span class="chev">›</span></a>
+        <a class="bb"><span class="bic"><img src="assets/arte/icones/moeda.webp" alt=""></span><span class="bt"><span class="rot">Créditos para trocar no Lojão</span><strong>1000 créditos</strong></span><span class="chev">›</span></a>
+        <a class="bb"><span class="bic"><img src="assets/arte/icones/estrela.webp" alt=""></span><span class="bt"><span class="rot">Seu nível</span><strong>0 XP · <em class="selo">Bronze</em></strong></span><span class="chev">›</span></a>
+        <a class="bb"><span class="bic"><img src="assets/covers/games/chute-a-gol.webp" alt="" class="capa"></span><span class="bt"><span class="rot">Social games liberados</span><strong>11 jogos</strong></span><span class="chev">›</span></a>
+      </div>
+
+      <!-- C · Atalhos em linha (4 colunas) -->
+      <div class="fmt fmt-c">
+        <a class="bc"><span class="bic ouro"><img src="assets/arte/icones/trevo.webp" alt=""></span><strong>3</strong><span class="rot">Sorteio</span></a>
+        <a class="bc"><span class="bic"><img src="assets/arte/icones/moeda.webp" alt=""></span><strong>1000</strong><span class="rot">Créditos</span></a>
+        <a class="bc"><span class="bic"><img src="assets/arte/icones/estrela.webp" alt=""></span><strong>0 XP</strong><span class="rot">Bronze</span></a>
+        <a class="bc"><span class="bic"><img src="assets/covers/games/chute-a-gol.webp" alt="" class="capa"></span><strong>11</strong><span class="rot">Games</span></a>
+      </div>
+
+      <!-- D · Carteira (painel azul único, 4 colunas) -->
+      <div class="fmt fmt-d">
+        <a class="bd"><img src="assets/arte/icones/trevo.webp" alt=""><strong>3</strong><span>Números</span></a>
+        <a class="bd"><img src="assets/arte/icones/moeda.webp" alt=""><strong>1000</strong><span>Créditos</span></a>
+        <a class="bd"><img src="assets/arte/icones/estrela.webp" alt=""><strong>0 XP</strong><span>Bronze</span></a>
+        <a class="bd"><img src="assets/covers/games/chute-a-gol.webp" alt="" class="capa"><strong>11</strong><span>Games</span></a>
+        <a class="bd-rodape">Toque em um item para abrir · <b>Ver extrato ›</b></a>
+      </div>
+
+      <!-- E · Botões coloridos por tema (2x2 horizontais) -->
+      <div class="fmt fmt-e">
+        <a class="be e-ouro"><span class="bic"><img src="assets/arte/icones/trevo.webp" alt=""></span><span><strong>3</strong><small>números no sorteio</small></span></a>
+        <a class="be e-laranja"><span class="bic"><img src="assets/arte/icones/moeda.webp" alt=""></span><span><strong>1000</strong><small>créditos no Lojão</small></span></a>
+        <a class="be e-roxo"><span class="bic"><img src="assets/arte/icones/estrela.webp" alt=""></span><span><strong>0 XP</strong><small>nível Bronze</small></span></a>
+        <a class="be e-verde"><span class="bic"><img src="assets/covers/games/chute-a-gol.webp" alt="" class="capa"></span><span><strong>11</strong><small>social games</small></span></a>
+      </div>
+
+      <!-- F · Destaque + 3 atalhos -->
+      <div class="fmt fmt-f">
+        <a class="bf-destaque">
+          <img src="assets/arte/icones/trevo.webp" alt="">
+          <span class="bf-txt"><small>Sorteio do milhão · 26/12, 20h</small><strong>Você tem 3 números</strong></span>
+          <span class="bf-btn">Ver ›</span>
+        </a>
+        <div class="bf-linha">
+          <a class="bf"><span class="bic"><img src="assets/arte/icones/moeda.webp" alt=""></span><strong>1000</strong><span>créditos</span></a>
+          <a class="bf"><span class="bic"><img src="assets/arte/icones/estrela.webp" alt=""></span><strong>0 XP</strong><span>Bronze</span></a>
+          <a class="bf"><span class="bic"><img src="assets/covers/games/chute-a-gol.webp" alt="" class="capa"></span><strong>11</strong><span>games</span></a>
+        </div>
+      </div>
+
+      <!-- 1 · Cartões com botão-seta -->
+      <div class="fmt fmt-n1 ativo">
+        <a class="n1"><span class="n1-ic ic-ouro"><svg><use href="#i-ticket"/></svg></span><span class="n1-seta"><svg><use href="#i-seta"/></svg></span><strong>3 números</strong><span class="n1-acao">Ver sorteio</span></a>
+        <a class="n1"><span class="n1-ic ic-laranja"><svg><use href="#i-moeda"/></svg></span><span class="n1-seta"><svg><use href="#i-seta"/></svg></span><strong>1.000 créditos</strong><span class="n1-acao">Trocar no Lojão</span></a>
+        <a class="n1"><span class="n1-ic ic-azul"><svg><use href="#i-trofeu"/></svg></span><span class="n1-seta"><svg><use href="#i-seta"/></svg></span><strong>Bronze</strong><span class="n1-acao">Ver meu nível</span></a>
+        <a class="n1"><span class="n1-ic ic-verde"><svg><use href="#i-controle"/></svg></span><span class="n1-seta"><svg><use href="#i-seta"/></svg></span><strong>11 jogos</strong><span class="n1-acao">Jogar agora</span></a>
+      </div>
+
+      <!-- 1B · Ícone sólido e seta na cor do tema -->
+      <div class="fmt fmt-v1b">
+        <a class="n1 v1b th-ouro"><span class="n1-ic"><svg><use href="#i-ticket"/></svg></span><span class="n1-seta"><svg><use href="#i-seta"/></svg></span><strong>3 números</strong><span class="n1-acao">Ver sorteio</span></a>
+        <a class="n1 v1b th-laranja"><span class="n1-ic"><svg><use href="#i-moeda"/></svg></span><span class="n1-seta"><svg><use href="#i-seta"/></svg></span><strong>1.000 créditos</strong><span class="n1-acao">Trocar no Lojão</span></a>
+        <a class="n1 v1b th-azul"><span class="n1-ic"><svg><use href="#i-trofeu"/></svg></span><span class="n1-seta"><svg><use href="#i-seta"/></svg></span><strong>Bronze</strong><span class="n1-acao">Ver meu nível</span></a>
+        <a class="n1 v1b th-verde"><span class="n1-ic"><svg><use href="#i-controle"/></svg></span><span class="n1-seta"><svg><use href="#i-seta"/></svg></span><strong>11 jogos</strong><span class="n1-acao">Jogar agora</span></a>
+      </div>
+
+      <!-- 1C · Ação e seta juntas no rodapé do cartão -->
+      <div class="fmt fmt-v1c">
+        <a class="v1c"><span class="n1-ic ic-ouro"><svg><use href="#i-ticket"/></svg></span><small>Sorteio do milhão</small><strong>3 números</strong><span class="v1c-pe">Ver sorteio<span class="n1-seta"><svg><use href="#i-seta"/></svg></span></span></a>
+        <a class="v1c"><span class="n1-ic ic-laranja"><svg><use href="#i-moeda"/></svg></span><small>Créditos no Lojão</small><strong>1.000</strong><span class="v1c-pe">Trocar<span class="n1-seta"><svg><use href="#i-seta"/></svg></span></span></a>
+        <a class="v1c"><span class="n1-ic ic-azul"><svg><use href="#i-trofeu"/></svg></span><small>Seu nível</small><strong>Bronze</strong><span class="v1c-pe">Ver nível<span class="n1-seta"><svg><use href="#i-seta"/></svg></span></span></a>
+        <a class="v1c"><span class="n1-ic ic-verde"><svg><use href="#i-controle"/></svg></span><small>Social games</small><strong>11 jogos</strong><span class="v1c-pe">Jogar<span class="n1-seta"><svg><use href="#i-seta"/></svg></span></span></a>
+      </div>
+
+      <!-- 1D · Cartões azul-escuros (mesmo tom do header) -->
+      <div class="fmt fmt-v1d">
+        <a class="n1 v1d"><span class="n1-ic"><svg><use href="#i-ticket"/></svg></span><span class="n1-seta"><svg><use href="#i-seta"/></svg></span><strong>3 números</strong><span class="n1-acao">Ver sorteio</span></a>
+        <a class="n1 v1d"><span class="n1-ic"><svg><use href="#i-moeda"/></svg></span><span class="n1-seta"><svg><use href="#i-seta"/></svg></span><strong>1.000 créditos</strong><span class="n1-acao">Trocar no Lojão</span></a>
+        <a class="n1 v1d"><span class="n1-ic"><svg><use href="#i-trofeu"/></svg></span><span class="n1-seta"><svg><use href="#i-seta"/></svg></span><strong>Bronze</strong><span class="n1-acao">Ver meu nível</span></a>
+        <a class="n1 v1d"><span class="n1-ic"><svg><use href="#i-controle"/></svg></span><span class="n1-seta"><svg><use href="#i-seta"/></svg></span><strong>11 jogos</strong><span class="n1-acao">Jogar agora</span></a>
+      </div>
+
+      <!-- 1E · Com um detalhe de informação em cada cartão -->
+      <div class="fmt fmt-v1e">
+        <a class="n1 v1e"><span class="n1-ic ic-ouro"><svg><use href="#i-ticket"/></svg></span><span class="n1-seta"><svg><use href="#i-seta"/></svg></span><strong>3 números</strong><span class="n1-acao">Ver sorteio</span><span class="v1e-info">Sorteio em 24 dias</span></a>
+        <a class="n1 v1e"><span class="n1-ic ic-laranja"><svg><use href="#i-moeda"/></svg></span><span class="n1-seta"><svg><use href="#i-seta"/></svg></span><strong>1.000 créditos</strong><span class="n1-acao">Trocar no Lojão</span><span class="v1e-info">Dá para 2 prêmios</span></a>
+        <a class="n1 v1e"><span class="n1-ic ic-azul"><svg><use href="#i-trofeu"/></svg></span><span class="n1-seta"><svg><use href="#i-seta"/></svg></span><strong>Bronze</strong><span class="n1-acao">Ver meu nível</span><span class="v1e-barra"><i style="width:8%"></i></span><span class="v1e-info">0 de 100 XP para Prata</span></a>
+        <a class="n1 v1e"><span class="n1-ic ic-verde"><svg><use href="#i-controle"/></svg></span><span class="n1-seta"><svg><use href="#i-seta"/></svg></span><strong>11 jogos</strong><span class="n1-acao">Jogar agora</span><span class="v1e-info">3 jogadas grátis hoje</span></a>
+      </div>
+
+      <!-- 2 · Atalhos de app de banco -->
+      <div class="fmt fmt-n2">
+        <a class="n2"><span class="n2-q ic-ouro"><svg><use href="#i-ticket"/></svg><b>3</b></span><span>Meus<br>números</span></a>
+        <a class="n2"><span class="n2-q ic-laranja"><svg><use href="#i-moeda"/></svg><b>1.000</b></span><span>Trocar<br>créditos</span></a>
+        <a class="n2"><span class="n2-q ic-azul"><svg><use href="#i-trofeu"/></svg><b>Bronze</b></span><span>Meu<br>nível</span></a>
+        <a class="n2"><span class="n2-q ic-verde"><svg><use href="#i-controle"/></svg><b>11</b></span><span>Jogar<br>agora</span></a>
+      </div>
+
+      <!-- 3 · Lista com botão de ação -->
+      <div class="fmt fmt-n3">
+        <div class="n3"><span class="n3-ic ic-ouro"><svg><use href="#i-ticket"/></svg></span><span class="n3-t"><strong>3 números da sorte</strong><small>Sorteio do milhão · 26/12</small></span><a class="n3-btn">Ver</a></div>
+        <div class="n3"><span class="n3-ic ic-laranja"><svg><use href="#i-moeda"/></svg></span><span class="n3-t"><strong>1.000 créditos</strong><small>Para trocar por produtos</small></span><a class="n3-btn">Trocar</a></div>
+        <div class="n3"><span class="n3-ic ic-azul"><svg><use href="#i-trofeu"/></svg></span><span class="n3-t"><strong>Nível Bronze</strong><small>Faltam 100 XP para subir</small></span><a class="n3-btn">Ver</a></div>
+        <div class="n3"><span class="n3-ic ic-verde"><svg><use href="#i-controle"/></svg></span><span class="n3-t"><strong>11 social games</strong><small>Jogue e ganhe XP</small></span><a class="n3-btn">Jogar</a></div>
+      </div>
+
+      <!-- 4 · Botões com ilustração e barra de ação -->
+      <div class="fmt fmt-n4">
+        <a class="n4 t-ouro"><img src="assets/arte/icones/trevo.webp" alt=""><strong>3 números</strong><small>no sorteio do milhão</small><span class="n4-barra">Ver números <svg><use href="#i-seta"/></svg></span></a>
+        <a class="n4 t-laranja"><img src="assets/arte/icones/moeda.webp" alt=""><strong>1.000</strong><small>créditos no Lojão</small><span class="n4-barra">Trocar <svg><use href="#i-seta"/></svg></span></a>
+        <a class="n4 t-azul"><img src="assets/arte/icones/estrela.webp" alt=""><strong>Bronze</strong><small>0 XP neste nível</small><span class="n4-barra">Meu nível <svg><use href="#i-seta"/></svg></span></a>
+        <a class="n4 t-verde"><img src="assets/covers/games/chute-a-gol.webp" alt="" class="capa"><strong>11 jogos</strong><small>social games</small><span class="n4-barra">Jogar <svg><use href="#i-seta"/></svg></span></a>
+      </div>
+
+      <!-- G · Botões 3D de jogo (sólidos, com borda de baixo que afunda no toque) -->
+      <div class="fmt fmt-g">
+        <a class="bg g-ouro"><img src="assets/arte/icones/trevo.webp" alt=""><span><strong>3 números</strong><small>no sorteio</small></span></a>
+        <a class="bg g-laranja"><img src="assets/arte/icones/moeda.webp" alt=""><span><strong>1000</strong><small>créditos</small></span></a>
+        <a class="bg g-azul"><img src="assets/arte/icones/estrela.webp" alt=""><span><strong>0 XP</strong><small>nível Bronze</small></span></a>
+        <a class="bg g-verde"><img src="assets/covers/games/chute-a-gol.webp" alt="" class="capa"><span><strong>11 games</strong><small>jogar agora</small></span></a>
+      </div>
+
+      <!-- H · Botões em pílula, largura toda -->
+      <div class="fmt fmt-h">
+        <a class="bh h-ouro"><img src="assets/arte/icones/trevo.webp" alt=""><span class="bh-t">Meus números</span><span class="bh-v">3</span><span class="bh-s">›</span></a>
+        <a class="bh h-laranja"><img src="assets/arte/icones/moeda.webp" alt=""><span class="bh-t">Trocar créditos</span><span class="bh-v">1000</span><span class="bh-s">›</span></a>
+        <a class="bh h-azul"><img src="assets/arte/icones/estrela.webp" alt=""><span class="bh-t">Meu nível</span><span class="bh-v">Bronze</span><span class="bh-s">›</span></a>
+        <a class="bh h-verde"><img src="assets/covers/games/chute-a-gol.webp" alt="" class="capa"><span class="bh-t">Social games</span><span class="bh-v">11</span><span class="bh-s">›</span></a>
+      </div>
+
+      <!-- I · Cartão com botão de verdade dentro -->
+      <div class="fmt fmt-i">
+        <div class="bi"><div class="bi-topo"><img src="assets/arte/icones/trevo.webp" alt=""><span><strong>3</strong><small>números no sorteio</small></span></div><a class="bi-btn ouro">Ver números</a></div>
+        <div class="bi"><div class="bi-topo"><img src="assets/arte/icones/moeda.webp" alt=""><span><strong>1000</strong><small>créditos no Lojão</small></span></div><a class="bi-btn">Trocar</a></div>
+        <div class="bi"><div class="bi-topo"><img src="assets/arte/icones/estrela.webp" alt=""><span><strong>0 XP</strong><small>nível Bronze</small></span></div><a class="bi-btn azul">Meu nível</a></div>
+        <div class="bi"><div class="bi-topo"><img src="assets/covers/games/chute-a-gol.webp" alt="" class="capa"><span><strong>11</strong><small>social games</small></span></div><a class="bi-btn verde">Jogar</a></div>
+      </div>
+    </section>
+
+    <!-- Banner carrossel -->
+    <div class="carrossel">
+      <div class="slides" id="slides">
+        <div class="slide"><img src="assets/maps/capa/praia.webp" alt=""><span class="tag">Trilha de dezembro</span><h3>Praia do Rio: baú comum a 100 XP</h3><span class="mini">Ver trilha</span></div>
+        <div class="slide"><img src="assets/covers/loja/panettone.webp" alt=""><span class="tag">Lojão de Natal</span><h3>Panettone Kopenhagen por 130 créditos</h3><span class="mini">Trocar agora</span></div>
+        <div class="slide"><img src="assets/covers/games/raspadinha.webp" alt=""><span class="tag">Sorteio · 26/12 às 20h</span><h3>Concorra a R$ 1 milhão</h3><span class="mini">Meus números</span></div>
+      </div>
+      <div class="pontos" id="pontos"><i class="on"></i><i></i><i></i></div>
+    </div>
+
+    <!-- Suas missões -->
+    <section class="secao">
+      <div class="titulo"><h2>Suas missões</h2></div>
+      <div class="trilha-card">
+        <div class="tc-topo">
+          <img src="assets/maps/capa/praia.webp" alt="">
+          <div style="flex:1"><span class="tc-mes">Trilha de dezembro</span><b>Praia do Rio</b></div>
+          <button class="tc-ver">Ver trilha ›</button>
+        </div>
+        <div class="trajeto">
+          <div class="linha"></div>
+          <div class="parada atual"><span class="voce"><i></i>VOCÊ</span><img src="assets/maps/bau-fechado.svg" alt=""><small>Baú comum</small></div>
+          <div class="parada"><span class="cad"><svg viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg></span><small>Parada 2</small></div>
+          <div class="parada"><span class="cad"><svg viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg></span><small>Parada 3</small></div>
+          <div class="parada"><span class="cad"><svg viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg></span><small>Parada 4</small></div>
+          <div class="parada"><span class="cad"><svg viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg></span><small>Parada 5</small></div>
+        </div>
+        <button class="pegar"><img src="assets/maps/bau-fechado.svg" alt=""><span><b>Pegar recompensa</b><small>Baú comum · faltam 100 XP</small></span></button>
+      <div class="lista">
+        <div class="item destaque">
+          <img class="cap" src="assets/covers/games/chute-a-gol.webp" alt="">
+          <div class="txt"><span class="tag-trilha">Missão da trilha agora</span><b>Marque 3 gols no Chute a Gol</b><small><span>0/3 gols</span><span>· Baú: Regata Marinho</span></small>
+            <div class="barra"><i style="width:30%"></i></div></div>
+          <span class="xp">+30 XP</span>
+        </div>
+        <div class="item">
+          <img class="cap" src="assets/covers/games/memoria.webp" alt="">
+          <div class="txt"><b>Vença 1 partida de Memória</b><small><span>0/1 vitória</span><span>· 1 contra 1</span></small></div>
+          <span class="xp">+20 XP</span>
+        </div>
+        <div class="item">
+          <img class="cap" src="assets/covers/loja/viagem-300.webp" alt="">
+          <div class="txt"><b>Troque 1 item no Lojão</b><small><span>0/1 troca</span><span>· a partir de 20 créditos</span></small></div>
+          <span class="xp">+25 XP</span>
+        </div>
+        <div class="item">
+          <img class="cap" src="assets/covers/games/sinuca.webp" alt="">
+          <div class="txt"><b>Jogue 2 partidas de Sinuca</b><small><span>1/2 partidas</span><span>· renova em 05h33</span></small></div>
+          <span class="xp">+15 XP</span>
+        </div>
+      </div>
+      </div>
+    </section>
+
+    <p class="proxima">… depois seguem Pacote extra, Jogue e ganhe mais, Baú da semana, Lojão e benefícios (sem mudanças, só no tom bege)</p>
+  </main>
+
+  <nav class="footer">
+    <div class="nav on"><svg viewBox="0 0 24 24"><path d="M3 10.5 12 3l9 7.5V21h-6v-6H9v6H3z"/></svg>Início</div>
+    <div class="nav"><svg viewBox="0 0 24 24"><path d="M3 21h18M5 21V10l4-3 4 3v11M13 21V6l4-3 4 3v15"/></svg>Trilha</div>
+    <div class="nav centro"><div class="bola"><img src="assets/arte/icones/trevo-nav.webp" alt=""></div><span>24d 10h</span></div>
+    <div class="nav"><svg viewBox="0 0 24 24"><rect x="3" y="8" width="18" height="13" rx="2"/><path d="M12 8v13M3 12h18M12 8S10 3 7.5 4.5 9 8 12 8zm0 0s2-5 4.5-3.5S15 8 12 8z"/></svg>Lojão</div>
+    <div class="nav"><svg viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16"/></svg>Mais</div>
+  </nav>
+</div>
+<div class="chave" title="Formato dos 4 botões (só no mock)"><button class="on" data-f="n1">1</button><button data-f="v1b">1B</button><button data-f="v1c">1C</button><button data-f="v1d">1D</button><button data-f="v1e">1E</button></div>
+<script>
+  document.querySelectorAll('.chave button').forEach(b=>b.onclick=()=>{
+    document.querySelectorAll('.chave button').forEach(x=>x.classList.toggle('on',x===b));
+    document.querySelectorAll('.fmt').forEach(f=>f.classList.toggle('ativo',f.classList.contains('fmt-'+b.dataset.f)));
+  });
+  const q=new URLSearchParams(location.search).get('f');if(q)document.querySelector('.chave [data-f="'+q+'"]')?.click();
+  const s=document.getElementById('slides'),p=[...document.querySelectorAll('#pontos i')];let n=0;
+  s.addEventListener('scroll',()=>{const i=Math.round(s.scrollLeft/s.clientWidth);p.forEach((d,k)=>d.classList.toggle('on',k===i));n=i});
+  setInterval(()=>{n=(n+1)%p.length;s.scrollTo({left:n*(s.clientWidth+10),behavior:'smooth'})},4000);
+</script>
+</body>
+</html>
