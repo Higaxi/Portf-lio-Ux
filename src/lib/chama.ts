@@ -11,12 +11,16 @@ export const CAMINHO_CHAMA = "/wefit-chama-k7x9/";
 export const DESTINO_SECRETO = `${CAMINHO_CHAMA}processo`;
 
 // Trilhão: fluxograma do protótipo do Familhão no visual da Trilha de Prêmios, em public/trilhao-r4q8/
+// propostas da home para o diretor testar (ordem, botões, cores e personagem), em public/trilhao-r4q8/propostas/;
+// vai direto ao index.html para os caminhos relativos dos assets funcionarem
+export const CAMINHO_PROPOSTAS = "/trilhao-r4q8/propostas/index.html";
 export const CAMINHO_TRILHAO = "/trilhao-r4q8/";
 
 // nomes aceitos na caixa "Qual o nome do projeto secreto?" (sem acento, maiúscula ou espaço) e para onde cada um leva
 const PROJETOS_SECRETOS: Record<string, string> = {
   wefit: DESTINO_SECRETO,
   trilhao: CAMINHO_TRILHAO,
+  propostas: CAMINHO_PROPOSTAS,
 };
 
 /** O destino escondido do projeto com esse nome, ou null se o nome não confere. */
