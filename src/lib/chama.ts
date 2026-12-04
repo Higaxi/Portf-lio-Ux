@@ -13,7 +13,7 @@ export const DESTINO_SECRETO = `${CAMINHO_CHAMA}processo`;
 // Trilhão: fluxograma do protótipo do Familhão no visual da Trilha de Prêmios, em public/trilhao-r4q8/
 // propostas da home para o diretor testar (ordem, botões, cores e personagem), em public/trilhao-r4q8/propostas/;
 // vai direto ao index.html para os caminhos relativos dos assets funcionarem
-export const CAMINHO_PROPOSTAS = "/trilhao-r4q8/propostas/index.html";
+export const CAMINHO_PROPOSTAS = "/trilhao-r4q8/app/home/?propostas=1";
 export const CAMINHO_TRILHAO = "/trilhao-r4q8/";
 
 // nomes aceitos na caixa "Qual o nome do projeto secreto?" (sem acento, maiúscula ou espaço) e para onde cada um leva
