@@ -6,7 +6,7 @@
   if (window.__pkKit) return; window.__pkKit = 1;
   const A = '/trilhao-r4q8/propostas/assets/';
   const CHAVE = 'trilha:propostas';
-  const FORMATOS = { n1: '1', v1b: '1B', v1c: '1C', v1d: '1D', v1e: '1E' };
+  const FORMATOS = { n1: '1', v1b: '1B', v1c: '1C', v1d: '1D', v1e: '1E', v1f: '1F' };
   const TEMAS = {
     marinho: ['Marinho', '#13306a', '#0c1f4a', '#07122f', '7,18,47', '#e3e9f8', '#2a5bd7'],
     royal: ['Royal', '#2f62dc', '#1b42ad', '#0f2a77', '12,32,96', '#e1e9ff', '#4a7dff'],
