@@ -85,12 +85,11 @@ html.pk-ref .rb-grade{display:none!important}
 
 /* referência escura: todos os botões na cor do cartão do personagem (a cor do app), menos o dourado */
 html.pk-refesc .pk-b:not(.pk-ouro){background:radial-gradient(120% 90% at 100% 0%,rgba(255,255,255,.10),transparent 55%),var(--barra-grad);color:#fff;border-color:transparent;box-shadow:0 10px 24px -12px rgba(var(--pk-ov),.75)}
-html.pk-refesc .pk-b:not(.pk-ouro) .pk-ic{background:rgba(255,255,255,.12);box-shadow:inset 0 0 0 1px rgba(255,255,255,.16)}
+/* ícones 3D (bordô e dourado) sobre um disco creme, para não sumirem no fundo escuro */
+html.pk-refesc .pk-b:not(.pk-ouro) .pk-ic{background:radial-gradient(circle at 50% 35%,#fffaf2 0%,#fbe9d2 100%);box-shadow:0 0 0 3px rgba(255,255,255,.14),0 6px 14px rgba(0,0,0,.28)}
 html.pk-refesc .pk-b:not(.pk-ouro) .pk-rot{color:rgba(255,255,255,.72)}
 html.pk-refesc .pk-b:not(.pk-ouro) .pk-seta{color:#ffb27a}
 html.pk-refesc .pk-av.retrato .pk-palco{background:radial-gradient(90% 120% at 50% 110%,rgba(255,255,255,.22),transparent 60%),rgba(255,255,255,.08)}
-html.pk-refesc .pk-b.pk-jogos .pk-ic{background:linear-gradient(140deg,#ffc061 0%,#f26a12 55%,#d24a00 100%);box-shadow:0 0 0 3px rgba(255,255,255,.22),0 6px 14px rgba(242,106,18,.55)}
-html.pk-refesc .pk-b.pk-jogos .pk-ic svg{width:26px;height:26px;fill:none;stroke:#fff;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round;filter:drop-shadow(0 1px 1px rgba(0,0,0,.3))}
 html.pk-refesc .pk-av.corpo .pk-chao{background:rgba(255,255,255,.14)}
 
 /* personagem · comum */
@@ -268,7 +267,6 @@ body:has(.pk-pop) .pk-pilula,body:has([role="dialog"]) .pk-pilula{display:none}
 
   const num = (a, d) => { const m = (a?.querySelector('strong')?.textContent || '').match(/[\d.]+/); return m ? m[0] : d; };
   const seta = '<svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg>';
-  const controle = '<svg viewBox="0 0 24 24"><path d="M6 11h4M8 9v4M15 12h.01M18 10h.01"/><path d="M17.3 5H6.7a4 4 0 0 0-4 3.6L2 15a3 3 0 0 0 5.4 1.8L9 15h6l1.6 1.8A3 3 0 0 0 22 15l-.7-6.4A4 4 0 0 0 17.3 5z"/></svg>';
   const lapis = '<svg viewBox="0 0 24 24"><path d="M4 20h4L19 9l-4-4L4 16z"/><path d="M14 6l4 4"/></svg>';
   const brilhos = `<img class="pk-brilho" src="${A}brilho.webp" alt=""><img class="pk-brilho b2" src="${A}brilho.webp" alt="">`;
   // usa o personagem que a pessoa montou no app (o app guarda um PNG dele); sem isso, o padrão
@@ -292,10 +290,7 @@ body:has(.pk-pop) .pk-pilula,body:has([role="dialog"]) .pk-pilula{display:none}
     return card(0, 'pk-ouro', 'trevo.webp', num(a[0], '3'), 'números no sorteio do milhão')
       + card(1, '', 'moeda.webp', num(a[1], '1.000'), 'créditos no Lojão')
       + nivel
-      + (est.estilo === 'refesc'
-        // no fundo escuro a bola 8 some: vira um controle branco num disco laranja
-        ? `<a class="pk-b pk-jogos" data-pk-i="3"><span class="pk-ic">${controle}</span><span class="pk-val">${num(a[3], '11')}</span><span class="pk-rot">jogos</span></a>`
-        : card(3, '', 'bola8.webp', num(a[3], '11'), 'jogos'));
+      + card(3, '', 'bola8.webp', num(a[3], '11'), 'jogos');
   }
   function irPersonagem() {
     const l = document.querySelector('a[href$="/personagem"]');
