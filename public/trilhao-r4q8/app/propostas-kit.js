@@ -22,13 +22,15 @@
   const PERS = { nivel: 'Nível (hoje)', retrato: 'Retrato', corpo: 'Corpo inteiro', vitrine: 'Destaque escuro' };
   const MENUS = { atual: 'Atual', ref: 'Referência' };
   const PRONTAS = [
-    ['Como está hoje', 'para comparar', 'atual.n1.marinho.nivel.atual'],
+    ['Padrão aprovado', 'botões no marinho, menos o dourado, personagem em destaque', 'atual.refesc.marinho.vitrine.atual'],
+    ['Versão anterior', 'os 4 botões brancos, para comparar', 'atual.n1.marinho.nivel.atual'],
     ['Proposta 1 · Marinho', 'banner no topo, botões da referência, personagem em retrato', 'topo.ref.marinho.retrato.ref'],
     ['Proposta 2 · Royal', 'banner no topo, app em azul royal, personagem de corpo inteiro', 'topo.ref.royal.corpo.ref'],
     ['Proposta 3 · Bordô', 'ordem atual, app em bordô, personagem em destaque escuro', 'atual.ref.bordo.vitrine.ref'],
     ['Proposta 4 · Tudo na cor do personagem', 'como a 3, com todos os botões em bordô, menos o dourado', 'atual.refesc.bordo.vitrine.ref'],
   ];
-  const PADRAO = { ordem: 'atual', estilo: 'n1', cor: 'marinho', pers: 'nivel', menu: 'atual' };
+  // padrão aprovado em 06/12: botões da referência, todos no marinho do app menos o dourado, personagem em destaque escuro
+  const PADRAO = { ordem: 'atual', estilo: 'refesc', cor: 'marinho', pers: 'vitrine', menu: 'atual' };
 
   const valido = (e) => ({
     ordem: e.ordem === 'topo' ? 'topo' : 'atual',
