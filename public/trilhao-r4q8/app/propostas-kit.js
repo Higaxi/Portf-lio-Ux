@@ -42,6 +42,10 @@
   const deTexto = (t) => { const [ordem, estilo, cor, pers, menu] = String(t || '').split('.'); return valido({ ordem, estilo, cor, pers, menu }); };
   const emTexto = (e) => [e.ordem, e.estilo, e.cor, e.pers, e.menu].join('.');
 
+  // cartão "R$ de volta" da Home: tirado em 06/12, fica guardado aqui no L
+  const CHAVE_VOLTA = 'trilha:cartao-volta';
+  let volta = 'off';
+  try { if (localStorage.getItem(CHAVE_VOLTA) === 'on') volta = 'on'; } catch {}
   let est = { ...PADRAO };
   try { const s = localStorage.getItem(CHAVE); if (s) est = deTexto(s); } catch {}
   const url = new URL(location.href);
@@ -213,6 +217,8 @@ div[class*="-translate-y-[92%]"][class*="pointer-events-none"]{translate:-50% -9
 @keyframes pk-pisca{0%,100%{opacity:.15;transform:scale(.6) rotate(0)}50%{opacity:1;transform:scale(1) rotate(25deg)}}
 @media (prefers-reduced-motion:reduce){.pk-av *{animation:none!important}}
 
+/* cartão R$ de volta: escondido, a não ser que ligue no L */
+html:not(.pk-volta) [data-pk-volta]{display:none!important}
 /* ---------- menu do L ---------- */
 .pk-menu{position:fixed;z-index:9999;top:16px;right:16px;bottom:16px;width:340px;overflow:auto;background:#fff;color:#17203d;border-radius:20px;
   box-shadow:0 24px 60px -12px rgba(0,0,0,.45);padding:18px 18px 20px;font:500 14px/1.4 var(--font-sans),system-ui,sans-serif;
@@ -259,8 +265,9 @@ body:has(.pk-pop) .pk-pilula,body:has([role="dialog"]) .pk-pilula{display:none}
     if (ehRef()) h.classList.add('pk-ref');
     if (est.estilo === 'refesc') h.classList.add('pk-refesc');
     if (est.menu === 'ref') h.classList.add('pk-menuref');
+    if (volta === 'on') h.classList.add('pk-volta');
   }
-  function salvar() { try { localStorage.setItem(CHAVE, emTexto(est)); } catch {} }
+  function salvar() { try { localStorage.setItem(CHAVE, emTexto(est)); localStorage.setItem(CHAVE_VOLTA, volta); } catch {} }
   function formatoDoApp() {
     if (!FORMATOS[est.estilo]) return;
     try { if (localStorage.getItem('trilha:formato-botoes') === est.estilo) return; localStorage.setItem('trilha:formato-botoes', est.estilo); } catch {}
@@ -632,6 +639,7 @@ body:has(.pk-pop) .pk-pilula,body:has([role="dialog"]) .pk-pilula{display:none}
       const b = e.target.closest('button'); if (!b) return;
       if (b.classList.contains('pk-x')) return alternar(false);
       if (b.dataset.pronta) { est = deTexto(b.dataset.pronta); }
+      else if (b.dataset.volta) { volta = b.dataset.volta; }
       else if (b.dataset.k) { est[b.dataset.k] = b.dataset.v; }
       else if (b.classList.contains('pk-bau-prox')) return liberarProximoBau(b);
       else if (b.classList.contains('pk-copiar')) return copiar(b);
@@ -655,6 +663,7 @@ body:has(.pk-pop) .pk-pilula,body:has([role="dialog"]) .pk-pilula{display:none}
       <h3>Estilo dos 4 botões</h3>${seg('estilo', { ...FORMATOS, ref: 'Referência', refesc: 'Referência escura' })}
       <h3>Personagem no 3º botão</h3>${seg('pers', PERS, !ehRef())}
       ${!ehRef() ? '<p class="pk-nota">O personagem aparece nos estilos Referência.</p>' : ''}
+      <h3>Cartão “R$ de volta” na Home</h3><div class="pk-seg">${[['off', 'Escondido'], ['on', 'Mostrar']].map(([v, t]) => `<button data-volta="${v}" aria-pressed="${volta === v}">${t}</button>`).join('')}</div>
       <h3>Teste da trilha</h3><button class="pk-copiar pk-bau-prox">Liberar próximo baú</button>
       <p class="pk-nota pk-bau-info">${infoTrilha()}</p>
       <button class="pk-copiar">Copiar link desta combinação</button>
