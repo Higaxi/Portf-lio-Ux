@@ -26,12 +26,13 @@
     ['Proposta 1 · Marinho', 'banner no topo, botões da referência, personagem em retrato', 'topo.ref.marinho.retrato.ref'],
     ['Proposta 2 · Royal', 'banner no topo, app em azul royal, personagem de corpo inteiro', 'topo.ref.royal.corpo.ref'],
     ['Proposta 3 · Bordô', 'ordem atual, app em bordô, personagem em destaque escuro', 'atual.ref.bordo.vitrine.ref'],
+    ['Proposta 4 · Tudo na cor do personagem', 'como a 3, com todos os botões em bordô, menos o dourado', 'atual.refesc.bordo.vitrine.ref'],
   ];
   const PADRAO = { ordem: 'atual', estilo: 'n1', cor: 'marinho', pers: 'nivel', menu: 'atual' };
 
   const valido = (e) => ({
     ordem: e.ordem === 'topo' ? 'topo' : 'atual',
-    estilo: e.estilo === 'ref' || FORMATOS[e.estilo] ? e.estilo : 'n1',
+    estilo: e.estilo === 'ref' || e.estilo === 'refesc' || FORMATOS[e.estilo] ? e.estilo : 'n1',
     cor: TEMAS[e.cor] ? e.cor : 'marinho',
     pers: PERS[e.pers] ? e.pers : 'nivel',
     menu: e.menu === 'ref' ? 'ref' : 'atual',
@@ -81,6 +82,14 @@ html.pk-ref .rb-grade{display:none!important}
 .pk-b.pk-ouro .pk-ic img{width:82px;height:82px;filter:drop-shadow(0 8px 10px rgba(0,0,0,.25))}
 .pk-b.pk-ouro .pk-val{font-size:44px}
 .pk-b.pk-ouro .pk-rot{color:rgba(43,29,0,.72)}
+
+/* referência escura: todos os botões na cor do cartão do personagem (a cor do app), menos o dourado */
+html.pk-refesc .pk-b:not(.pk-ouro){background:radial-gradient(120% 90% at 100% 0%,rgba(255,255,255,.10),transparent 55%),var(--barra-grad);color:#fff;border-color:transparent;box-shadow:0 10px 24px -12px rgba(var(--pk-ov),.75)}
+html.pk-refesc .pk-b:not(.pk-ouro) .pk-ic{background:rgba(255,255,255,.12);box-shadow:inset 0 0 0 1px rgba(255,255,255,.16)}
+html.pk-refesc .pk-b:not(.pk-ouro) .pk-rot{color:rgba(255,255,255,.72)}
+html.pk-refesc .pk-b:not(.pk-ouro) .pk-seta{color:#ffb27a}
+html.pk-refesc .pk-av.retrato .pk-palco{background:radial-gradient(90% 120% at 50% 110%,rgba(255,255,255,.22),transparent 60%),rgba(255,255,255,.08)}
+html.pk-refesc .pk-av.corpo .pk-chao{background:rgba(255,255,255,.14)}
 
 /* personagem · comum */
 .pk-av img.pk-boneco{position:absolute;max-width:none;transform-origin:50% 100%;animation:pk-respira 3.4s ease-in-out infinite;pointer-events:none}
@@ -237,12 +246,15 @@ body:has(.pk-pop) .pk-pilula,body:has([role="dialog"]) .pk-pilula{display:none}
   const st = document.createElement('style'); st.id = 'pk-estilo'; st.textContent = css;
 
   /* ---------- aplica no app ---------- */
+  // Referência e Referência escura usam a mesma grade; a escura pinta tudo na cor do personagem, menos o dourado
+  const ehRef = () => est.estilo === 'ref' || est.estilo === 'refesc';
   function classes() {
     const h = document.documentElement;
     [...h.classList].filter((c) => c.startsWith('pk-')).forEach((c) => h.classList.remove(c));
     h.classList.add('pk-on', 'pk-tema-' + est.cor, 'pk-pers-' + est.pers);
     if (est.ordem === 'topo') h.classList.add('pk-topo');
-    if (est.estilo === 'ref') h.classList.add('pk-ref');
+    if (ehRef()) h.classList.add('pk-ref');
+    if (est.estilo === 'refesc') h.classList.add('pk-refesc');
     if (est.menu === 'ref') h.classList.add('pk-menuref');
   }
   function salvar() { try { localStorage.setItem(CHAVE, emTexto(est)); } catch {} }
@@ -277,7 +289,7 @@ body:has(.pk-pop) .pk-pilula,body:has([role="dialog"]) .pk-pilula{display:none}
     return card(0, 'pk-ouro', 'trevo.webp', num(a[0], '3'), 'números no sorteio do milhão')
       + card(1, '', 'moeda.webp', num(a[1], '1.000'), 'créditos no Lojão')
       + nivel
-      + card(3, '', 'bola8.webp', num(a[3], '11'), 'social games');
+      + card(3, '', 'bola8.webp', num(a[3], '11'), 'jogos');
   }
   function irPersonagem() {
     const l = document.querySelector('a[href$="/personagem"]');
@@ -593,7 +605,7 @@ body:has(.pk-pop) .pk-pilula,body:has([role="dialog"]) .pk-pilula{display:none}
     pai.querySelectorAll('a').forEach((a) => { if (a.children.length === 0 && /^eu quero$/i.test(a.textContent.trim())) a.textContent = 'Eu Quero!'; });
     // grade da referência
     let g = pai.querySelector(':scope > .pk-grade');
-    if (est.estilo !== 'ref') { if (g) g.remove(); return; }
+    if (!ehRef()) { if (g) g.remove(); return; }
     if (!g) {
       g = document.createElement('div'); g.className = 'pk-grade'; g.setAttribute('data-pk-o', '4');
       g.addEventListener('click', (e) => {
@@ -637,9 +649,9 @@ body:has(.pk-pop) .pk-pilula,body:has([role="dialog"]) .pk-pilula{display:none}
       <h3>Cor do app</h3><div class="pk-cores">${Object.entries(TEMAS).map(([k, [n, c1, , c3]]) => `<button data-k="cor" data-v="${k}" aria-pressed="${est.cor === k}"><i style="background:linear-gradient(160deg,${c1},${c3})"></i>${n}</button>`).join('')}</div>
       <h3>Menu de baixo</h3>${seg('menu', MENUS)}
       <h3>Ordem do topo</h3>${seg('ordem', { atual: 'Atual', topo: 'Banner acima de tudo' })}
-      <h3>Estilo dos 4 botões</h3>${seg('estilo', { ...FORMATOS, ref: 'Referência' })}
-      <h3>Personagem no 3º botão</h3>${seg('pers', PERS, est.estilo !== 'ref')}
-      ${est.estilo !== 'ref' ? '<p class="pk-nota">O personagem aparece no estilo Referência.</p>' : ''}
+      <h3>Estilo dos 4 botões</h3>${seg('estilo', { ...FORMATOS, ref: 'Referência', refesc: 'Referência escura' })}
+      <h3>Personagem no 3º botão</h3>${seg('pers', PERS, !ehRef())}
+      ${!ehRef() ? '<p class="pk-nota">O personagem aparece nos estilos Referência.</p>' : ''}
       <h3>Teste da trilha</h3><button class="pk-copiar pk-bau-prox">Liberar próximo baú</button>
       <p class="pk-nota pk-bau-info">${infoTrilha()}</p>
       <button class="pk-copiar">Copiar link desta combinação</button>
