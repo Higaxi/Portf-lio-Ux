@@ -22,15 +22,16 @@
   const PERS = { nivel: 'Nível (hoje)', retrato: 'Retrato', corpo: 'Corpo inteiro', vitrine: 'Destaque escuro' };
   const MENUS = { atual: 'Atual', ref: 'Referência' };
   const PRONTAS = [
-    ['Padrão aprovado', 'botões no marinho, menos o dourado, personagem em destaque', 'atual.refesc.marinho.vitrine.atual'],
+    ['Padrão aprovado', 'tudo em bordô, menos o dourado, personagem em destaque', 'atual.refesc.bordo.vitrine.atual'],
+    ['Padrão em marinho', 'o mesmo, no marinho de antes', 'atual.refesc.marinho.vitrine.atual'],
     ['Versão anterior', 'os 4 botões brancos, para comparar', 'atual.n1.marinho.nivel.atual'],
     ['Proposta 1 · Marinho', 'banner no topo, botões da referência, personagem em retrato', 'topo.ref.marinho.retrato.ref'],
     ['Proposta 2 · Royal', 'banner no topo, app em azul royal, personagem de corpo inteiro', 'topo.ref.royal.corpo.ref'],
     ['Proposta 3 · Bordô', 'ordem atual, app em bordô, personagem em destaque escuro', 'atual.ref.bordo.vitrine.ref'],
     ['Proposta 4 · Tudo na cor do personagem', 'como a 3, com todos os botões em bordô, menos o dourado', 'atual.refesc.bordo.vitrine.ref'],
   ];
-  // padrão aprovado em 06/12: botões da referência, todos no marinho do app menos o dourado, personagem em destaque escuro
-  const PADRAO = { ordem: 'atual', estilo: 'refesc', cor: 'marinho', pers: 'vitrine', menu: 'atual' };
+  // padrão aprovado em 06/12 (botões da referência, personagem em destaque escuro); em 07/12 a cor base virou o bordô
+  const PADRAO = { ordem: 'atual', estilo: 'refesc', cor: 'bordo', pers: 'vitrine', menu: 'atual' };
 
   const valido = (e) => ({
     ordem: e.ordem === 'topo' ? 'topo' : 'atual',
@@ -59,8 +60,28 @@
   /* ---------- estilos ---------- */
   const temasCss = Object.entries(TEMAS).map(([k, [, c1, c2, c3, ov, tint, viva]]) =>
     `html.pk-tema-${k}{--topo:${c1}!important;--barra-grad:linear-gradient(165deg,${c1} 0%,${c2} 55%,${c3} 100%)!important;--pk-1:${c1};--pk-2:${c2};--pk-3:${c3};--pk-ov:${ov};--pk-tint:${tint};--pk-viva:${viva}}`).join('\n');
+  // blocos azuis do app (banners, cartões, pop-ups, jogos) e o tema escuro: refeitos na cor escolhida
+  const rgb = (h) => [1, 3, 5].map((i) => parseInt(h.slice(i, i + 2), 16));
+  const mix = (a, b, t) => a.map((v, i) => Math.round(v + (b[i] - v) * t)).join(' ');
+  const BLOCO = ['.azul', '.bg-panel-gradient', '.bg-panel-deep', '.bg-panel-light'];
+  const blocosCss = Object.entries(TEMAS).map(([k, [, h1, h2, h3, , htint]]) => {
+    const c1 = rgb(h1), c2 = rgb(h2), c3 = rgb(h3), tint = rgb(htint), preto = [0, 0, 0], branco = [255, 255, 255];
+    const vars = `--color-bg-base:${mix(c3, preto, .25)};--color-elev:${mix(c3, c2, .35)};--color-surface:${mix(c3, c2, .55)};--color-line:${mix(c2, branco, .14)};` +
+      `--color-panel:${mix(c2, c3, 0)};--color-panel-light:${mix(c1, c1, 0)};--color-panel-deep:${mix(c3, c2, .2)};--color-bar:${mix(c3, preto, .45)};` +
+      `--color-tile-top:${mix(c2, c3, .3)};--color-tile-bottom:${mix(c3, preto, .1)};--color-tile-lit:${mix(c2, c1, .5)};--color-popover:${mix(c3, c2, .3)};--color-sheet:${mix(c3, preto, .1)};` +
+      `--color-tip:${mix(c3, c2, .6)};--color-overlay-mid:${mix(c3, preto, .05)};--color-tile-mid:${mix(c3, c2, .45)};--color-tile-end:${mix(c3, preto, .15)};--color-tile-lit-mid:${mix(c2, c3, .2)};--color-tile-lit-end:${mix(c3, preto, .1)};` +
+      `--color-ambient-top:${mix(c2, c1, .3)};--color-ambient-mid:${mix(c3, c2, .5)};--color-ambient-glow:${mix(c1, c1, 0)};--color-ambient-glow-deep:${mix(c2, c3, .3)};--color-vignette:${mix(c3, preto, .6)};` +
+      `--color-stage-glow:${mix(c2, c1, .3)};--color-stage-mid:${mix(c3, c2, .3)};--color-muted:${mix(tint, c2, .3)};--color-placeholder:${mix(tint, c2, .5)};--color-volume-muted:${mix(tint, c2, .35)}`;
+    const t = `html.pk-tema-${k}`;
+    // só os blocos (banners, cartões, pop-ups): o fundo da página e os textos ficam como no padrão aprovado
+    // detalhes em azul (miniaturas, linhas de destaque) também seguem a cor, sem mexer no fundo
+    return `${t}{--color-panel-light:${mix(c1, c1, 0)};--color-panel-deep:${mix(c2, c2, 0)}}\n` +
+      `${BLOCO.map((b) => `${t} ${b}`).join(',')}{${vars};--color-cream:${mix(branco, tint, .25)}}\n` +
+      `@media (min-width:1024px){${BLOCO.map((b) => `${t} .pc\\:${b.slice(1)}`).join(',')}{${vars};--color-cream:${mix(branco, tint, .25)}}}`;
+  }).join('\n');
   const css = `
 ${temasCss}
+${blocosCss}
 html.pk-on span[class*="7,18,47"]{background:linear-gradient(90deg,rgba(var(--pk-ov),.88) 0%,rgba(var(--pk-ov),.35) 70%,transparent)!important}
 html[data-tema=escuro].pk-on{--pk-tint:rgba(255,255,255,.08)}
 

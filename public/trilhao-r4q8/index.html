@@ -12,7 +12,7 @@
   @font-face { font-family: "Public Sans"; src: url(fontes/PublicSans-Variable.ttf) format("truetype"); font-weight: 100 900; font-display: swap; }
   @font-face { font-family: "Kumbh Sans"; src: url(fontes/KumbhSans-Variable.ttf) format("truetype"); font-weight: 100 900; font-display: swap; }
   :root {
-    --bg: #f4f7fb; --panel: #002f6c; --panel-l: #003d98; --surface: #ffffff; --line: #dee6f1;
+    --bg: #f4f7fb; --panel: #5e1229; --panel-l: #8e2340; --surface: #ffffff; --line: #dee6f1;
     --cream: #0c1c36; --muted: #5c6c86; --gold: #ff6400; --gold-l: #de5000; --copper: #de3500; --vivid: #ff7a1a;
     --grad: linear-gradient(135deg, #ff9654 0%, #ff6400 45%, #de3500 100%);
     --arco: linear-gradient(90deg, #db322d, #ff6400, #f5eb20, #00a21b, #006eff, #9b00ff);
@@ -40,23 +40,23 @@
   p.lead { color: var(--muted); font-size: 15px; line-height: 1.55; max-width: 820px; margin: 0 0 22px; }
   .card { background: #fff; border: 1px solid var(--line); box-shadow: 0 10px 28px -18px rgba(12,28,54,.25); border-radius: 20px; padding: 20px; margin-bottom: 22px; }
   .card h3 { margin: 0 0 6px; font-size: 17px; }
-  .hero { --cream: #f5f8fc; --muted: #c4d2e6; --gold-l: #ff9654; color: var(--cream); position: relative; overflow: hidden; border-radius: 26px; border: 1px solid rgba(255,100,0,.25); background: linear-gradient(160deg, var(--panel-l) 0%, var(--panel) 55%, #001e48 100%); padding: 38px 34px 34px; }
+  .hero { --cream: #fdf3f5; --muted: #e9c9d1; --gold-l: #ff9654; color: var(--cream); position: relative; overflow: hidden; border-radius: 26px; border: 1px solid rgba(255,100,0,.25); background: linear-gradient(160deg, var(--panel-l) 0%, var(--panel) 55%, #3a0818 100%); padding: 38px 34px 34px; }
   .hero::before { content: ""; position: absolute; left: 0; right: 0; top: 0; height: 6px; background: var(--arco); }
   .hero::after { content: ""; position: absolute; right: -80px; top: -80px; width: 340px; height: 340px; border-radius: 50%; background: radial-gradient(circle, rgba(0,110,255,.35), transparent 65%); }
   .hero h1 { margin: 6px 0 12px; position: relative; z-index: 1; display: flex; align-items: center; gap: 12px; } .hero h1 img { height: 110px; } .hero h1 .nome { font-size: 64px; }
   .hero .eyebrow { font-size: 12px; font-weight: 700; letter-spacing: .24em; text-transform: uppercase; color: var(--gold-l); position: relative; z-index: 1; }
   .hero p { position: relative; z-index: 1; max-width: 640px; color: var(--muted); font-size: 16px; line-height: 1.55; }
   .stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 12px; margin-top: 22px; position: relative; z-index: 1; }
-  .stat { background: rgba(0,13,33,.45); border: 1px solid rgba(255,255,255,.08); border-radius: 16px; padding: 14px; }
+  .stat { background: rgba(30,4,12,.45); border: 1px solid rgba(255,255,255,.08); border-radius: 16px; padding: 14px; }
   .stat b { font-size: 34px; color: var(--gold); }
   .stat span { display: block; color: var(--muted); font-size: 13px; }
   svg.arq { width: 100%; height: auto; display: block; }
-  svg.arq .b { fill: #ffffff; stroke: #b9c8de; stroke-width: 1.5; }
+  svg.arq .b { fill: #ffffff; stroke: #dcc0c7; stroke-width: 1.5; }
   svg.arq .t { font: 600 13px "Public Sans", sans-serif; fill: var(--cream); }
   svg.arq .q { font: 11px "Public Sans", sans-serif; fill: var(--muted); }
-  svg.arq .l { stroke: #8fa3c2; stroke-width: 1.6; fill: none; }
+  svg.arq .l { stroke: #c29aa5; stroke-width: 1.6; fill: none; }
   svg.arq .lk { font: 600 10.5px "Public Sans", sans-serif; fill: var(--gold); }
-  svg.arq .x { fill: #eef3fa; stroke: #9fb3d1; stroke-dasharray: 5 4; }
+  svg.arq .x { fill: #f8eef0; stroke: #cfa8b2; stroke-dasharray: 5 4; }
   svg.arq g[data-go] { cursor: pointer; }
   svg.arq g[data-go]:hover .b { stroke: var(--gold); stroke-width: 2.4; }
   .mod { border-radius: 20px; overflow: hidden; border: 1px solid var(--line); background: #fff; box-shadow: 0 10px 28px -18px rgba(12,28,54,.25); margin-bottom: 22px; scroll-margin-top: 80px; }
@@ -68,7 +68,7 @@
   .flow { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
   .flow .arw { color: var(--copper); font-size: 22px; }
   .scr { width: 150px; margin: 0; cursor: zoom-in; }
-  .scr img { display: block; width: 150px; height: 300px; object-fit: cover; object-position: top; border-radius: 16px; border: 1px solid var(--line); box-shadow: 0 10px 22px -14px rgba(12,28,54,.45); background: #eef3fa; }
+  .scr img { display: block; width: 150px; height: 300px; object-fit: cover; object-position: top; border-radius: 16px; border: 1px solid var(--line); box-shadow: 0 10px 22px -14px rgba(12,28,54,.45); background: #f8eef0; }
   .scr figcaption { font-size: 12.5px; font-weight: 600; margin-top: 7px; }
   .scr figcaption small { display: block; font-weight: 400; color: var(--muted); font-size: 11.5px; line-height: 1.35; margin-top: 2px; }
   .scr.wide { width: 320px; } .scr.wide img { width: 320px; height: 180px; }
@@ -86,7 +86,7 @@
   .mundo ol { margin: 8px 0 0; padding-left: 20px; color: var(--muted); font-size: 13px; line-height: 1.6; }
   .mundo ol li b { color: var(--cream); font-size: 13px; font-family: inherit; text-transform: none; }
   .pipeline { display: flex; flex-wrap: wrap; align-items: stretch; gap: 10px; }
-  .pipeline .p { --cream: #f5f8fc; --muted: #c4d2e6; color: var(--cream); flex: 1 1 150px; border-radius: 16px; padding: 14px; background: linear-gradient(160deg, var(--panel-l), #001e48); border: 1px solid rgba(255,100,0,.25); }
+  .pipeline .p { --cream: #fdf3f5; --muted: #e9c9d1; color: var(--cream); flex: 1 1 150px; border-radius: 16px; padding: 14px; background: linear-gradient(160deg, var(--panel-l), #3a0818); border: 1px solid rgba(255,100,0,.25); }
   .pipeline .p b { display: block; font-size: 15px; } .pipeline .p span { color: var(--muted); font-size: 12.5px; }
   .pipeline .ar { align-self: center; color: var(--copper); font-size: 24px; }
   .gal { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 16px; }
@@ -94,15 +94,15 @@
   @media (max-width: 800px) { .duas, .testar { grid-template-columns: 1fr !important; } .hero h1 .nome { font-size: 44px; } .hero h1 img { height: 60px; } h2.sec { font-size: 30px; } header.top nav { display: none; } }
   .pill { display: inline-block; font-size: 11.5px; font-weight: 700; padding: 3px 9px; border-radius: 99px; background: rgba(255,100,0,.12); color: var(--gold-l); margin: 2px 4px 2px 0; }
   .pill.x { background: rgba(12,28,54,.06); color: var(--muted); }
-  #lb { position: fixed; inset: 0; z-index: 50; display: none; align-items: center; justify-content: center; flex-direction: column; gap: 10px; background: rgba(0,8,22,.88); cursor: zoom-out; padding: 24px; }
-  #lb.on { display: flex; } #lb img { max-width: 96vw; max-height: 86vh; border-radius: 14px; } #lb div { font-size: 14px; color: #c4d2e6; }
+  #lb { position: fixed; inset: 0; z-index: 50; display: none; align-items: center; justify-content: center; flex-direction: column; gap: 10px; background: rgba(20,3,8,.88); cursor: zoom-out; padding: 24px; }
+  #lb.on { display: flex; } #lb img { max-width: 96vw; max-height: 86vh; border-radius: 14px; } #lb div { font-size: 14px; color: #e9c9d1; }
   .testar { display: grid; grid-template-columns: 420px 1fr; gap: 28px; align-items: start; }
-  .celular { position: relative; width: 390px; height: 800px; max-width: 100%; border-radius: 46px; padding: 12px; background: #0c1c36; box-shadow: 0 0 0 2px #24508f, 0 30px 60px -20px rgba(12,28,54,.55); margin: 0 auto; }
+  .celular { position: relative; width: 390px; height: 800px; max-width: 100%; border-radius: 46px; padding: 12px; background: #0c1c36; box-shadow: 0 0 0 2px #7a1d36, 0 30px 60px -20px rgba(12,28,54,.55); margin: 0 auto; }
   .celular iframe { width: 100%; height: 100%; border: 0; border-radius: 36px; background: var(--bg); display: block; }
-  .celular::before { content: ""; position: absolute; top: 20px; left: 50%; width: 90px; height: 6px; margin-left: -45px; border-radius: 99px; background: #183868; z-index: 2; }
+  .celular::before { content: ""; position: absolute; top: 20px; left: 50%; width: 90px; height: 6px; margin-left: -45px; border-radius: 99px; background: #5e1229; z-index: 2; }
   .botoes { display: flex; flex-wrap: wrap; gap: 10px; margin: 16px 0; }
   .btn { display: inline-flex; align-items: center; gap: 8px; height: 46px; padding: 0 18px; border-radius: 14px; font: 700 14.5px "Public Sans", sans-serif; text-decoration: none; cursor: pointer; border: 0; }
-  .btn.p { background: var(--grad); color: #fff; } .btn.s { background: #e3ecfa; color: var(--panel); }
+  .btn.p { background: var(--grad); color: #fff; } .btn.s { background: #f6e8eb; color: var(--panel); }
   .roteiro { margin: 0; padding-left: 20px; color: var(--muted); font-size: 14.5px; line-height: 1.7; } .roteiro b { color: var(--cream); }
   footer { text-align: center; color: #8c9ab0; font-size: 12px; padding: 30px; }
 </style>
@@ -166,10 +166,10 @@
     <p class="lead">O app como sistema: entrada, módulos abertos pela barra de baixo e pelo menu, os motores que ligam um módulo ao outro e o que sai do app. Clique numa caixa para ir ao fluxo do módulo.</p>
     <div class="card">
       <svg class="arq" viewBox="0 0 1130 560" role="img" aria-label="Arquitetura da Trilha de Prêmios">
-        <defs><marker id="aq" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#8fa3c2"/></marker></defs>
+        <defs><marker id="aq" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#c29aa5"/></marker></defs>
         <text class="q" x="10" y="16" style="font-weight:700;fill:#de5000">ENTRADA</text>
         <g data-go="m-casca"><rect class="b" x="330" y="24" width="190" height="46" rx="10"/><text class="t" x="425" y="44" text-anchor="middle">App (sessão mocada)</text><text class="q" x="425" y="60" text-anchor="middle">localStorage, sem login</text></g>
-        <g data-go="m-casca"><rect x="560" y="24" width="230" height="46" rx="10" fill="#002f6c" stroke="#ff6400"/><text class="t" x="675" y="44" text-anchor="middle" style="fill:#fff">Casca</text><text class="q" x="675" y="60" style="fill:#c4d2e6" text-anchor="middle">logo · créditos · sino · barra · menu</text></g>
+        <g data-go="m-casca"><rect x="560" y="24" width="230" height="46" rx="10" fill="#5e1229" stroke="#ff6400"/><text class="t" x="675" y="44" text-anchor="middle" style="fill:#fff">Casca</text><text class="q" x="675" y="60" style="fill:#e9c9d1" text-anchor="middle">logo · créditos · sino · barra · menu</text></g>
         <path class="l" d="M520 47H558" marker-end="url(#aq)"/>
         <path class="l" d="M675 70V98"/><path class="l" d="M68 98H1062"/>
         <text class="q" x="10" y="120" style="font-weight:700;fill:#de5000">MÓDULOS</text>
@@ -186,10 +186,10 @@
         <g data-go="m-cupons"><path class="l" d="M1013 98V128" marker-end="url(#aq)"/><rect class="b" x="963" y="130" width="100" height="52" rx="10"/><text class="t" x="1013" y="152" text-anchor="middle">Cupons</text><text class="q" x="1013" y="169" text-anchor="middle">1 por mês</text></g>
         <g data-go="m-conta"><rect class="b" x="1068" y="130" width="56" height="52" rx="10"/><text class="t" x="1096" y="152" text-anchor="middle">Conta</text><text class="q" x="1096" y="169" text-anchor="middle">menu</text></g>
         <text class="q" x="10" y="240" style="font-weight:700;fill:#de5000">MOTORES</text>
-        <g data-go="m-trilha"><rect class="b" x="128" y="270" width="150" height="56" rx="10" style="stroke:#ffb020;fill:#f4f8ff"/><text class="t" x="203" y="293" text-anchor="middle">XP da trilha</text><text class="q" x="203" y="311" text-anchor="middle">toda ação soma XP</text></g>
-        <g data-go="m-beneficios"><rect class="b" x="470" y="270" width="140" height="56" rx="10" style="stroke:#ff6400;fill:#f4f8ff"/><text class="t" x="540" y="293" text-anchor="middle">Pagamento</text><text class="q" x="540" y="311" text-anchor="middle">Pix ou cartão (simulado)</text></g>
-        <g data-go="m-pacote"><rect class="b" x="650" y="270" width="170" height="56" rx="10" style="stroke:#6b4eff;fill:#f4f8ff"/><text class="t" x="735" y="293" text-anchor="middle">Pacote de boas notícias</text><text class="q" x="735" y="311" text-anchor="middle">números · figuras · créditos</text></g>
-        <g data-go="m-lojao"><rect class="b" x="860" y="270" width="130" height="56" rx="10" style="stroke:#22c55e;fill:#f4f8ff"/><text class="t" x="925" y="293" text-anchor="middle">Créditos</text><text class="q" x="925" y="311" text-anchor="middle">saldo do Lojão</text></g>
+        <g data-go="m-trilha"><rect class="b" x="128" y="270" width="150" height="56" rx="10" style="stroke:#ffb020;fill:#fdf5f6"/><text class="t" x="203" y="293" text-anchor="middle">XP da trilha</text><text class="q" x="203" y="311" text-anchor="middle">toda ação soma XP</text></g>
+        <g data-go="m-beneficios"><rect class="b" x="470" y="270" width="140" height="56" rx="10" style="stroke:#ff6400;fill:#fdf5f6"/><text class="t" x="540" y="293" text-anchor="middle">Pagamento</text><text class="q" x="540" y="311" text-anchor="middle">Pix ou cartão (simulado)</text></g>
+        <g data-go="m-pacote"><rect class="b" x="650" y="270" width="170" height="56" rx="10" style="stroke:#6b4eff;fill:#fdf5f6"/><text class="t" x="735" y="293" text-anchor="middle">Pacote de boas notícias</text><text class="q" x="735" y="311" text-anchor="middle">números · figuras · créditos</text></g>
+        <g data-go="m-lojao"><rect class="b" x="860" y="270" width="130" height="56" rx="10" style="stroke:#22c55e;fill:#fdf5f6"/><text class="t" x="925" y="293" text-anchor="middle">Créditos</text><text class="q" x="925" y="311" text-anchor="middle">saldo do Lojão</text></g>
         <path class="l" d="M173 182V268" marker-end="url(#aq)"/><text class="lk" x="178" y="232">avança</text>
         <path class="l" d="M200 270C230 230 260 210 268 186" marker-end="url(#aq)"/><text class="lk" x="226" y="222">roupas</text>
         <path class="l" d="M383 182L270 284" marker-end="url(#aq)"/><text class="lk" x="306" y="246">+20 XP</text>
@@ -274,10 +274,10 @@ const MOD = [
   { id: "m-app", t: "Baixar o app", s: "celular e PC", c: "#00a21b", lanes: [["Convites", [["popup-app.jpg", "Pop-up no celular", "uma vez por visita; leva à Play Store"], ["boas-vindas-app.jpg", "Primeiro acesso", "botão da Play Store"], ["pc-convite.jpg", "Pop-up no PC", "abre a Google Play numa guia nova para mandar ao celular", true], ["pc-pilula.jpg", "Depois de fechar", "botão Baixar o app fica na barra lateral", true]]]], note: "No celular o botão leva direto à Play Store. No PC a Google Play abre numa guia nova: Instalar, escolher o celular e o download vai para ele (ou pelo QR). O pop-up também abre pelo menu." },
   { id: "m-casca", t: "Casca do app", s: "aparece em toda tela", c: "#1d1b26", lanes: [["Navegação", [["home.jpg", "Cabeçalho", "logo da Trilha de Prêmios, créditos e sino; faixa em degradê embaixo"], ["social-games.jpg", "Barra de baixo", "Início · Trilha · Jogos · Lojão · Mais"]]]], note: "O <b>menu</b> (Mais) leva a Trilha, Personagem, Sorteios, Mais benefícios, Cupons, Lojão, Álbum, Missões, Social Games, Conta, Vale, Indique e Ajuda. O <b>sino</b> abre as notificações." },
   { id: "m-pc", t: "O app no PC", s: "layout de desktop", c: "#ff6400", lanes: [["Casca", [["pc-pilula.jpg", "Barra lateral", "menu inteiro, tela atual marcada, Baixar o app e Sair", true], ["pc-notificacoes.jpg", "Gavetas viram janelas", "notificações e editor no centro da tela", true]]], ["Trilha e personagem", [["pc-trilha.jpg", "Mapa e painel", "XP, baús, check-in e Como ganhar XP sempre abertos", true], ["pc-personagem.jpg", "Personagem", "boneco grande e peças em grade", true]]], ["Lojão", [["pc-lojao.jpg", "Vitrines em grade", "categorias numa linha no topo", true], ["pc-produto.jpg", "Produto", "foto ao lado da compra", true], ["pc-extrato.jpg", "Extrato", "movimentações em tabela", true]]], ["Jogos", [["pc-social-games.jpg", "Lobby", "destaque largo e grade com os 10 jogos", true], ["pc-raspadinha.jpg", "Raspadinha", "cartela de um lado, prêmios do outro", true], ["pc-memoria.jpg", "Dentro do jogo", "barra de topo com Sair, nome e saldo", true]]], ["Benefícios e conta", [["pc-album.jpg", "Álbum", "48 figuras em 8 colunas", true], ["pc-conta.jpg", "Meus dados", "duas colunas", true]]]], note: "Com a janela de <b>1024 px ou mais</b> o app inteiro vira desktop: o menu sai da gaveta e vira barra lateral fixa, o conteúdo usa a largura da tela e as gavetas viram janelas. Abaixo disso, volta o layout de celular, sem nenhuma mudança." },
-  { id: "m-home", t: "Início", s: "o hub", c: "#2b4fa8", lanes: [["Abrir o app", [["home.jpg", "Home", "pacote para abrir, card da trilha, campanhas, recompensas, social games, missões, cupons e livros"]]]], note: "Tudo começa aqui: cada card leva a um módulo." },
+  { id: "m-home", t: "Início", s: "o hub", c: "#a8324f", lanes: [["Abrir o app", [["home.jpg", "Home", "pacote para abrir, card da trilha, campanhas, recompensas, social games, missões, cupons e livros"]]]], note: "Tudo começa aqui: cada card leva a um módulo." },
   { id: "m-trilha", t: "Sua trilha", s: "mapa, XP e baús", c: "#a8641f", lanes: [["Andar e abrir baús", [["trilha.jpg", "Mapa do mundo", "personagem na última parada alcançada"], ["bau-aberto.jpg", "Baú aberto", "a roupa ganha e Vestir agora"]]]], note: "6 mundos com 5 paradas cada, troca de mundo por setas, pontos ou arrastando. O mapa ocupa a tela toda, sem rolar a página; check-in e baú pronto ficam nos cantos e o como ganhar XP abre num botão." },
   { id: "m-personagem", t: "Meu personagem", s: "editar de qualquer tela", c: "#7a2bd1", lanes: [["Personalizar", [["boas-vindas-personagem.jpg", "No primeiro acesso", "editor completo: corpo, pele, olhos, cabelo, barba e roupa"], ["gaveta-personagem.jpg", "Em qualquer tela", "o rosto no topo abre o editor numa gaveta"], ["personagem.jpg", "Guarda-roupa", "peças trancadas e em que parada saem"]]]], note: "Salvar guarda, fechar desfaz. A primeira personalização dá a conquista <b>Estilo próprio</b>." },
-  { id: "m-jogos", t: "Social Games", s: "11 jogos valendo créditos", c: "#0b4fae", lanes: [["Jogar com créditos, 1 contra 1", [["social-games.jpg", "Lobby", "Desafie e leve os créditos"], ["poker.jpg", "Poker", "1V1 e torneio valendo créditos"], ["roleta.jpg", "Roleta", "no visual da Trilha de Prêmios"], ["jogo-memoria.jpg", "Memória", "contra outro jogador"]]], ["Jogos da Trilha de Prêmios", [["chute-a-gol-aposta.jpg", "Chute a Gol", "aposta"], ["chute-a-gol.jpg", "Cobrança", "saque antes do goleiro pegar"], ["raspadinha.jpg", "Raspadinha", "pega a moeda e raspa"]]]], note: "Todos os jogos usam os créditos do Lojão: o saldo entra no jogo ao abrir e cada aposta e prêmio voltam para o extrato. O outro jogador é simulado no protótipo. Abrir um jogo dá <b>+20 XP</b>." },
+  { id: "m-jogos", t: "Social Games", s: "11 jogos valendo créditos", c: "#7a1d36", lanes: [["Jogar com créditos, 1 contra 1", [["social-games.jpg", "Lobby", "Desafie e leve os créditos"], ["poker.jpg", "Poker", "1V1 e torneio valendo créditos"], ["roleta.jpg", "Roleta", "no visual da Trilha de Prêmios"], ["jogo-memoria.jpg", "Memória", "contra outro jogador"]]], ["Jogos da Trilha de Prêmios", [["chute-a-gol-aposta.jpg", "Chute a Gol", "aposta"], ["chute-a-gol.jpg", "Cobrança", "saque antes do goleiro pegar"], ["raspadinha.jpg", "Raspadinha", "pega a moeda e raspa"]]]], note: "Todos os jogos usam os créditos do Lojão: o saldo entra no jogo ao abrir e cada aposta e prêmio voltam para o extrato. O outro jogador é simulado no protótipo. Abrir um jogo dá <b>+20 XP</b>." },
   { id: "m-conquistas", t: "Conquistas", s: "23 medalhas", c: "#d08a1e", lanes: [["Ganhar e resgatar", [["conquistas.jpg", "Medalhas", "por categoria, com progresso"], ["conquista-detalhe.jpg", "Detalhe", "meta, barra e recompensa"]]]], note: "Aviso <b>Conquista desbloqueada!</b> em qualquer tela. Recompensas em XP ou créditos." },
   { id: "m-sorteios", t: "Sorteios", s: "chances e ganhadores", c: "#1f7a5c", lanes: [["Conferir", [["sorteios.jpg", "Sorteios", "meses, cards, números da sorte, ganhadores e vídeo"]]]], note: "Os números da sorte chegam pelos pacotes e pelos baús da trilha." },
   { id: "m-beneficios", t: "Mais benefícios", s: "pacotes extras", c: "#b02f6a", lanes: [["Comprar", [["mais-beneficios.jpg", "Pacotes", "7 pacotes de R$ 20, quantidade e total"], ["parceiro.jpg", "Parceiro ativo", "Fluency ativo, acessar e compartilhar"]]]], note: "Pagamento simulado por Pix (QR de mentira) ou cartão: vira um pacote para abrir e +60 XP por unidade." },
@@ -286,7 +286,7 @@ const MOD = [
   { id: "m-album", t: "Álbum", s: "48 figuras", c: "#2b8a6e", lanes: [["Completar", [["album.jpg", "Álbum", "metas 16, 32 e 48, repetidas e detalhe"]]]], note: "Cada meta dá créditos no Lojão e +100 XP." },
   { id: "m-lojao", t: "Lojão", s: "troca de créditos", c: "#cb7349", lanes: [["Resgatar", [["lojao.jpg", "Vitrine", "vitrines por marca, viagens e livros"], ["produto.jpg", "Produto", "frete por CEP e Eu quero"], ["pedidos.jpg", "Meus pedidos", "o Fluency mora aqui"], ["extrato.jpg", "Extrato", "recebidos, utilizados e expirados"]]]], note: "Resgatar um produto dá +30 XP." },
   { id: "m-cupons", t: "Cupons", s: "1 por mês", c: "#2b8aa8", lanes: [["Resgatar", [["cupons.jpg", "Vitrine", "disponíveis e resgatados"], ["cupom.jpg", "Cupom", "regras, prazo e resgate com e-mail"]]]], note: "Resgatar o cupom do mês dá +50 XP. O cupom aparece em Resgatados na hora." },
-  { id: "m-conta", t: "Conta", s: "pelo menu", c: "#003d98", lanes: [["Sua conta", [["conta.jpg", "Meus Dados", "assinatura, pagamento, e-mail, endereço"], ["historico.jpg", "Histórico", "filtro de meses e comprovante"], ["vale.jpg", "Vale Trilha", "código TRILHA2026"], ["indique.jpg", "Indique e Ganhe", "+10 créditos"], ["ajuda.jpg", "Dúvidas", "FAQ"]]]], note: "O cancelamento mostra o fluxo inteiro, mas não faz nada de propósito." },
+  { id: "m-conta", t: "Conta", s: "pelo menu", c: "#8e2340", lanes: [["Sua conta", [["conta.jpg", "Meus Dados", "assinatura, pagamento, e-mail, endereço"], ["historico.jpg", "Histórico", "filtro de meses e comprovante"], ["vale.jpg", "Vale Trilha", "código TRILHA2026"], ["indique.jpg", "Indique e Ganhe", "+10 créditos"], ["ajuda.jpg", "Dúvidas", "FAQ"]]]], note: "O cancelamento mostra o fluxo inteiro, mas não faz nada de propósito." },
   { id: "m-manual", t: "Manual da marca", s: "pelo menu", c: "#9b00ff", lanes: [["Consultar", [["manual.jpg", "Manual", "marca, cores do SBT, fontes, componentes e ícones"]]]], note: "Traçado dos materiais públicos do SBT (o site e o logo), porque a emissora não publica manual." },
 ];
 const XP = [["Abrir um pacote de boas notícias", 40], ["Cumprir uma missão", 80], ["Resgatar o cupom do mês", 50], ["Comprar um pacote extra (por unidade)", 60], ["Resgatar um produto no Lojão", 30], ["Bater uma meta do álbum", 100], ["Jogar uma partida nos Social Games", 20], ["Fazer o check-in do dia", 15]];
