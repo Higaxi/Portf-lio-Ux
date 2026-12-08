@@ -288,7 +288,7 @@ body:has(.pk-pop) .pk-pilula,body:has([role="dialog"]) .pk-pilula{display:none}
 /* Meus números: os 6 sorteios parceiros (banner + contagem + botão) no lugar da lista do app */
 main:has(> .pk-sorteios) > [data-pk-sorteios-orig],main:has(> .pk-sorteios) > p:first-child{display:none!important}
 .pk-sorteios{display:flex;flex-direction:column;gap:16px;margin-top:2px}
-@media (min-width:1024px){.pk-sorteios{display:grid;grid-template-columns:1fr 1fr;align-items:start;gap:20px}}
+@media (min-width:1024px){.pk-sorteios{display:grid;grid-template-columns:1fr 1fr;align-items:start;gap:20px}.pk-sort-banner[data-id="bolada-pix"]{aspect-ratio:2790/1610}}
 .pk-sort{border-radius:22px;overflow:hidden;background:linear-gradient(165deg,var(--pk-1,#8e2340),var(--pk-3,#3a0818));box-shadow:0 14px 30px -18px rgba(0,0,0,.65)}
 .pk-sort-banner{position:relative;aspect-ratio:2/1;background:linear-gradient(135deg,var(--pk-2,#5e1229),var(--pk-3,#3a0818))}
 .pk-sort-banner img{display:block;width:100%;height:100%;object-fit:cover}
