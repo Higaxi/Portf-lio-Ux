@@ -663,7 +663,7 @@ body:has(.pk-pop) .pk-pilula,body:has([role="dialog"]) .pk-pilula{display:none}
       else if (b.dataset.sistema || b.dataset.preco) {
         // dois protótipos: o app lê a escolha e troca o fluxo de compra na hora
         try {
-          if (b.dataset.sistema) localStorage.setItem('trilha:sistema', b.dataset.sistema);
+          if (b.dataset.sistema) localStorage.setItem('trilha:sistema-v2', b.dataset.sistema);
           if (b.dataset.preco) localStorage.setItem('trilha:preco-pacote', b.dataset.preco);
         } catch {}
         window.dispatchEvent(new Event('trilha:sistema'));
@@ -680,7 +680,7 @@ body:has(.pk-pop) .pk-pilula,body:has([role="dialog"]) .pk-pilula{display:none}
     });
     desenharMenu();
   }
-  const sistema = () => { try { return localStorage.getItem('trilha:sistema') === 'creditos' ? 'creditos' : 'atual'; } catch { return 'atual'; } };
+  const sistema = () => { try { return localStorage.getItem('trilha:sistema-v2') === 'atual' ? 'atual' : 'creditos'; } catch { return 'creditos'; } };
   const precoPacote = () => { try { return Number(localStorage.getItem('trilha:preco-pacote')) || 2000; } catch { return 2000; } };
   function desenharMenu() {
     if (!menu) return;
@@ -688,7 +688,7 @@ body:has(.pk-pop) .pk-pilula,body:has([role="dialog"]) .pk-pilula{display:none}
     const atual = emTexto(est);
     menu.innerHTML = `<button class="pk-x" aria-label="Fechar">×</button>
       <h2>Home · propostas</h2><p class="pk-lead">Troque as opções e veja o protótipo mudar. Vale para todas as telas.</p>
-      <h3>Protótipo · sistema de compra</h3><div class="pk-seg">${[['creditos', 'Novo · créditos e recarga'], ['atual', 'Atual · dinheiro']].map(([v, t]) => `<button data-sistema="${v}" aria-pressed="${sistema() === v}">${t}</button>`).join('')}</div>
+      <h3>Protótipo · sistema de compra</h3><div class="pk-seg">${[['creditos', 'Padrão · créditos e recarga'], ['atual', 'Antigo · dinheiro']].map(([v, t]) => `<button data-sistema="${v}" aria-pressed="${sistema() === v}">${t}</button>`).join('')}</div>
       ${sistema() === 'creditos' ? `<p class="pk-nota">Assinatura e pacotes pagos com créditos; sem saldo, a pessoa vai para a recarga (R$ 20 = 2.000 créditos, 2 roupas e +3 números). O “Eu Quero!” da Home abre a recarga.</p>
       <h3>Preço do pacote em créditos</h3><div class="pk-seg">${[1000, 2000, 3000, 5000].map((v) => `<button data-preco="${v}" aria-pressed="${precoPacote() === v}">${v.toLocaleString('pt-BR')}</button>`).join('')}</div>` : ''}
       <h3>Combinações prontas</h3><div class="pk-prontas">${PRONTAS.map(([t, s, c]) => `<button data-pronta="${c}" aria-pressed="${c === atual}"><b>${t}</b><span>${s}</span></button>`).join('')}</div>
