@@ -269,6 +269,52 @@ html:not(.pk-volta) [data-pk-volta]{display:none!important}
 .pk-pilula{position:fixed;z-index:9998;right:14px;bottom:calc(112px + env(safe-area-inset-bottom));background:#17203d;color:#fff;border:0;border-radius:999px;padding:10px 14px;font:800 13px var(--font-sans),sans-serif;box-shadow:0 10px 20px -6px rgba(0,0,0,.45);cursor:pointer}
 @media (min-width:1024px){.pk-pilula{bottom:24px}}
 body:has(.pk-pop) .pk-pilula,body:has([role="dialog"]) .pk-pilula{display:none}
+/* Meus números: cada número vira um bilhete (só visual) */
+[data-pk-numeros]{gap:8px!important;filter:drop-shadow(0 3px 4px rgba(70,20,20,.16))}
+[data-pk-numeros] > span{position:relative;overflow:hidden;padding:17px 4px 9px!important;border:0!important;border-radius:12px!important;
+  background:radial-gradient(120% 90% at 50% 0%,#fffef9,#fbf0d8)!important;color:var(--pk-1,#5e1229)!important;font-size:16px!important;letter-spacing:.04em!important;
+  box-shadow:inset 0 0 0 1.5px #e6bf6a,inset 0 -10px 14px -12px rgba(184,134,40,.45);
+  -webkit-mask:radial-gradient(circle 5px at 0 58%,#0000 96%,#000) left/51% 100% no-repeat,radial-gradient(circle 5px at 100% 58%,#0000 96%,#000) right/51% 100% no-repeat;
+          mask:radial-gradient(circle 5px at 0 58%,#0000 96%,#000) left/51% 100% no-repeat,radial-gradient(circle 5px at 100% 58%,#0000 96%,#000) right/51% 100% no-repeat;
+  animation:pk-bilhete .5s cubic-bezier(.2,.8,.3,1.25) both;animation-delay:calc(var(--pk-i,0) * 40ms)}
+[data-pk-numeros] > span::before{content:"";position:absolute;left:50%;top:4px;width:11px;height:11px;margin-left:-5.5px;
+  background:url("/trilhao-r4q8/app/arte/icones/trevo.webp") center/contain no-repeat}
+[data-pk-numeros] > span::after{content:"";position:absolute;inset:0;pointer-events:none;
+  background:linear-gradient(105deg,transparent 30%,rgba(255,255,255,.9) 50%,transparent 70%);transform:translateX(-130%);
+  animation:pk-brilho 1.1s ease-in-out both;animation-delay:calc(.45s + var(--pk-i,0) * 40ms)}
+@keyframes pk-bilhete{from{opacity:0;transform:translateY(10px) scale(.9)}to{opacity:1;transform:none}}
+@keyframes pk-brilho{to{transform:translateX(130%)}}
+@media (prefers-reduced-motion:reduce){[data-pk-numeros] > span,[data-pk-numeros] > span::after{animation:none}}
+/* Meus números: os 6 sorteios parceiros (banner + contagem + botão) no lugar da lista do app */
+main:has(> .pk-sorteios) > [data-pk-sorteios-orig],main:has(> .pk-sorteios) > p:first-child{display:none!important}
+.pk-sorteios{display:flex;flex-direction:column;gap:16px;margin-top:2px}
+@media (min-width:1024px){.pk-sorteios{display:grid;grid-template-columns:1fr 1fr;align-items:start;gap:20px}}
+.pk-sort{border-radius:22px;overflow:hidden;background:linear-gradient(165deg,var(--pk-1,#8e2340),var(--pk-3,#3a0818));box-shadow:0 14px 30px -18px rgba(0,0,0,.65)}
+.pk-sort-banner{position:relative;aspect-ratio:2/1;background:linear-gradient(135deg,var(--pk-2,#5e1229),var(--pk-3,#3a0818))}
+.pk-sort-banner img{display:block;width:100%;height:100%;object-fit:cover}
+.pk-sort-banner[data-id="sonhos-buq"]{aspect-ratio:2790/1347;overflow:hidden}.pk-sort-banner[data-id="sonhos-buq"] img{position:absolute;width:122.08%;height:126.43%;left:-11.18%;top:-3.71%;max-width:none;object-fit:fill}
+.pk-sort-ph{display:none;position:absolute;inset:0;flex-direction:column;align-items:center;justify-content:center;gap:4px;color:#fff;text-align:center}
+.pk-sort-ph b{font-size:22px;font-weight:800}.pk-sort-ph i{font-style:normal;font-weight:800;font-size:28px;color:#ffcf5a}
+.pk-sort-banner.sem img{display:none}.pk-sort-banner.sem .pk-sort-ph{display:flex}
+.pk-sort-corpo{padding:12px 12px 13px}
+.pk-sort-tempo{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}
+.pk-sort-tempo > div{border-radius:12px;background:rgba(255,255,255,.11);padding:7px 0 5px;text-align:center;color:#fff}
+.pk-sort-tempo b{display:block;font-size:21px;font-weight:800;line-height:1;font-variant-numeric:tabular-nums}
+.pk-sort-tempo small{font-size:10px;font-weight:600;opacity:.72}
+.pk-sort-btn{position:relative;overflow:hidden;margin-top:10px;width:100%;height:56px;border:0;border-radius:16px;display:flex;align-items:center;gap:10px;padding:0 12px 0 14px;cursor:pointer;
+  color:#fff;font:800 16.5px/1 var(--font-sans),sans-serif;background:linear-gradient(180deg,#ff8f24,#f0600c);
+  box-shadow:0 10px 20px -8px rgba(240,96,12,.85),inset 0 1px 0 rgba(255,255,255,.4),inset 0 -3px 0 rgba(0,0,0,.12)}
+.pk-sort-btn .pk-sort-tit,.pk-sort-btn em{white-space:nowrap}
+.pk-sort-btn:active{transform:translateY(1px) scale(.99)}
+.pk-sort-btn .pk-sort-ic{display:flex;width:32px;height:32px;border-radius:10px;align-items:center;justify-content:center;background:rgba(255,255,255,.2)}
+.pk-sort-btn em{margin-left:auto;font-style:normal;font-size:13px;font-weight:800;background:#fff;color:#c2410c;border-radius:999px;padding:6px 10px}
+.pk-sort-btn .pk-sort-seta{display:flex;width:30px;height:30px;border-radius:50%;align-items:center;justify-content:center;background:rgba(0,0,0,.16);transition:transform .25s}
+.pk-sort-btn[aria-expanded="true"] .pk-sort-seta{transform:rotate(180deg)}
+.pk-sort-lista{margin-top:10px;border-radius:16px;background:#fffaf0;padding:10px}
+.pk-sort-lista[hidden]{display:none}
+.pk-sort-prova{margin:16px 2px 8px;font-size:14px;font-weight:800;color:var(--pk-1,#5e1229)}
+.pk-sort-lista .pk-nums{display:grid;grid-template-columns:repeat(3,1fr)}
+.pk-sort-copiar{display:flex;margin:10px auto 2px;align-items:center;gap:6px;border:0;border-radius:999px;background:#fff;box-shadow:inset 0 0 0 1.5px #e6bf6a;color:var(--pk-1,#5e1229);font:700 13px var(--font-sans),sans-serif;padding:8px 14px;cursor:pointer}
 @media (max-width:760px){
   .pk-menu{top:auto;left:0;right:0;bottom:0;width:auto;max-height:80dvh;border-radius:22px 22px 0 0;padding-bottom:calc(20px + env(safe-area-inset-bottom));transform:translateY(105%)}
 }
@@ -606,8 +652,86 @@ body:has(.pk-pop) .pk-pilula,body:has([role="dialog"]) .pk-pilula{display:none}
     });
   }
 
+  // Meus números: marca a grade de números (000.000) para virar bilhetes e escalona a entrada
+  function enfeitarNumeros() {
+    document.querySelectorAll('main .grid').forEach((g) => {
+      const f = g.firstElementChild;
+      if (!f || f.tagName !== 'SPAN' || !/^\d{3}\.\d{3}$/.test(f.textContent.trim())) return;
+      if (!g.hasAttribute('data-pk-numeros')) g.setAttribute('data-pk-numeros', '');
+      [...g.children].forEach((s, i) => { if (!s.style.getPropertyValue('--pk-i')) s.style.setProperty('--pk-i', String(Math.min(i, 18))); });
+    });
+  }
+
+  // Meus números: só os 6 sorteios parceiros, na ordem pedida. Banners em arte/sorteios/banner-<id>.webp
+  // [id, nome, prêmio (só para o texto alternativo e o reserva sem imagem), data do sorteio, números do usuário (mock)]
+  const SORTEIOS = [
+    ['bolada-pix', 'Bolada Pix', 'R$ 500 mil', '2027-01-06T20:00:00-03:00', 12],
+    ['sonhos-buq', 'Sonhos Buq', 'R$ 500 mil', '2026-12-16T20:00:00-03:00', 8],
+    ['barone-premios', 'Barone Prêmios', 'R$ 500 mil', '2026-12-20T11:00:00-03:00', 20],
+    ['sortudao', 'Sortudão', 'R$ 150 mil', '2026-12-28T20:00:00-03:00', 6],
+    ['68-premios', '68 Prêmios', 'R$ 300 mil', '2026-12-13T11:00:00-03:00', 10],
+    ['lary-premiacoes', 'Lary Premiações', 'R$ 100 mil', '2026-12-10T21:00:00-03:00', 4],
+  ];
+  // prova social de cada sorteio (fotos de banco de imagens e nomes fictícios, como no app)
+  const GANHADORES = [
+    [['6805146', 'R$ 500 mil', 'Equipe do Carlos', 'Recife, PE · 28/11'], ['8348739', 'R$ 10 mil', 'Diego e amigos', 'Campinas, SP · 21/11'], ['36729704', 'R$ 50 mil', 'Bruno e Lara', 'Goiânia, GO · 26/09']],
+    [['7642037', 'R$ 500 mil', 'Família Souza', 'Contagem, MG · 31/10'], ['7144186', 'R$ 80 mil', 'Marta S.', 'Tucuruí, PA · 24/10'], ['4173099', 'R$ 20 mil', 'Jéssica M.', 'Joinville, SC · 10/10']],
+    [['8293700', 'R$ 500 mil', 'Rita e João', 'Santo André, SP · 17/10'], ['6817003', 'R$ 20 mil', 'Paulo L.', 'Londrina, PR · 14/11'], ['7144214', 'R$ 10 mil', 'Ana P.', 'Belém, PA · 19/09']],
+    [['8815932', 'R$ 150 mil', 'Dona Cida e Seu Zé', 'Feira de Santana, BA · 03/10'], ['7144214', 'R$ 10 mil', 'Luana R.', 'Manaus, AM · 12/11'], ['6817003', 'R$ 5 mil', 'Marcos V.', 'Natal, RN · 05/11']],
+    [['36729704', 'R$ 300 mil', 'Camila e Rafa', 'Curitiba, PR · 22/11'], ['4173099', 'R$ 30 mil', 'Patrícia L.', 'Vitória, ES · 02/12'], ['7642037', 'R$ 10 mil', 'Família Lima', 'Uberlândia, MG · 15/11']],
+    [['7144186', 'R$ 100 mil', 'Sandra M.', 'Salvador, BA · 26/11'], ['8293700', 'R$ 20 mil', 'Pedro e Bia', 'Niterói, RJ · 19/11'], ['6805146', 'R$ 5 mil', 'Turma do Léo', 'Fortaleza, CE · 12/11']],
+  ];
+  const provaSocial = (i) => `<h3 class="pk-sort-prova">Quem já ganhou</h3><div class="flex flex-col gap-2">${(GANHADORES[i] || []).map(([foto, premio, nome, onde]) =>
+    `<div class="relative overflow-hidden rounded-[20px] bg-cream/10 shadow-[0_10px_28px_-16px_rgba(12,28,54,.35)]" style="height:170px"><img alt="" loading="lazy" class="h-full w-full object-cover" src="https://images.pexels.com/photos/${foto}/pexels-photo-${foto}.jpeg?auto=compress&cs=tinysrgb&w=700"><span class="absolute inset-x-0 bottom-0 bg-[linear-gradient(transparent,rgba(20,4,10,.88))] px-3 pb-2.5 pt-7 text-white"><i class="mb-0.5 inline-block rounded-full bg-[#ffcf5a] px-2 py-0.5 text-[10.5px] font-extrabold not-italic text-[#3a0818]">${premio}</i><b class="block text-[17px] leading-tight">${nome}</b><small class="block text-[11.5px] text-white/80">${onde}</small></span></div>`).join('')}</div>`;
+  const numerosDe = (semente, n) => { let x = (semente + 1) * 2654435761 % 2147483648; const o = []; for (let i = 0; i < n; i++) { x = (x * 1103515245 + 12345) % 2147483648; const v = String(x % 1000000).padStart(6, '0'); o.push(v.slice(0, 3) + '.' + v.slice(3)); } return o; };
+  const SETA = '<svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M5 9l7 7 7-7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+  const BILHETE = '<svg viewBox="0 0 24 24" width="19" height="19" aria-hidden="true"><path d="M4 7.5A1.5 1.5 0 0 1 5.5 6h13A1.5 1.5 0 0 1 20 7.5V10a2 2 0 0 0 0 4v2.5a1.5 1.5 0 0 1-1.5 1.5h-13A1.5 1.5 0 0 1 4 16.5V14a2 2 0 0 0 0-4z M14 6v12" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round" stroke-dasharray="0"/></svg>';
+  function cartaoSorteio([id, nome, premio, data, n], i) {
+    const nums = numerosDe(i, n);
+    return `<section class="pk-sort" aria-label="${nome}">
+      <div class="pk-sort-banner" data-id="${id}"><img src="${B}/arte/sorteios/banner-${id}.webp" alt="${nome} · ${premio}" onerror="this.parentElement.classList.add('sem')"><span class="pk-sort-ph"><b>${nome}</b><i>${premio}</i></span></div>
+      <div class="pk-sort-corpo">
+        <div class="pk-sort-tempo" data-alvo="${data}">${['dias', 'horas', 'min', 'seg'].map((u) => `<div><b>00</b><small>${u}</small></div>`).join('')}</div>
+        <button type="button" class="pk-sort-btn" aria-expanded="false"><span class="pk-sort-ic">${BILHETE}</span><span class="pk-sort-tit">Meus Números</span><em>${n} ${n === 1 ? 'número' : 'números'}</em><span class="pk-sort-seta">${SETA}</span></button>
+        <div class="pk-sort-lista" hidden><div class="grid pk-nums" data-pk-numeros>${nums.map((v, k) => `<span class="font-display py-2 text-center text-[15px] font-bold leading-none tracking-wide tabular-nums" style="--pk-i:${Math.min(k, 18)}">${v}</span>`).join('')}</div>
+          <button type="button" class="pk-sort-copiar">Copiar números</button>${provaSocial(i)}</div>
+      </div></section>`;
+  }
+  function contarSorteios() {
+    document.querySelectorAll('.pk-sort-tempo[data-alvo]').forEach((t) => {
+      let s = Math.max(0, Math.floor((new Date(t.dataset.alvo) - Date.now()) / 1000));
+      const v = [Math.floor(s / 86400), Math.floor(s % 86400 / 3600), Math.floor(s % 3600 / 60), s % 60].map((x) => String(x).padStart(2, '0'));
+      t.querySelectorAll('b').forEach((b, k) => { if (b.textContent !== v[k]) b.textContent = v[k]; });
+    });
+  }
+  setInterval(contarSorteios, 1000);
+  function montarSorteios() {
+    if (!rota().startsWith('/meus-numeros')) return;
+    const main = document.querySelector('main'); if (!main) return;
+    const orig = main.querySelector(':scope > div.flex-col'); if (!orig) return;
+    if (!orig.hasAttribute('data-pk-sorteios-orig')) orig.setAttribute('data-pk-sorteios-orig', '');
+    if (main.querySelector(':scope > .pk-sorteios')) return;
+    const box = document.createElement('div'); box.className = 'pk-sorteios';
+    box.innerHTML = SORTEIOS.map(cartaoSorteio).join('');
+    box.addEventListener('click', async (e) => {
+      const b = e.target.closest('button'); if (!b) return;
+      if (b.classList.contains('pk-sort-btn')) {
+        const lista = b.nextElementSibling; const abrir = lista.hidden;
+        lista.hidden = !abrir; b.setAttribute('aria-expanded', String(abrir));
+        if (abrir) { const g = lista.querySelector('.pk-nums'); g.replaceWith(g.cloneNode(true)); } // reinicia a entrada dos bilhetes
+      } else if (b.classList.contains('pk-sort-copiar')) {
+        const t = [...b.parentElement.querySelectorAll('.pk-nums span')].map((s) => s.textContent).join(', ');
+        try { await navigator.clipboard.writeText(t); b.textContent = 'Números copiados!'; } catch { b.textContent = 'Não deu para copiar'; }
+        setTimeout(() => { b.textContent = 'Copiar números'; }, 1600);
+      }
+    });
+    orig.after(box); contarSorteios();
+  }
+
   function montar() {
     if (!document.getElementById('pk-estilo')) document.head.appendChild(st);
+    enfeitarNumeros();
+    montarSorteios();
     classes();
     montarMenuDeBaixo();
     creditosNoHeader();
