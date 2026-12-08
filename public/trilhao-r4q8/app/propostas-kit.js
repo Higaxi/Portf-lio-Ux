@@ -292,7 +292,7 @@ main:has(> .pk-sorteios) > [data-pk-sorteios-orig],main:has(> .pk-sorteios) > p:
 .pk-sort{border-radius:22px;overflow:hidden;background:linear-gradient(165deg,var(--pk-1,#8e2340),var(--pk-3,#3a0818));box-shadow:0 14px 30px -18px rgba(0,0,0,.65)}
 .pk-sort-banner{position:relative;aspect-ratio:2/1;background:linear-gradient(135deg,var(--pk-2,#5e1229),var(--pk-3,#3a0818))}
 .pk-sort-banner img{display:block;width:100%;height:100%;object-fit:cover}
-.pk-sort-banner[data-id="sonhos-buq"]{aspect-ratio:2790/1347;overflow:hidden}.pk-sort-banner[data-id="sonhos-buq"] img{position:absolute;width:122.08%;height:126.43%;left:-11.18%;top:-3.71%;max-width:none;object-fit:fill}
+.pk-sort-banner[data-id="sonhos-buq"]{aspect-ratio:2790/1610;overflow:hidden;background:#fff}.pk-sort-banner[data-id="sonhos-buq"] img{position:absolute;width:122.08%;height:105.78%;left:-11.18%;top:-3.11%;max-width:none;object-fit:fill}
 .pk-sort-ph{display:none;position:absolute;inset:0;flex-direction:column;align-items:center;justify-content:center;gap:4px;color:#fff;text-align:center}
 .pk-sort-ph b{font-size:22px;font-weight:800}.pk-sort-ph i{font-style:normal;font-weight:800;font-size:28px;color:#ffcf5a}
 .pk-sort-banner.sem img{display:none}.pk-sort-banner.sem .pk-sort-ph{display:flex}
