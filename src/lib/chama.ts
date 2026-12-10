@@ -16,11 +16,15 @@ export const DESTINO_SECRETO = `${CAMINHO_CHAMA}processo`;
 export const CAMINHO_PROPOSTAS = "/trilhao-r4q8/app/home/?propostas=1";
 export const CAMINHO_TRILHAO = "/trilhao-r4q8/";
 
+// ROB RUN: conferidor de coleções (cola o print do inventário e marca o que é de coleção), estático em public/robrun-v3k8/
+export const CAMINHO_ROBRUN = "/robrun-v3k8/";
+
 // nomes aceitos na caixa "Qual o nome do projeto secreto?" (sem acento, maiúscula ou espaço) e para onde cada um leva
 const PROJETOS_SECRETOS: Record<string, string> = {
   wefit: DESTINO_SECRETO,
   trilhao: CAMINHO_TRILHAO,
   propostas: CAMINHO_PROPOSTAS,
+  robrun: CAMINHO_ROBRUN,
 };
 
 /** O destino escondido do projeto com esse nome, ou null se o nome não confere. */

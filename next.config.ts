@@ -32,6 +32,9 @@ const nextConfig: NextConfig = {
       // os arquivos existentes são servidos antes; cada tela abre o index.html da pasta dela
       { source: "/trilhao-r4q8/app", destination: "/trilhao-r4q8/app/index.html" },
       { source: "/trilhao-r4q8/app/:path*", destination: "/trilhao-r4q8/app/:path*/index.html" },
+      // ROB RUN: conferidor de coleções (nome "robrun" na tecla L), estático em public/robrun-v3k8/ (a página usa <base href="/robrun-v3k8/">)
+      { source: "/robrun-v3k8", destination: "/robrun-v3k8/index.html" },
+      { source: "/robrun-v3k8/", destination: "/robrun-v3k8/index.html" },
     ];
   },
   // link escondido: fora de buscadores
@@ -41,6 +44,8 @@ const nextConfig: NextConfig = {
       { source: "/wefit-chama-k7x9", headers: [{ key: "X-Robots-Tag", value: "noindex, nofollow, noarchive" }] },
       { source: "/trilhao-r4q8/:path*", headers: [{ key: "X-Robots-Tag", value: "noindex, nofollow, noarchive" }] },
       { source: "/trilhao-r4q8", headers: [{ key: "X-Robots-Tag", value: "noindex, nofollow, noarchive" }] },
+      { source: "/robrun-v3k8/:path*", headers: [{ key: "X-Robots-Tag", value: "noindex, nofollow, noarchive" }] },
+      { source: "/robrun-v3k8", headers: [{ key: "X-Robots-Tag", value: "noindex, nofollow, noarchive" }] },
     ];
   },
   images: {

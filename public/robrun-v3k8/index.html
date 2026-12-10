@@ -1,0 +1,355 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<base href="/robrun-v3k8/">
+<meta name="robots" content="noindex, nofollow">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ROB RUN · Conferir coleções</title>
+<style>
+  :root {
+    --fundo: #121412; --painel: #1c1f1c; --borda: #2c312c; --texto: #e8ebe8; --suave: #9aa39a;
+    --guardar: #b6f23a; --vender: #ff6b4a; --ouro: #ffc94a;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--fundo); color: var(--texto); font: 15px/1.45 system-ui, "Segoe UI", sans-serif; }
+  header { padding: 20px 28px 8px; display: flex; align-items: baseline; gap: 14px; flex-wrap: wrap; }
+  h1 { margin: 0; font-size: 22px; letter-spacing: .3px; }
+  header p { margin: 0; color: var(--suave); }
+  main { padding: 12px 28px 40px; display: grid; grid-template-columns: minmax(0, 1fr) 380px; gap: 20px; }
+  @media (max-width: 1000px) { main { grid-template-columns: 1fr; } }
+  .soltar { border: 2px dashed var(--borda); border-radius: 14px; background: var(--painel); min-height: 340px;
+            display: grid; place-items: center; text-align: center; padding: 24px; cursor: pointer; position: relative; }
+  .soltar.ativo { border-color: var(--guardar); }
+  .soltar strong { display: block; font-size: 18px; margin-bottom: 6px; }
+  .soltar span { color: var(--suave); }
+  .soltar canvas { max-width: 100%; height: auto; border-radius: 8px; display: none; }
+  .soltar.com-print { padding: 10px; cursor: default; }
+  .soltar.com-print canvas { display: block; }
+  .convite { outline: none; caret-color: transparent; cursor: text; padding: 40px; width: 100%; }
+  .convite:focus strong { color: var(--guardar); }
+  .soltar.com-print .convite { display: none; }
+  .carregando { position: absolute; inset: 0; background: rgba(18,20,18,.75); display: none; place-items: center; border-radius: 12px; font-weight: 600; }
+  .carregando.visivel { display: grid; }
+  .acoes { display: flex; gap: 10px; margin-top: 10px; flex-wrap: wrap; align-items: center; }
+  button { background: var(--guardar); color: #10140a; border: 0; border-radius: 9px; padding: 9px 16px; font-weight: 700; cursor: pointer; font-size: 14px; }
+  button.secundario { background: transparent; color: var(--texto); border: 1px solid var(--borda); }
+  .legenda { color: var(--suave); font-size: 13px; display: flex; gap: 14px; }
+  .legenda i { display: inline-block; width: 11px; height: 11px; border-radius: 3px; margin-right: 5px; vertical-align: -1px; }
+  aside { display: flex; flex-direction: column; gap: 16px; }
+  section { background: var(--painel); border: 1px solid var(--borda); border-radius: 14px; padding: 14px 16px; }
+  section h2 { margin: 0 0 10px; font-size: 15px; display: flex; justify-content: space-between; align-items: center; }
+  section h2 small { color: var(--suave); font-weight: 500; }
+  .vazio { color: var(--suave); margin: 0; font-size: 14px; }
+  ul { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 8px; }
+  li.item { display: grid; grid-template-columns: 40px 1fr auto; gap: 10px; align-items: center; }
+  li.item img { width: 40px; height: 40px; object-fit: contain; background: #262a26; border-radius: 7px; padding: 3px; }
+  li.item b { display: block; font-size: 14px; }
+  li.item span { color: var(--suave); font-size: 12.5px; }
+  .preco { font-variant-numeric: tabular-nums; color: var(--suave); font-size: 13px; }
+  .guardar h2 { color: var(--guardar); }
+  .vender h2 { color: var(--vender); }
+  section.todas { margin-top: 18px; }
+  .todas-topo { display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; margin-bottom: 12px; }
+  .todas-topo h2 { margin: 0; }
+  .filtros { display: flex; gap: 6px; }
+  .filtro { background: transparent; color: var(--suave); border: 1px solid var(--borda); padding: 6px 12px; font-weight: 600; font-size: 13px; }
+  .filtro span { opacity: .7; font-weight: 500; }
+  .filtro.ativo { background: var(--texto); color: #10140a; border-color: var(--texto); }
+  .grade { display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 10px; }
+  .colecao { background: #171a17; border: 1px solid var(--borda); border-radius: 12px; padding: 10px 12px; }
+  .colecao.comecada { border-color: #4a5a2a; }
+  .colecao.completa { border-color: var(--guardar); box-shadow: 0 0 0 1px var(--guardar) inset; }
+  .colecao .topo { display: flex; justify-content: space-between; align-items: baseline; font-size: 13px; margin-bottom: 8px; gap: 8px; }
+  .colecao .topo b { color: var(--ouro); font-size: 14px; }
+  .colecao .topo span { color: var(--suave); }
+  .colecao.comecada .topo span { color: var(--guardar); font-weight: 700; }
+  .barra { height: 4px; background: #262a26; border-radius: 4px; margin-bottom: 8px; overflow: hidden; }
+  .barra i { display: block; height: 100%; background: var(--guardar); }
+  .pecas { display: flex; flex-direction: column; gap: 5px; }
+  .peca { display: grid; grid-template-columns: 34px 1fr auto; gap: 8px; align-items: center; font-size: 13px; opacity: .55; }
+  .peca.tem { opacity: 1; }
+  .peca img { width: 34px; height: 34px; object-fit: contain; background: #262a26; border-radius: 6px; padding: 2px; }
+  .peca.tem img { outline: 2px solid var(--guardar); }
+  .peca em { font-style: normal; font-size: 12px; font-weight: 700; color: var(--suave); }
+  .peca.tem em { color: var(--guardar); }
+  .aviso { color: var(--suave); font-size: 12.5px; margin: 0; }
+  .erro { color: var(--vender); }
+  li.item, .peca { cursor: pointer; border-radius: 8px; }
+  li.item:hover, .peca:hover { background: #242824; }
+  .peca:hover { opacity: 1; }
+  .dica-mapa { color: var(--suave); font-size: 12.5px; margin: 6px 0 0; }
+  dialog { background: var(--painel); color: var(--texto); border: 1px solid var(--borda); border-radius: 16px; padding: 0; width: min(560px, 94vw); }
+  dialog::backdrop { background: rgba(0,0,0,.6); }
+  .janela { padding: 18px 20px; }
+  .janela-topo { display: grid; grid-template-columns: 64px 1fr auto; gap: 14px; align-items: center; margin-bottom: 12px; }
+  .janela-topo img { width: 64px; height: 64px; object-fit: contain; background: #262a26; border-radius: 10px; padding: 6px; }
+  .janela-topo b { font-size: 17px; display: block; }
+  .janela-topo span { color: var(--suave); font-size: 13px; }
+  .fechar { background: transparent; color: var(--suave); border: 1px solid var(--borda); padding: 6px 10px; }
+  .onde { background: #171a17; border: 1px solid var(--borda); border-radius: 10px; padding: 12px 14px; margin: 0 0 12px; }
+  .lugares { display: flex; flex-wrap: wrap; gap: 6px; margin: 8px 0 0; }
+  .lugares a { color: var(--texto); background: #262a26; border-radius: 999px; padding: 4px 10px; font-size: 13px; text-decoration: none; }
+  .lugares a:hover { background: #333a33; }
+  .botao-link { display: inline-block; background: var(--guardar); color: #10140a; border-radius: 9px; padding: 9px 16px; font-weight: 700; text-decoration: none; font-size: 14px; }
+  .botao-link.secundario { background: transparent; color: var(--texto); border: 1px solid var(--borda); margin-left: 6px; }
+</style>
+</head>
+<body>
+<header>
+  <h1>ROB RUN · Conferir coleções</h1>
+  <p>Cole (Ctrl+V), arraste ou escolha o print do inventário aberto.</p>
+</header>
+<main>
+  <div>
+    <div class="soltar" id="soltar">
+      <div class="convite" id="convite" contenteditable="true" spellcheck="false" aria-label="Cole o print aqui">
+        <strong>Cole o print aqui</strong>
+        <span>Ctrl+V · botão direito e Colar · botão Colar print · ou arraste o arquivo</span>
+      </div>
+      <canvas id="tela"></canvas>
+      <div class="carregando" id="carregando">Conferindo os itens…</div>
+    </div>
+    <div class="acoes">
+      <button id="colar">Colar print</button>
+      <button class="secundario" id="escolher">Escolher arquivo</button>
+      <button class="secundario" id="limpar">Limpar</button>
+      <div class="legenda"><span><i style="background:var(--guardar)"></i>Guardar (coleção)</span><span><i style="background:var(--vender)"></i>Pode vender</span></div>
+      <input type="file" id="arquivo" accept="image/*" hidden>
+    </div>
+    <p class="aviso" id="status" style="margin-top:10px"></p>
+    <section class="todas">
+      <div class="todas-topo">
+        <h2>Coleções disponíveis</h2>
+        <div class="filtros" role="tablist">
+          <button class="filtro ativo" data-filtro="todas">Todas <span id="f-todas"></span></button>
+          <button class="filtro" data-filtro="comecadas">Começadas <span id="f-comecadas"></span></button>
+          <button class="filtro" data-filtro="completas">Completas <span id="f-completas"></span></button>
+        </div>
+      </div>
+      <div class="grade" id="colecoes"></div>
+    </section>
+  </div>
+  <aside>
+    <section class="guardar"><h2>Guardar: é de coleção <small id="n-guardar"></small></h2><ul id="lista-guardar"><p class="vazio">Nada conferido ainda.</p></ul></section>
+    <section class="vender"><h2>Pode vender <small id="n-vender"></small></h2><ul id="lista-vender"><p class="vazio">Nada conferido ainda.</p></ul></section>
+    <p class="aviso">Clique em qualquer item para ver onde ele aparece no mapa.</p>
+    <p class="aviso">A quantidade de pilhas (ex.: 10× Álcool) não é lida no print: cada item achado conta como 1. Dados do MetaForge.</p>
+  </aside>
+</main>
+<dialog id="janela-mapa"><div class="janela" id="conteudo-mapa"></div></dialog>
+<script src="reconhecer.js"></script>
+<script>
+const $ = (id) => document.getElementById(id);
+const dinheiro = (v) => v ? "$" + Number(v).toLocaleString("pt-BR") : "—";
+let DADOS = null;
+let imagemAtual = null;
+let ACHADOS = new Map();
+let FILTRO = "todas";
+
+const META = "https://metaforge.app/rob-run/pt";
+Promise.all(["dados/itens.json", "dados/colecoes.json", "dados/locais.json"].map((u) => fetch(u).then((r) => r.json()))).then(([itens, colecoes, locais]) => {
+  const info = {};
+  for (const [nome, id, raridade, categoria, preco] of itens) info[id] = { nome, raridade, categoria, preco };
+  DADOS = { itens: info, colecoes, locais };
+  mostrarColecoes();
+  esperarOpenCV().catch(() => {});
+});
+
+function abrirMapa(id) {
+  const item = DADOS.itens[id];
+  if (!item) return;
+  const [slug, g] = DADOS.locais.itens[id] || [];
+  const [filtro, tipoPonto, idxLugares] = DADOS.locais.grupos[g] || ["", "", []];
+  const lugares = idxLugares.map((i) => DADOS.locais.lugares[i]);
+  const mapa = filtro && filtro !== "looty-bay" ? `looty-bay?filters=${filtro},districts` : "looty-bay";
+  const onde = tipoPonto ? `Aparece nos pontos de saque marcados como <b>${tipoPonto}</b>.` : "";
+  const lugaresHtml = lugares.length
+    ? `<div style="margin-top:8px"><b>Pode aparecer em</b><div class="lugares">${lugares.map(([marcador, nome]) => `<a href="${META}/map/looty-bay?markerID=${marcador}" target="_blank" rel="noopener">${nome}</a>`).join("")}</div></div>`
+    : "";
+  $("conteudo-mapa").innerHTML = `
+    <div class="janela-topo"><img src="icones/${id}.webp" alt=""><div><b>${item.nome}</b><span>${[item.raridade, item.categoria, dinheiro(item.preco)].filter(Boolean).join(" · ")}</span></div><button class="fechar" id="fechar-mapa">Fechar</button></div>
+    <div class="onde"><p style="margin:0">${onde || (lugares.length ? "Cai em lugares específicos do mapa." : "O MetaForge ainda não mostra onde esse item aparece.")}</p>${lugaresHtml}</div>
+    <a class="botao-link" href="${META}/map/${mapa}" target="_blank" rel="noopener">Abrir no mapa interativo</a>
+    ${slug ? `<a class="botao-link secundario" href="${META}/database/${slug}" target="_blank" rel="noopener">Ficha no MetaForge</a>` : ""}`;
+  $("fechar-mapa").addEventListener("click", () => $("janela-mapa").close());
+  $("janela-mapa").showModal();
+}
+
+document.addEventListener("click", (e) => {
+  const alvo = e.target.closest("[data-id]");
+  if (alvo) abrirMapa(alvo.dataset.id);
+});
+$("janela-mapa").addEventListener("click", (e) => { if (e.target === $("janela-mapa")) $("janela-mapa").close(); });
+
+function mostrarColecoes() {
+  if (!DADOS) return;
+  const lista = DADOS.colecoes
+    .map((c) => {
+      const pecas = c.itens.map(([id, qtd]) => ({ id, qtd, tem: Math.min(ACHADOS.get(id) || 0, qtd) }));
+      const feitas = pecas.reduce((s, p) => s + p.tem, 0);
+      const total = pecas.reduce((s, p) => s + p.qtd, 0);
+      const venda = pecas.reduce((s, p) => s + (DADOS.itens[p.id]?.preco || 0) * p.qtd, 0);
+      return { ...c, pecas, feitas, total, venda };
+    })
+    .sort((a, b) => b.feitas / b.total - a.feitas / a.total || b.caixote - a.caixote);
+  const comecadas = lista.filter((c) => c.feitas > 0);
+  const completas = lista.filter((c) => c.feitas === c.total);
+  $("f-todas").textContent = lista.length;
+  $("f-comecadas").textContent = comecadas.length;
+  $("f-completas").textContent = completas.length;
+  const mostrar = FILTRO === "comecadas" ? comecadas : FILTRO === "completas" ? completas : lista;
+  $("colecoes").innerHTML = mostrar.length
+    ? mostrar.map((c) => {
+        const estado = c.feitas === c.total ? "completa" : c.feitas > 0 ? "comecada" : "";
+        const texto = c.feitas === c.total ? "Completa!" : c.feitas > 0 ? `${c.feitas} de ${c.total}` : `${c.total} peças`;
+        return `<div class="colecao ${estado}">
+          <div class="topo"><b>Caixote ${dinheiro(c.caixote)}${c.tipo ? " · " + c.tipo : ""}</b><span>${texto}</span></div>
+          <div class="barra"><i style="width:${(c.feitas / c.total) * 100}%"></i></div>
+          <div class="pecas">${c.pecas.map((p) => `<div class="peca ${p.tem ? "tem" : ""}" data-id="${p.id}"><img src="icones/${p.id}.webp" alt=""><span>${DADOS.itens[p.id]?.nome || p.id}</span><em>${p.qtd > 1 ? `${p.tem}/${p.qtd}` : p.tem ? "✓" : ""}</em></div>`).join("")}</div>
+        </div>`;
+      }).join("")
+    : `<p class="vazio">${FILTRO === "completas" ? "Nenhuma coleção completa com esse print." : "Nenhuma coleção começada com esse print."}</p>`;
+}
+
+document.querySelectorAll(".filtro").forEach((botao) => botao.addEventListener("click", () => {
+  FILTRO = botao.dataset.filtro;
+  document.querySelectorAll(".filtro").forEach((b) => b.classList.toggle("ativo", b === botao));
+  mostrarColecoes();
+}));
+
+function colecoesDoItem(id) {
+  return DADOS.colecoes.map((c, i) => ({ ...c, indice: i })).filter((c) => c.itens.some(([item]) => item === id));
+}
+
+function desenhar(img, itens) {
+  const tela = $("tela");
+  tela.width = img.naturalWidth; tela.height = img.naturalHeight;
+  const ctx = tela.getContext("2d");
+  ctx.drawImage(img, 0, 0);
+  const grossura = Math.max(3, Math.round(img.naturalHeight / 300));
+  ctx.font = `700 ${Math.max(14, Math.round(img.naturalHeight / 62))}px system-ui, sans-serif`;
+  for (const item of itens) {
+    const [x, y, w, h] = item.caixa;
+    const cor = item.guardar ? "#b6f23a" : "#ff6b4a";
+    ctx.lineWidth = grossura; ctx.strokeStyle = cor;
+    ctx.strokeRect(x - 4, y - 4, w + 8, h + 8);
+    const rotulo = item.guardar ? "COLEÇÃO" : "VENDER";
+    const tw = ctx.measureText(rotulo).width + 10;
+    const th = parseInt(ctx.font.match(/(\d+)px/)[1]) + 6;
+    ctx.fillStyle = cor; ctx.fillRect(x - 4, y - 4 - th, tw, th);
+    ctx.fillStyle = "#10140a"; ctx.fillText(rotulo, x + 1, y - 4 - 6);
+  }
+}
+
+function linhaItem(item, extra, direita) {
+  return `<li class="item" data-id="${item.id}"><img src="icones/${item.id}.webp" alt=""><div><b>${item.nome}</b><span>${extra}</span></div><div class="preco">${direita}</div></li>`;
+}
+
+function mostrarResultado(itens) {
+  const guardar = itens.filter((i) => i.guardar);
+  const vender = itens.filter((i) => !i.guardar);
+  $("n-guardar").textContent = guardar.length ? guardar.length + " itens" : "";
+  $("n-vender").textContent = vender.length ? vender.length + " itens" : "";
+
+  $("lista-guardar").innerHTML = guardar.length
+    ? guardar.map((i) => linhaItem(i, i.colecoes.map((c) => "caixote de " + dinheiro(c.caixote)).join(" · "), dinheiro(i.preco))).join("")
+    : '<p class="vazio">Nenhum item de coleção no print.</p>';
+
+  const somaVenda = vender.reduce((s, i) => s + (i.preco || 0), 0);
+  $("lista-vender").innerHTML = vender.length
+    ? vender.map((i) => linhaItem(i, i.categoria || "", dinheiro(i.preco))).join("") + `<p class="aviso" style="margin-top:6px">Total aproximado: <b>${dinheiro(somaVenda)}</b></p>`
+    : '<p class="vazio">Nada para vender no print.</p>';
+
+  const achados = new Map();
+  for (const i of itens) achados.set(i.id, (achados.get(i.id) || 0) + 1);
+  ACHADOS = achados;
+  mostrarColecoes();
+}
+
+async function analisar(arquivo) {
+  if (!arquivo || !arquivo.type.startsWith("image/")) return;
+  const url = URL.createObjectURL(arquivo);
+  const img = new Image();
+  img.src = url;
+  await img.decode();
+  imagemAtual = img;
+  $("soltar").classList.add("com-print");
+  desenhar(img, []);
+  $("carregando").textContent = "Preparando o leitor…";
+  $("carregando").classList.add("visivel");
+  $("status").textContent = "";
+  const inicio = performance.now();
+  try {
+    const achados = await reconhecerPrint(img, Object.keys(DADOS.itens), (texto) => { $("carregando").textContent = texto; });
+    const itens = achados.map((i) => {
+      const colecoes = colecoesDoItem(i.id);
+      return { ...i, ...DADOS.itens[i.id], colecoes, guardar: colecoes.length > 0 };
+    });
+    desenhar(img, itens);
+    mostrarResultado(itens);
+    $("status").textContent = `${itens.length} itens de valor reconhecidos em ${((performance.now() - inicio) / 1000).toFixed(1)} s.`;
+  } catch (erro) {
+    $("status").innerHTML = `<span class="erro">Não deu para conferir: ${erro.message}</span>`;
+  } finally {
+    $("carregando").classList.remove("visivel");
+  }
+}
+
+function imagemDaColagem(dados) {
+  const item = [...(dados?.items || [])].find((i) => i.type.startsWith("image/"));
+  return item ? item.getAsFile() : null;
+}
+
+document.addEventListener("paste", (e) => {
+  e.preventDefault();
+  const arquivo = imagemDaColagem(e.clipboardData);
+  if (arquivo) analisar(arquivo);
+  else $("status").innerHTML = '<span class="erro">Não há imagem copiada. Tire o print (PrtSc ou Win+Shift+S) e cole de novo.</span>';
+});
+
+// o campo de colar não aceita texto digitado, só a colagem
+$("convite").addEventListener("beforeinput", (e) => { if (e.inputType !== "insertFromPaste") e.preventDefault(); });
+$("convite").addEventListener("drop", (e) => e.preventDefault());
+
+function pedirCtrlV() {
+  if ($("soltar").classList.contains("com-print")) $("limpar").click();
+  $("convite").focus();
+  $("status").innerHTML = '<b style="color:var(--guardar)">Agora aperte Ctrl+V</b> para colar o print.';
+}
+
+$("colar").addEventListener("click", async () => {
+  if (!navigator.clipboard?.read) return pedirCtrlV();
+  try {
+    const itens = await navigator.clipboard.read();
+    for (const item of itens) {
+      const tipo = item.types.find((t) => t.startsWith("image/"));
+      if (tipo) {
+        const blob = await item.getType(tipo);
+        return analisar(new File([blob], "print.png", { type: tipo }));
+      }
+    }
+    $("status").innerHTML = '<span class="erro">Não há imagem copiada. Tire o print (PrtSc ou Win+Shift+S) e tente de novo.</span>';
+  } catch {
+    // sem permissão para ler a área de transferência: deixa o campo pronto para o Ctrl+V
+    pedirCtrlV();
+  }
+});
+const zona = $("soltar");
+zona.addEventListener("dragover", (e) => { e.preventDefault(); zona.classList.add("ativo"); });
+zona.addEventListener("dragleave", () => zona.classList.remove("ativo"));
+zona.addEventListener("drop", (e) => { e.preventDefault(); zona.classList.remove("ativo"); analisar(e.dataTransfer.files[0]); });
+zona.addEventListener("click", () => { if (!zona.classList.contains("com-print")) $("convite").focus(); });
+$("escolher").addEventListener("click", () => $("arquivo").click());
+$("arquivo").addEventListener("change", (e) => analisar(e.target.files[0]));
+$("limpar").addEventListener("click", () => {
+  zona.classList.remove("com-print");
+  for (const id of ["lista-guardar", "lista-vender"]) $(id).innerHTML = '<p class="vazio">Nada conferido ainda.</p>';
+  ACHADOS = new Map();
+  mostrarColecoes();
+  $("n-guardar").textContent = $("n-vender").textContent = $("status").textContent = "";
+  $("arquivo").value = "";
+});
+</script>
+</body>
+</html>
