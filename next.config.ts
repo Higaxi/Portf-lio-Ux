@@ -46,6 +46,8 @@ const nextConfig: NextConfig = {
       { source: "/trilhao-r4q8", headers: [{ key: "X-Robots-Tag", value: "noindex, nofollow, noarchive" }] },
       { source: "/robrun-v3k8/:path*", headers: [{ key: "X-Robots-Tag", value: "noindex, nofollow, noarchive" }] },
       { source: "/robrun-v3k8", headers: [{ key: "X-Robots-Tag", value: "noindex, nofollow, noarchive" }] },
+      // Barone Prêmios (nome "barone" na tecla L): protótipos estáticos em public/barone-b7m4/
+      { source: "/barone-b7m4/:path*", headers: [{ key: "X-Robots-Tag", value: "noindex, nofollow, noarchive" }] },
     ];
   },
   images: {
