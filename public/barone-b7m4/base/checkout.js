@@ -83,28 +83,26 @@ document.body.innerHTML = `
     </div>
   </div>
   <div class="ck-vitrines">
-    ${PARCEIROS.map((p) => `
+    ${PARCEIROS.map((p, i) => `
     <article class="ck-vitrine" data-p="${p.id}" style="--marca:${p.cor}" aria-labelledby="ck-v-${p.id}">
       <header class="ck-vitrine__cab">
         <span class="ck-vitrine__logo">${p.logo ? `<img src="${p.logo}" alt="" loading="lazy">` : `<b>${esc(p.nome)}</b>`}</span>
         <div class="ck-vitrine__nome"><h3 id="ck-v-${p.id}">${esc(p.nome)}</h3><p>${esc(p.sub)}</p></div>
-        <div class="ck-setas">
-          <button type="button" data-dir="-1" aria-label="Ofertas anteriores de ${esc(p.nome)}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
-          <button type="button" data-dir="1" aria-label="Próximas ofertas de ${esc(p.nome)}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
-        </div>
       </header>
-      <ul class="ck-carrossel" tabindex="0" aria-label="Ofertas de ${esc(p.nome)}">
-        ${p.produtos.map(([nome, de, por, img]) => `
-        <li class="ck-produto">
+      <div class="ck-trilho">
+        <ul class="ck-carrossel${i % 2 ? " dir" : ""}" aria-label="Ofertas de ${esc(p.nome)}">
+          ${[0, 1].map((copia) => p.produtos.map(([nome, de, por, img]) => `
+        <li class="ck-produto"${copia ? ' aria-hidden="true"' : ""}>
           <div class="ck-produto__foto"><img src="${img}" alt="" loading="lazy" referrerpolicy="no-referrer"><span class="ck-produto__desc">-${Math.round((1 - por / de) * 100)}%</span></div>
           <div class="ck-produto__corpo">
             <h4>${esc(nome)}</h4>
             <p class="ck-produto__preco"><s>${brl(de)}</s> <b>${brl(por)}</b></p>
             <p class="ck-produto__ganhe">Ganhe <b>+${num(numerosDe(por))}</b> números</p>
-            <button type="button" class="ck-produto__comprar" data-parceiro="${esc(p.nome)}">Comprar na loja <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"/></svg></button>
+            <button type="button" class="ck-produto__comprar"${copia ? ' tabindex="-1"' : ""} data-parceiro="${esc(p.nome)}">Comprar <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"/></svg></button>
           </div>
-        </li>`).join("")}
-      </ul>
+        </li>`).join("")).join("")}
+        </ul>
+      </div>
     </article>`).join("")}
   </div>
 </section>
@@ -269,23 +267,6 @@ filtros.forEach((b) =>
     $$(".ck-vitrine").forEach((v) => (v.hidden = b.dataset.p !== "todos" && v.dataset.p !== b.dataset.p));
   }),
 );
-const suave = () => (matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth");
-$$(".ck-setas button").forEach((b) =>
-  b.addEventListener("click", () => {
-    const lista = b.closest(".ck-vitrine").querySelector(".ck-carrossel");
-    lista.scrollBy({ left: Number(b.dataset.dir) * lista.clientWidth * 0.8, behavior: suave() });
-  }),
-);
-$$(".ck-carrossel").forEach((lista) => {
-  const setas = lista.closest(".ck-vitrine").querySelectorAll(".ck-setas button");
-  const marca = () => {
-    setas[0].disabled = lista.scrollLeft < 4;
-    setas[1].disabled = lista.scrollLeft + lista.clientWidth > lista.scrollWidth - 4;
-  };
-  lista.addEventListener("scroll", marca, { passive: true });
-  addEventListener("resize", marca);
-  marca();
-});
 $$(".ck-produto__comprar").forEach((b) =>
   b.addEventListener("click", () => {
     const n = b.closest(".ck-produto").querySelector(".ck-produto__ganhe b").textContent;
@@ -305,30 +286,3 @@ function aviso(t) {
   tAviso = setTimeout(() => el.classList.remove("on"), 4500);
 }
 
-/* ---------- carrossel passando sozinho ---------- */
-// avança um card a cada 3,2 s, volta ao começo no fim; para com mouse, toque ou foco, fora da tela e com "reduzir movimento"
-const semMovimento = matchMedia("(prefers-reduced-motion: reduce)");
-$$(".ck-carrossel").forEach((lista, i) => {
-  let parado = false;
-  let visivel = false;
-  let retomar;
-  const pausa = () => { parado = true; clearTimeout(retomar); };
-  const solta = (ms = 2500) => { clearTimeout(retomar); retomar = setTimeout(() => (parado = false), ms); };
-  lista.addEventListener("pointerenter", pausa);
-  lista.addEventListener("pointerleave", () => solta(800));
-  lista.addEventListener("touchstart", pausa, { passive: true });
-  lista.addEventListener("touchend", () => solta(4000), { passive: true });
-  lista.addEventListener("focusin", pausa);
-  lista.addEventListener("focusout", () => solta(1500));
-  lista.closest(".ck-vitrine").querySelectorAll(".ck-setas button").forEach((b) => b.addEventListener("click", () => (pausa(), solta(5000))));
-  new IntersectionObserver(([e]) => (visivel = e.isIntersecting), { threshold: 0.4 }).observe(lista);
-  setTimeout(() => {
-    setInterval(() => {
-      if (parado || !visivel || semMovimento.matches || document.hidden || lista.closest("[hidden]")) return;
-      const card = lista.querySelector(".ck-produto");
-      const passo = card.getBoundingClientRect().width + parseFloat(getComputedStyle(lista).columnGap || 0);
-      const noFim = lista.scrollLeft + lista.clientWidth >= lista.scrollWidth - 4;
-      lista.scrollTo({ left: noFim ? 0 : lista.scrollLeft + passo, behavior: "smooth" });
-    }, 3200);
-  }, i * 450);
-});
