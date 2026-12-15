@@ -1,0 +1,18 @@
+/* V5 · Clube privado */
+:root{
+  --ck-bg:#f7f8f2; --ck-line:#e3e6da; --ck-muted:#585858;
+  --ck-radius:18px; --ck-radius-sm:12px;
+  --ck-card-border:1px solid rgba(214,170,50,.35);
+  --ck-shadow:0 1px 2px rgba(6,46,18,.05),0 26px 50px -34px rgba(6,46,18,.45);
+}
+.ck-topo{box-shadow:inset 0 -1px 0 rgba(249,200,80,.45)}
+body{background:radial-gradient(900px 500px at 85% -10%,rgba(249,200,80,.16),transparent 60%),var(--ck-bg)}
+.ck-caixa{position:relative}
+.ck-caixa::before{content:"";position:absolute;inset:8px;border:1px solid rgba(249,200,80,.45);border-radius:12px;pointer-events:none}
+.ck-pacote[data-tom="platina"]{background:#062e12;color:#fff;border-color:#062e12}
+.ck-pacote[data-tom="platina"] .ck-pacote__nome{color:#f9c850}
+.ck-pacote[data-tom="platina"]:has(:checked){background:#062e12}
+.ck-pacote[data-tom="platina"]:has(:checked) .ck-pacote__qtd{color:#f9c850}
+.ck-pacote[data-tom="ouro"]{border-color:rgba(249,200,80,.9)}
+.ck-sorteio__foto::after{content:"";position:absolute;inset:8px;border:1px solid rgba(249,200,80,.7);border-radius:10px;pointer-events:none}
+@media (min-width:900px){.ck-sorteio__nome{font-size:32px}.ck-total b{font-size:32px}}

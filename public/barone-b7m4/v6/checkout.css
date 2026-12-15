@@ -1,0 +1,27 @@
+/* V6 · Galeria suíça */
+:root{
+  --ck-bg:#f7f8f2; --ck-line:#dcdfd4; --ck-muted:#555;
+  --ck-radius:8px; --ck-radius-sm:6px;
+  --ck-card-border:1px solid #141414; --ck-shadow:none; --ck-title-track:-.04em;
+}
+body{counter-reset:secao}
+.ck-caixa,.ck-loja__intro{counter-increment:secao}
+.ck-caixa::before,.ck-loja__intro::before{content:counter(secao,decimal-leading-zero) " —";font-size:11px;font-weight:700;letter-spacing:.14em;color:#141414}
+.ck-loja__intro::before{order:-1}
+.ck-pacote{border:1px solid #141414;border-radius:0}
+.ck-pacotes__lista{gap:0}
+.ck-pacote+.ck-pacote{border-left:0}
+.ck-pacote:first-child{border-radius:6px 0 0 6px}
+.ck-pacote:last-child{border-radius:0 6px 6px 0}
+.ck-pacote:has(:checked){transform:none;background:#141414;color:#fff;box-shadow:none}
+.ck-pacote:has(:checked) .ck-pacote__qtd{color:#fff}
+.ck-pacote:has(:checked) .ck-pacote__nome{color:#f9c850}
+.ck-pacote:has(:checked)::after{display:none}
+.ck-pagar{border-top:1px solid #141414}
+.ck-total b{font-size:34px;letter-spacing:-.04em}
+.ck-vitrine::before{display:none}
+.ck-vitrine__cab{border-bottom:1px solid #141414;padding-bottom:12px}
+.ck-produto{border-color:#141414;border-radius:0}
+.ck-produto:hover{transform:none;box-shadow:none;background:#f7f8f2}
+.ck-produto__desc{border-radius:0}
+@media (min-width:900px){.ck-sorteio__nome{font-size:36px}.ck-total b{font-size:44px}.ck-pacote__qtd{font-size:28px}}

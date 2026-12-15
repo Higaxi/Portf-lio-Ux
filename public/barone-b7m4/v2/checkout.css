@@ -1,0 +1,20 @@
+/* V2 · Vitrine branca */
+:root{
+  --ck-bg:#fff; --ck-surface:#fff; --ck-ink:#0b1b0d; --ck-muted:#566653; --ck-line:#e6ebe1;
+  --ck-green:#00731b; --ck-green-hover:#005c15; --ck-green-ink:#00731b; --ck-tint:rgba(0,115,27,.07);
+  --ck-dark:#06230f; --ck-dark-2:#041a0b; --ck-gold:#ffde59;
+  --ck-title-font:"Barlow Condensed","Arial Narrow",sans-serif; --ck-title-weight:800; --ck-title-track:0;
+  --ck-num-font:"Barlow Condensed","Arial Narrow",sans-serif;
+  --ck-mark-bg:#ffde59; --ck-mark-ink:#0b1b0d;
+  --ck-radius:24px; --ck-radius-sm:14px;
+  --ck-shadow:0 1px 2px rgba(11,27,13,.04),0 24px 48px -32px rgba(11,27,13,.35);
+  --ck-topo-bg:rgba(255,255,255,.92); --ck-topo-ink:#0b1b0d; --ck-aviso-bg:#ffde59; --ck-aviso-ink:#0b1b0d;
+}
+.ck-topo{border-bottom:1px solid var(--ck-line);backdrop-filter:blur(10px)}
+.ck-topo__seguro svg{color:var(--ck-green)}
+.ck-titulo{line-height:.92}
+.ck-sorteio__nome{font-size:24px;line-height:.92}
+.ck-relogio b,.ck-total b,.ck-pacote__qtd,.ck-produto__preco b{font-weight:800}
+.ck-pacote__qtd{font-size:22px}
+.ck-total b{font-size:32px}
+@media (min-width:900px){.ck-sorteio__nome{font-size:40px}.ck-pacote__qtd{font-size:28px}.ck-total b{font-size:38px}.ck-relogio b{font-size:28px}}

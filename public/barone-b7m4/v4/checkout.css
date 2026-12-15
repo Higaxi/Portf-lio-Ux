@@ -1,0 +1,29 @@
+/* V4 · Showroom automotivo */
+:root{
+  --ck-bg:#f7f8f2; --ck-line:#e2e5da; --ck-muted:#555;
+  --ck-radius:2px; --ck-radius-sm:2px;
+  --ck-shadow:none; --ck-title-track:-.035em;
+}
+.ck-caixa,.ck-sorteio,.ck-vitrine{border-color:var(--ck-line)}
+.ck-pacotes legend,.ck-total span,.ck-relogio__rot,.ck-pacote__nome{letter-spacing:.18em}
+.ck-pacote{border-width:1px}
+.ck-pacote:has(:checked){transform:none;box-shadow:inset 0 0 0 1px var(--ck-green)}
+.ck-pacote:has(:checked)::after{border-radius:0}
+.ck-relogio b,.ck-total b,.ck-pacote__qtd{font-weight:300;letter-spacing:-.03em}
+.ck-total b{font-size:32px}
+.ck-produto{border-radius:0}
+.ck-produto:hover{transform:none;box-shadow:none}
+.ck-produto__desc{border-radius:0;background:#141414;color:#fff}
+.ck-vitrine::before{height:1px}
+@media (min-width:900px){
+  .ck{grid-template-columns:minmax(0,1.35fr) minmax(0,1fr)}
+  .ck-sorteio{position:relative;border:0;background:#062e12}
+  .ck-sorteio__foto{min-height:360px}
+  .ck-sorteio__info{position:absolute;inset:auto 0 0;background:linear-gradient(transparent,rgba(4,27,11,.92) 55%);color:#fff;padding:60px 26px 22px}
+  .ck-sorteio__nome{font-size:42px}
+  .ck-sorteio__nome em{color:#f9c850}
+  .ck-relogio{color:rgba(255,255,255,.7)}
+  .ck-relogio b{color:#fff;font-size:30px}
+  .ck-pacote__qtd{font-size:26px}
+  .ck-total b{font-size:38px}
+}

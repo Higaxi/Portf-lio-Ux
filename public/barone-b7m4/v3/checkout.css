@@ -1,0 +1,25 @@
+/* V3 · Bilhete premiado */
+:root{
+  --ck-bg:#f4f7ef; --ck-surface:#fff; --ck-ink:#0b1b0d; --ck-muted:#566653; --ck-line:#dfe6d8;
+  --ck-green:#00731b; --ck-green-hover:#005c15; --ck-green-ink:#00731b; --ck-tint:rgba(0,115,27,.08);
+  --ck-dark:#06230f; --ck-dark-2:#041a0b; --ck-gold:#ffde59;
+  --ck-title-font:"Barlow Condensed","Arial Narrow",sans-serif; --ck-title-weight:900; --ck-title-style:italic; --ck-title-track:0;
+  --ck-num-font:"JetBrains Mono",ui-monospace,monospace;
+  --ck-mark-bg:#00731b; --ck-mark-ink:#fff;
+  --ck-radius:14px; --ck-radius-sm:8px; --ck-btn-radius:10px;
+  --ck-shadow:0 1px 0 rgba(0,0,0,.04),0 18px 30px -20px rgba(6,35,15,.35);
+}
+body{background:radial-gradient(#d5dfcd 1.2px,transparent 1.3px) 0 0/22px 22px,var(--ck-bg)}
+.ck-titulo{line-height:.95}
+.ck-sorteio__nome{font-size:24px}
+/* bilhete: picote tracejado e entalhes laterais */
+.ck-caixa,.ck-vitrine{position:relative;-webkit-mask:radial-gradient(circle 9px at 0 var(--furo,96px),#0000 98%,#000) left/51% 100% no-repeat,radial-gradient(circle 9px at 100% var(--furo,96px),#0000 98%,#000) right/51% 100% no-repeat;mask:radial-gradient(circle 9px at 0 var(--furo,96px),#0000 98%,#000) left/51% 100% no-repeat,radial-gradient(circle 9px at 100% var(--furo,96px),#0000 98%,#000) right/51% 100% no-repeat}
+.ck-caixa{--furo:calc(100% - 118px)}
+.ck-pagar{border-top:2px dashed var(--ck-line)}
+.ck-vitrine{--furo:66px}
+.ck-vitrine__cab{padding-bottom:12px;border-bottom:2px dashed var(--ck-line)}
+.ck-produto{border-style:dashed}
+.ck-pacote{border-style:dashed}
+.ck-pacote:has(:checked){border-style:solid}
+.ck-produto__desc,.ck-selo{font-family:"JetBrains Mono",monospace;letter-spacing:.04em}
+@media (min-width:900px){.ck-caixa{--furo:calc(100% - 92px)}.ck-vitrine{--furo:76px}.ck-sorteio__nome{font-size:38px}.ck-total b{font-size:30px}}
