@@ -199,3 +199,7 @@ a.x-card{display:block;cursor:pointer}
 /* telas cheias novas: sem a barra de baixo (o mapa da trilha e o story antigos mantêm) */
 .ph.fx:not([data-tela=trilha]):not([data-tela=story])>.nav,.ph.fx:not([data-tela=trilha]):not([data-tela=story])>.gift{display:none}
 .ph [hidden]{display:none!important}
+/* arrastar com o mouse */
+@media (pointer:fine){.ph{cursor:grab}.ph a,.ph button,.ph label,.ph input,.ph [data-ir],.ph [data-acao]{cursor:pointer}.ph input{cursor:text}.ph canvas{cursor:crosshair}}
+.ph.x-arrastando,.ph.x-arrastando *{cursor:grabbing!important;user-select:none}
+.ph img{-webkit-user-drag:none;user-select:none}

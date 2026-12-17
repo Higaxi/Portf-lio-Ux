@@ -229,3 +229,81 @@
     sorteioMilhao: "Sábado, 26/12 · 20h · Loteria Federal",
   };
 })();
+
+/* ---------- arrastar com o mouse (no PC, como o dedo no celular) ----------
+   Rola a tela na vertical e os carrosséis na horizontal. Se a pessoa arrastou, o clique de soltar não vale.
+   Fica de fora: campos, canvas (raspadinha) e qualquer coisa com data-sem-arrasto. */
+(() => {
+  const ph = window.TRI && window.TRI.ph;
+  if (!ph) return;
+  const rola = (el, eixo) => {
+    for (let e = el; e && e !== ph.parentElement; e = e.parentElement) {
+      const cs = getComputedStyle(e);
+      const ov = eixo === "x" ? cs.overflowX : cs.overflowY;
+      if (!/(auto|scroll)/.test(ov)) continue;
+      if (eixo === "x" ? e.scrollWidth > e.clientWidth + 1 : e.scrollHeight > e.clientHeight + 1) return e;
+    }
+    return null;
+  };
+  let d = null;
+  let engole = false;
+  ph.addEventListener("pointerdown", (e) => {
+    if (e.pointerType !== "mouse" || e.button !== 0) return;
+    if (e.target.closest("input,textarea,select,canvas,[data-sem-arrasto],[contenteditable]")) return;
+    d = { x: e.clientX, y: e.clientY, alvo: e.target, h: rola(e.target, "x"), v: rola(e.target, "y"), eixo: null, id: e.pointerId };
+    if (d.h) d.sl = d.h.scrollLeft;
+    if (d.v) d.st = d.v.scrollTop;
+    engole = false;
+  });
+  addEventListener("pointermove", (e) => {
+    if (!d || e.pointerId !== d.id) return;
+    const dx = e.clientX - d.x, dy = e.clientY - d.y;
+    if (!d.eixo) {
+      if (Math.hypot(dx, dy) < 6) return;
+      d.eixo = Math.abs(dx) > Math.abs(dy) && d.h ? "x" : d.v ? "y" : d.h ? "x" : null;
+      if (!d.eixo) { d = null; return; }
+      const el = d.eixo === "x" ? d.h : d.v;
+      d.el = el;
+      d.snap = el.style.scrollSnapType;
+      d.beh = el.style.scrollBehavior;
+      el.style.scrollSnapType = "none";
+      el.style.scrollBehavior = "auto";
+      ph.classList.add("x-arrastando");
+      engole = true;
+      d.ult = [{ t: performance.now(), x: e.clientX, y: e.clientY }];
+    }
+    if (d.eixo === "x") d.el.scrollLeft = d.sl - dx;
+    else d.el.scrollTop = d.st - dy;
+    d.ult.push({ t: performance.now(), x: e.clientX, y: e.clientY });
+    if (d.ult.length > 5) d.ult.shift();
+    e.preventDefault();
+  }, { passive: false });
+  const solta = () => {
+    if (!d) return;
+    const { el, eixo, ult, snap, beh } = d;
+    d = null;
+    ph.classList.remove("x-arrastando");
+    if (!el) return;
+    // embalo: continua um pouco na direção do arrasto
+    const a = ult[0], b = ult[ult.length - 1], dt = Math.max(16, b.t - a.t);
+    let vel = (eixo === "x" ? a.x - b.x : a.y - b.y) / dt * 16;
+    const passo = () => {
+      if (Math.abs(vel) < 0.5) {
+        el.style.scrollSnapType = snap; el.style.scrollBehavior = beh;
+        // reencaixa o carrossel no cartão mais próximo
+        if (eixo === "x" && getComputedStyle(el).scrollSnapType !== "none") { const x = el.scrollLeft; el.scrollLeft = x + 1; el.scrollLeft = x; }
+        return;
+      }
+      if (eixo === "x") el.scrollLeft += vel; else el.scrollTop += vel;
+      vel *= 0.92;
+      requestAnimationFrame(passo);
+    };
+    requestAnimationFrame(passo);
+  };
+  addEventListener("pointerup", solta);
+  addEventListener("pointercancel", solta);
+  // depois de arrastar, o clique que vem junto com o soltar não abre nada
+  ph.addEventListener("click", (e) => { if (engole) { engole = false; e.preventDefault(); e.stopImmediatePropagation(); } }, true);
+  ph.addEventListener("dragstart", (e) => e.preventDefault());
+  // rodinha do mouse em cima de carrossel também passa para o lado com shift; sem shift rola a tela normalmente
+})();
