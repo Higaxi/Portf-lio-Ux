@@ -203,3 +203,51 @@ a.x-card{display:block;cursor:pointer}
 @media (pointer:fine){.ph{cursor:grab}.ph a,.ph button,.ph label,.ph input,.ph [data-ir],.ph [data-acao]{cursor:pointer}.ph input{cursor:text}.ph canvas{cursor:crosshair}}
 .ph.x-arrastando,.ph.x-arrastando *{cursor:grabbing!important;user-select:none}
 .ph img{-webkit-user-drag:none;user-select:none}
+
+/* ===================== animações do app ===================== */
+@media (prefers-reduced-motion:no-preference){
+  /* blocos da tela sobem e aparecem; os de baixo aparecem quando a rolagem chega neles */
+  .ph .x-an{opacity:0;transform:translateY(18px) scale(.985);transition:opacity .55s cubic-bezier(.2,.7,.2,1) var(--x-d,0ms),transform .65s cubic-bezier(.2,.8,.2,1) var(--x-d,0ms)}
+  .ph .x-an.x-vis{opacity:1;transform:none}
+  .ph .x-an.x-vis :is(.so-hs,.x-blocos,[data-car])>*{animation:x-desliza .6s cubic-bezier(.2,.8,.2,1) both;animation-delay:calc(var(--x-d,0ms) + var(--x-d2,0ms) + 120ms)}
+  @keyframes x-desliza{from{opacity:0;transform:translateX(26px)}}
+  /* cabeçalho e barra de baixo deslizam na troca de tela */
+  .ph .sc>.hd{animation:x-hd .45s cubic-bezier(.2,.8,.2,1) both}
+  @keyframes x-hd{from{opacity:0;transform:translateY(-8px)}}
+  .ph>.nav a.on svg,.ph>.nav a[aria-current] svg{animation:x-salta .5s cubic-bezier(.3,1.6,.5,1)}
+  @keyframes x-salta{40%{transform:translateY(-4px) scale(1.15)}}
+  /* toques: tudo que é clicável afunda um pouco */
+  .ph :is(a,button,.btn,[data-ir],[data-acao]){transition:transform .18s cubic-bezier(.3,1.4,.5,1),box-shadow .25s,filter .25s,background-color .25s}
+  .ph :is(a,button,.btn,[data-ir],[data-acao]):active{transform:scale(.965)}
+  @media (hover:hover){
+    .ph :is(.x-card,a.x-card,.so-it,.so-mini__li,.so-wn,.pr,.pb,.x-li,.x-blocos>*):hover{transform:translateY(-3px);box-shadow:0 18px 30px -20px rgba(12,31,74,.45)}
+    .ph :is(.btn,.x-btn):hover{filter:brightness(1.06) saturate(1.05)}
+  }
+  /* brilho que passa nos botões principais */
+  .ph :is(.x-btn:not(.x-btn2),.btn.cta,.so-ir){position:relative;overflow:hidden;isolation:isolate}
+  .ph :is(.x-btn:not(.x-btn2),.btn.cta,.so-ir)::after{content:"";position:absolute;inset:-2px auto -2px -60%;width:45%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.45),transparent);transform:skewX(-18deg);animation:x-brilho 3.6s ease-in-out infinite 1.2s;pointer-events:none;z-index:1}
+  @keyframes x-brilho{0%,60%{left:-60%}85%,100%{left:130%}}
+  /* números que mudam dão um pulo */
+  .x-pulo{animation:x-pulo .45s cubic-bezier(.3,1.7,.5,1)}
+  @keyframes x-pulo{40%{transform:scale(1.18)}}
+  /* moedas e trevos flutuam de leve */
+  .ph :is(.so-qtd__hd img,.x-topo__ic,.gift img){animation:x-flutua 3.2s ease-in-out infinite}
+  @keyframes x-flutua{50%{transform:translateY(-3px) rotate(-4deg)}}
+  .ph>.gift{animation:x-presente 2.8s ease-in-out infinite}
+  @keyframes x-presente{0%,70%,100%{transform:none}76%{transform:rotate(-10deg) scale(1.06)}82%{transform:rotate(9deg) scale(1.06)}88%{transform:rotate(-5deg)}}
+  /* artes dos topos respiram */
+  .ph .x-topo .x-arte img{animation:x-respira 9s ease-in-out infinite alternate}
+  @keyframes x-respira{to{transform:scale(1.05)}}
+  .ph[data-fam] .so-topo.so-sb .x-arte img{animation:none}
+  /* avisos e telas de sucesso */
+  .x-toast{animation:x-toast .4s cubic-bezier(.3,1.5,.5,1) both}
+  @keyframes x-toast{from{opacity:0;transform:translate(-50%,16px) scale(.94)}}
+  .x-ok .x-ic,.x-ok img:first-child{animation:x-pop .7s cubic-bezier(.3,1.7,.5,1) both .1s}
+  @keyframes x-pop{from{opacity:0;transform:scale(.4) rotate(-12deg)}}
+  /* bilhetes: entram um a um */
+  .so-bils .so-bil{animation:x-bilhete .5s cubic-bezier(.3,1.5,.5,1) both}
+  .so-bils .so-bil:nth-child(2){animation-delay:.07s}.so-bils .so-bil:nth-child(3){animation-delay:.14s}.so-bils .so-bil:nth-child(4){animation-delay:.21s}.so-bils .so-bil:nth-child(5){animation-delay:.28s}.so-bils .so-bil:nth-child(6){animation-delay:.35s}
+  @keyframes x-bilhete{from{opacity:0;transform:translateY(10px) rotate(-3deg) scale(.9)}}
+  /* chips e abas */
+  .ph :is(.x-chips button,.x-abas button){transition:background-color .25s,color .25s,transform .18s}
+}

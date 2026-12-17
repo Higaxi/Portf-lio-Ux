@@ -326,3 +326,44 @@
   ph.addEventListener("dragstart", (e) => e.preventDefault());
   // rodinha do mouse em cima de carrossel também passa para o lado com shift; sem shift rola a tela normalmente
 })();
+
+/* ---------- animações: entrada de cada tela, revelar ao rolar, números que pulam ---------- */
+(() => {
+  const T = window.TRI, X = window.X;
+  if (!T || !X) return;
+  const calmo = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  let io = null;
+  const blocos = (ph) => {
+    const pg = ph.querySelector(".sc .x-pg") || ph.querySelector(".sc");
+    if (!pg) return [];
+    let lista = [...pg.children].filter((e) => !e.matches(".hd,script,style,[hidden]"));
+    // telas antigas com um único invólucro: anima os filhos dele
+    if (lista.length === 1 && lista[0].children.length > 1) lista = [...lista[0].children];
+    return lista;
+  };
+  X.depois.push((tela, arg, ph) => {
+    if (calmo) return;
+    if (io) io.disconnect();
+    const sc = ph.querySelector(".sc");
+    const alto = (sc || ph).getBoundingClientRect().bottom;
+    let n = 0;
+    io = new IntersectionObserver((es) => es.forEach((e) => {
+      if (!e.isIntersecting) return;
+      e.target.classList.add("x-vis");
+      io.unobserve(e.target);
+    }), { root: sc || null, rootMargin: "0px 0px -6% 0px", threshold: 0.08 });
+    blocos(ph).forEach((el) => {
+      el.classList.add("x-an");
+      if (el.getBoundingClientRect().top < alto) { el.style.setProperty("--x-d", Math.min(n++, 7) * 70 + "ms"); requestAnimationFrame(() => el.classList.add("x-vis")); }
+      else io.observe(el);
+    });
+    // cartões dentro de carrosséis entram em cascata
+    ph.querySelectorAll(".sc .so-hs, .sc .x-blocos, .sc [data-car]").forEach((c) => [...c.children].slice(0, 8).forEach((k, i) => k.style.setProperty("--x-d2", i * 60 + "ms")));
+  });
+  // número que muda dá um pulinho (quantidade, saldo, contagem)
+  const pula = (el) => { el.classList.remove("x-pulo"); void el.offsetWidth; el.classList.add("x-pulo"); };
+  new MutationObserver((ms) => ms.forEach((m) => {
+    const el = m.target.nodeType === 3 ? m.target.parentElement : m.target;
+    if (el && el.closest && el.closest(".so-n,.bal,[data-so=total],[data-so=saldo],.so-cd div:last-child b,.x-pulsa")) pula(el.closest(".so-n,.bal,[data-so],.so-cd b,.x-pulsa"));
+  })).observe(T.ph, { subtree: true, characterData: true, childList: true });
+})();

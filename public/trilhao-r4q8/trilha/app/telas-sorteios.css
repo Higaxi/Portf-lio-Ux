@@ -219,3 +219,62 @@
 
 @media (prefers-reduced-motion:reduce){.so-prova i{animation:none}}
 .so-pad--mais{margin-top:22px}
+
+/* ===== identidade do parceiro no checkout (cores do Trilhão) — vale em todas as versões ===== */
+.ph[data-pk]{--pk-glass:rgba(255,255,255,.1)}
+.ph[data-pk] .sc{background:var(--pk-fundo)}
+.ph[data-pk] .sc>.hd{background:linear-gradient(180deg,var(--pk-bg1),color-mix(in srgb,var(--pk-bg1) 70%,var(--pk-bg2)))!important;color:#fff;border-bottom:0;box-shadow:none}
+.ph[data-pk] .sc>.hd :is(h1,h2,.stat b,.stat span,.t){color:#fff}
+.ph[data-pk] .sc>.hd .bal b{background:var(--pk-btn)!important;color:var(--pk-btnt)!important}
+.ph[data-pk] .sc>.hd .ib{background:rgba(255,255,255,.14);color:#fff;border-color:transparent}
+.ph[data-pk] .sc>.hd .bal{background:rgba(255,255,255,.14);color:#fff;border-color:rgba(255,255,255,.18)}
+.ph[data-pk] .sc>.hd svg{color:#fff;stroke:currentColor}
+.ph[data-pk] .x-pg{background:var(--pk-fundo)}
+.ph[data-pk][data-fam] .x-topo.so-topo{background:radial-gradient(120% 70% at 50% 0%,color-mix(in srgb,var(--pk-bg1) 80%,#fff) 0%,var(--pk-bg1) 38%,var(--pk-bg2) 100%)!important;color:#fff;border:0;box-shadow:0 24px 40px -28px var(--pk-bg2);border-radius:0 0 28px 28px;margin:0 0 4px;padding:14px 16px 18px;overflow:hidden;position:relative}
+.ph[data-pk][data-fam] .x-topo.so-topo::before{content:"";position:absolute;inset:-40% -20% auto;height:120%;background:conic-gradient(from 0deg,transparent 0 20deg,rgba(255,255,255,.07) 20deg 30deg,transparent 30deg 60deg,rgba(255,255,255,.06) 60deg 70deg,transparent 70deg 110deg,rgba(255,255,255,.07) 110deg 120deg,transparent 120deg);animation:pk-raios 40s linear infinite;pointer-events:none}
+.ph[data-pk][data-fam] .x-topo.so-topo>*{position:relative}
+.ph[data-pk][data-fam] .so-topo .x-arte{margin:0 0 14px!important;border-radius:18px;overflow:hidden;box-shadow:0 18px 30px -18px rgba(0,0,0,.7),0 0 0 2px color-mix(in srgb,var(--pk-ac) 70%,transparent)}
+.ph[data-pk][data-fam] .so-topo h2{color:#fff}
+.ph[data-pk][data-fam] .so-topo p{color:rgba(255,255,255,.78)}
+.ph[data-pk][data-fam] .so-topo .x-k{display:inline-flex;width:max-content;max-width:100%;padding:5px 11px;border-radius:99px;letter-spacing:.08em;background:var(--pk-ac);color:var(--pk-ac2);border:0}
+.ph[data-pk][data-pk=bolada-pix] .so-topo .x-k,.ph[data-pk=barone-premios] .so-topo .x-k,.ph[data-pk=68-premios] .so-topo .x-k{color:var(--pk-btnt)}
+.ph[data-pk=sortudao] .so-topo .x-k,.ph[data-pk=lary-premiacoes] .so-topo .x-k,.ph[data-pk=sonhos-buq] .so-topo .x-k{color:#fff}
+.ph[data-pk][data-fam] .so-topo .so-cd div{background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.18);backdrop-filter:blur(6px)}
+.ph[data-pk][data-fam] .so-topo .so-cd b{color:#fff}
+.ph[data-pk][data-fam] .so-topo .so-cd small{color:rgba(255,255,255,.7)}
+.ph[data-pk][data-fam] .so-topo .so-cd div:last-child b{color:var(--pk-ac)}
+.ph[data-pk][data-fam] .so-qtd{background:#fff;border:2px solid var(--pk-line)!important;box-shadow:0 16px 30px -24px var(--pk-bg2);border-radius:22px}
+.ph[data-pk][data-fam] .so-qtd__hd em{background:var(--pk-soft);color:var(--pk-ac2)}
+.ph[data-pk][data-fam] .so-qtd__hd b,.ph[data-pk][data-fam] .so-n{color:var(--pk-ac2)}
+.ph[data-pk][data-fam] .so-pm{background:var(--pk-soft);border-color:var(--pk-line);color:var(--pk-ac2)}
+.ph[data-pk][data-fam] .so-pm--mais{background:var(--pk-btn);border-color:transparent;color:var(--pk-btnt)}
+.ph[data-pk][data-fam] .so-rap button{background:var(--pk-soft);border-color:var(--pk-line);color:var(--pk-ac2)}
+.ph[data-pk][data-fam] .x-btn.so-ir,.ph[data-pk][data-fam] .so-ok .x-btn:not(.x-btn2){background:var(--pk-btn)!important;color:var(--pk-btnt)!important;border:0;box-shadow:0 14px 24px -14px var(--pk-bg2)}
+.ph[data-pk][data-fam] .x-btn.so-ir svg{color:var(--pk-btnt)}
+.ph[data-pk][data-fam] .so-bil{background:linear-gradient(150deg,#fff,var(--pk-soft));border-color:var(--pk-line)}
+.ph[data-pk][data-fam] .so-bil::before,.ph[data-pk][data-fam] .so-bil::after{background:var(--pk-fundo);border-color:var(--pk-line)}
+.ph[data-pk][data-fam] .so-prova{background:#fff;color:var(--ink2);border:1px solid var(--pk-line)}
+.ph[data-pk][data-fam] .so-prova i{background:var(--pk-ac);box-shadow:0 0 0 4px var(--pk-soft)}
+.ph[data-pk][data-fam] .x-sec>h3,.ph[data-pk][data-fam] .x-sec__hd h3,.ph[data-pk][data-fam] .x-sec__hd b{color:var(--pk-ac2)}
+.ph[data-pk][data-fam] .x-sec__hd a{color:var(--pk-ac2)}
+.ph[data-pk][data-fam] .so-lojas button.on{background:var(--pk-bg1);border-color:var(--pk-bg1);color:#fff}
+.ph[data-pk][data-fam] .so-mini__li,.ph[data-pk][data-fam] .so-wn{background:#fff;color:var(--ink);border:1px solid var(--pk-line)}
+.ph[data-pk][data-fam] .so-mini__tx small,.ph[data-pk][data-fam] .so-wn__tx small{color:var(--mu)}
+.ph[data-pk][data-fam] .so-mini__li .x-cr{color:var(--pk-ac2)}
+.ph[data-pk][data-fam] .x-topo.so-ok,.ph[data-pk][data-fam] .x-ok{background:radial-gradient(120% 70% at 50% 0%,var(--pk-bg1),var(--pk-bg2))!important;color:#fff}
+@keyframes pk-raios{to{transform:rotate(360deg)}}
+
+/* lojas parceiras com a cara de cada marca */
+.so-loja{margin:0 0 6px;padding:12px 0 14px;border-radius:22px;background:var(--ljs);border:1px solid color-mix(in srgb,var(--lj) 18%,transparent)}
+.so-loja+.so-loja{margin-top:12px}
+.so-loja__hd{padding:0 12px 10px}
+.so-logo{width:44px;height:44px;flex:none;border-radius:14px;background:var(--ljb);display:grid;place-items:center;overflow:hidden;font-size:24px;box-shadow:0 6px 14px -8px var(--lj)}
+.so-logo img{width:78%;height:78%;object-fit:contain}
+.so-loja .so-loja__tx b{color:var(--lj)}
+.so-loja .so-fora{background:var(--lj);border-color:var(--lj);color:var(--ljt)}
+.so-loja .so-hs{padding-left:12px;padding-right:12px}
+.so-loja .so-it__im{height:96px;overflow:hidden;background:#fff}
+.so-loja .so-it__im img{width:100%;height:100%;object-fit:cover;transition:transform .5s cubic-bezier(.2,.7,.2,1)}
+.so-loja .so-it:hover .so-it__im img{transform:scale(1.07)}
+.so-loja .so-it__im i{z-index:1;background:var(--lj);color:var(--ljt)}
+.so-loja .so-it__bt{background:var(--lj)!important;color:var(--ljt)}
