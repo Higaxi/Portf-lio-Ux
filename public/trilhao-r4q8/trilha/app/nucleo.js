@@ -367,3 +367,19 @@
     if (el && el.closest && el.closest(".so-n,.bal,[data-so=total],[data-so=saldo],.so-cd div:last-child b,.x-pulsa")) pula(el.closest(".so-n,.bal,[data-so],.so-cd b,.x-pulsa"));
   })).observe(T.ph, { subtree: true, characterData: true, childList: true });
 })();
+
+/* ---------- letra mínima de 12px em qualquer tela (público de 20 a 60+) ---------- */
+(() => {
+  const X = window.X;
+  if (!X) return;
+  X.depois.push((tela, arg, ph) => {
+    for (const el of ph.querySelectorAll(".sc *, .nav *, .gift *")) {
+      if (el.closest("svg") || el.matches("svg,img,canvas,br,i:empty")) continue;
+      let tem = false;
+      for (const n of el.childNodes) if (n.nodeType === 3 && n.textContent.trim()) { tem = true; break; }
+      if (!tem) continue;
+      const fs = parseFloat(getComputedStyle(el).fontSize);
+      if (fs && fs < 12) el.style.fontSize = "12px";
+    }
+  });
+})();

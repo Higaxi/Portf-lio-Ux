@@ -321,3 +321,22 @@
   .so-barra__bt,.cbtn,.so-mini__bt{animation:so-chama 2.4s ease-in-out infinite}
   @keyframes so-chama{0%,70%,100%{transform:none}78%{transform:scale(1.05)}86%{transform:scale(.98)}}
 }
+
+/* ===== números da sorte sempre legíveis: cartão branco, número escuro e grande (público de 20 a 60+) ===== */
+.ph .so-bil,.ph .so-ok .so-bil,.ph[data-pk][data-fam] .so-bil{background:#fff!important;border:2px dashed var(--pk-line,#EBC57E)!important;opacity:1;filter:none}
+.ph .so-bil::before,.ph .so-bil::after{width:14px;height:14px;margin-top:-7px}
+.ph .so-ok .so-bil::before,.ph .so-ok .so-bil::after{background:var(--pk-bg2,#0c1f4a)!important;border-color:var(--pk-line,#EBC57E)!important}
+.ph .so-bil__ic,.ph .so-ok .so-bil__ic{background:var(--pk-soft,#fff4dc)!important}
+.ph .so-bil__tx small,.ph .so-ok .so-bil__tx small{font-size:11.5px!important;font-weight:800;color:#5c4300!important;opacity:1}
+.ph[data-pk] .so-bil__tx small{color:var(--pk-ac2)!important}
+.ph .so-bil__tx b,.ph .so-ok .so-bil__tx b{font-size:22px!important;font-weight:800;color:#0c1f4a!important;letter-spacing:.02em;opacity:1}
+.ph[data-pk] .so-bil__tx b{color:var(--pk-bg2)!important}
+.ph .so-mn--fim .so-bil{filter:none;opacity:1}
+.ph .so-mn--fim .so-bil__tx b{color:#3b4357!important}
+/* textos da tela de compra feita: brancos de verdade e maiores, sobre um fundo que não atrapalha */
+.ph .so-ok .x-ok{text-shadow:0 1px 2px rgba(0,0,0,.35)}
+.ph .so-ok .x-ok :is(p,small,span:not(.x-cr):not(.so-bil__tx):not(.so-bil__ic)){color:#fff!important;opacity:1!important;font-size:max(14px,1em)}
+.ph .so-ok .so-bil,.ph .so-ok .so-bil *{text-shadow:none}
+.ph .so-ok .x-ok .so-bil .so-bil__tx small{color:#5c4300!important;font-size:11.5px!important}
+.ph[data-pk] .so-ok .x-ok .so-bil .so-bil__tx small{color:var(--pk-ac2)!important}
+.ph .so-ok .x-ok .so-bil .so-bil__tx b{color:var(--pk-bg2,#0c1f4a)!important}

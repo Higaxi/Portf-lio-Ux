@@ -258,3 +258,20 @@ a.x-card{display:block;cursor:pointer}
 .ph .cbtn .cbtn__v{display:flex;align-items:center;gap:3px;font-size:10.5px;font-weight:700;opacity:.95;color:#fff!important}
 .ph .cbtn .cbtn__v img{width:12px!important;height:12px}
 .ph[data-fam=c] .cbtn{border-radius:99px}
+
+/* ===================== leitura para todas as idades (20 a 60+) ===================== */
+/* cinza de apoio mais escuro e laranja dos botões com mais contraste */
+.ph{--mu:#4A5D70;--cta:#EE5B00;--cta2:#C94D00}
+.ph .btn,.ph .x-btn:not(.x-btn2),.ph .cbtn{font-weight:800}
+/* contagem: os segundos ficam brancos (a cor do parceiro vira só um sublinhado) */
+.ph[data-pk][data-fam] .so-topo .so-cd div:last-child b{color:#fff}
+.ph[data-pk][data-fam] .so-topo .so-cd div:last-child{box-shadow:inset 0 -3px 0 var(--pk-ac)}
+.ph[data-pk][data-fam] .so-topo .x-k{font-size:12px}
+/* 5F: o vidro sobre o mapa ganha fundo escuro de verdade para o texto não sumir */
+.ph[data-fam=f] :is(.x-topo__tx,.x-dados a,.en-hero__tx,.en-hero__dados span,.en-bv__s,.lj-linha,.so-cd div,.so-mil__eu,.tr-seg,.tr-regras,.tr-rp__tab,.tr-rp__cs button,.tr-cg__tab div,.tr-cg__placar div,.tr-mm__placar>div,.tr-cg__mais button,.tr-fxhd__v,.tr-saldo){background:rgba(6,24,58,.66)!important;border-color:rgba(255,255,255,.2)!important}
+.ph[data-fam=f] :is(.x-topo__tx,.x-dados a,.en-hero__tx,.en-bv__s,.lj-linha,.tr-regras,.tr-rp__tab,.tr-rp__cs button,.tr-cg__tab div,.tr-cg__placar div,.tr-mm__placar>div) :is(small,p,em){color:rgba(255,255,255,.9)!important;opacity:1!important}
+/* textos de apoio em fundos escuros: nunca mais apagados que 85% de branco */
+.ph:is([data-fam=c],[data-fam=e],[data-fam=f]) :is(.tr-regras,.tr-rp__tab,.tr-cg__tab,.tr-cg__placar,.tr-mm__placar,.tr-bau,.tr-qz) :is(small,p){color:rgba(255,255,255,.88)!important;opacity:1!important}
+/* botões coloridos dos cartões de recompensa: no dourado o texto fica escuro */
+.ph [style*="--c1:#f2a91c"] em{color:#3d2700!important}
+.ph :is(.n2,.n3,.n6,.c7s) em{font-size:13.5px!important}
