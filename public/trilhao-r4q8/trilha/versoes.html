@@ -1,0 +1,1250 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta name="robots" content="noindex,nofollow,noarchive">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Trilha de Prêmios · nova proposta</title>
+<style>
+@font-face{font-family:Inst;src:url(/trilhao-r4q8/trilha/fontes/InstrumentSans-Variable.woff2) format("woff2");font-weight:400 700}
+:root{
+  --b9:#0c1f4a;--b8:#13306a;--b7:#1b42ad;--b5:#0B78B8;--b4:#2a5bd7;--b2:#BFE0F5;--b1:#DBEEFA;--b0:#F0F7FC;
+  --bg:#F3F7FA;--sf:#FFFFFF;--ink:#0B2238;--ink2:#334B61;--mu:#6A7F92;--ln:#E2EAF1;
+  --cta:#FF6400;--cta2:#E85A00;--gold:#E2A23B;--gold0:#FFF4DE;--ok:#139A5B;--ok0:#E3F6EC;--red:#E5313B;
+  --arco:linear-gradient(90deg,#db322d,#ff6400,#f5eb20,#00a21b,#006eff,#9b00ff);
+  --sh1:0 1px 2px rgba(11,34,56,.05),0 6px 18px -10px rgba(11,34,56,.16);
+  --sh2:0 2px 4px rgba(11,34,56,.05),0 18px 36px -18px rgba(11,34,56,.32);
+}
+*{box-sizing:border-box;margin:0;min-width:0}
+html{-webkit-font-smoothing:antialiased}
+body{background:#E9F0F6;color:var(--ink);font:15px/1.45 Inst,system-ui,sans-serif}
+a{color:inherit;text-decoration:none}
+img{display:block;max-width:100%}
+svg{flex:none}
+
+/* ---------- página de apresentação ---------- */
+.deck{max-width:1680px;margin:0 auto;padding:40px 28px 70px}
+.deck>header{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:24px 60px;align-items:end;margin-bottom:36px}
+.deck h1{font-size:46px;line-height:1.04;letter-spacing:-.03em;font-weight:700;color:var(--b9)}
+.deck h1 span{display:block;color:var(--b5)}
+.deck .lead{color:var(--ink2);font-size:16px;max-width:620px}
+.sig{height:4px;width:120px;border-radius:2px;background:var(--arco);margin-bottom:18px}
+.princ{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:18px}
+.princ div{background:#fff;border-radius:16px;padding:14px 16px;box-shadow:var(--sh1)}
+.princ b{display:block;font-size:14px;color:var(--b9)}
+.princ small{font-size:13px;color:var(--mu)}
+.row{display:flex;gap:34px;justify-content:center;flex-wrap:wrap}
+.shot{width:375px;display:flex;flex-direction:column;gap:14px}
+.shot>h2{font-size:20px;letter-spacing:-.02em;color:var(--b9);display:flex;align-items:baseline;gap:10px}
+.shot>h2 i{font-style:normal;font-size:13px;font-weight:700;color:var(--b5);background:#fff;border-radius:8px;padding:3px 8px;box-shadow:var(--sh1)}
+.shot ul{list-style:none;padding:0;display:grid;gap:6px}
+.shot li{font-size:13.5px;color:var(--ink2);padding-left:16px;position:relative}
+.shot li:before{content:"";position:absolute;left:2px;top:8px;width:6px;height:6px;border-radius:50%;background:var(--b5)}
+@media(max-width:900px){.deck>header{grid-template-columns:1fr}.princ{grid-template-columns:1fr}}
+
+/* ---------- aparelho ---------- */
+.ph{width:375px;height:812px;border-radius:46px;overflow:hidden;position:relative;background:var(--bg);box-shadow:0 0 0 9px #0d1620,0 0 0 10px #2b3644,0 40px 70px -20px rgba(12,31,74,.45)}
+.sc{height:100%;overflow-y:auto;scrollbar-width:none;padding-bottom:108px}
+.sc::-webkit-scrollbar{display:none}
+.stat{height:44px;display:flex;align-items:center;justify-content:space-between;padding:0 26px 0 30px;font-size:14px;font-weight:700}
+.stat span{display:flex;gap:5px;align-items:center}
+
+/* topo */
+.hd{position:sticky;top:0;z-index:7;background:rgba(255,255,255,.92);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid var(--ln)}
+.hd .in{height:58px;display:flex;align-items:center;gap:10px;padding:0 16px}
+.av{position:relative;width:38px;height:38px;border-radius:50%;flex:none;background:conic-gradient(var(--gold) 0 30%,var(--ln) 30% 100%);padding:2.5px}
+.av img{width:100%;height:100%;border-radius:50%;background:#FFE2C6;border:2px solid #fff}
+.logo{height:30px}
+.hd .ttl{font-size:17px;font-weight:700;letter-spacing:-.01em}
+.sp{flex:1}
+.bal{display:flex;align-items:center;gap:6px;height:36px;padding:0 4px 0 10px;border-radius:12px;background:var(--b0);border:1px solid var(--b1);font-weight:700;font-size:14px;color:var(--b9)}
+.bal img{width:18px;height:18px}
+.bal b{width:28px;height:28px;border-radius:9px;background:var(--b5);color:#fff;display:grid;place-items:center;font-size:18px;font-weight:600}
+.ib{position:relative;width:36px;height:36px;border-radius:12px;display:grid;place-items:center;color:var(--ink2)}
+.ib i{position:absolute;top:3px;right:3px;width:9px;height:9px;border-radius:50%;background:var(--red);border:2px solid #fff}
+
+/* barra de baixo */
+.nav{position:absolute;left:0;right:0;bottom:0;z-index:9;height:86px;background:rgba(255,255,255,.96);backdrop-filter:blur(14px);border-top:1px solid var(--ln);display:grid;grid-template-columns:repeat(5,1fr);padding:8px 6px 22px}
+.nav a{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;font-size:11px;font-weight:600;color:var(--mu)}
+.nav a.on{color:var(--b5)}
+.nav .mid{position:relative;top:-18px;gap:4px;color:var(--ink)}
+.nav .mid span{width:58px;height:58px;border-radius:20px;background:linear-gradient(150deg,var(--b4),var(--b8));display:grid;place-items:center;box-shadow:0 10px 20px -8px rgba(6,74,120,.7);border:3px solid #fff}
+.nav .mid img{width:36px}
+.nav .mid small{font-size:11px;font-weight:700;color:var(--b7)}
+
+/* blocos comuns */
+.pd{padding:0 16px}
+.sec{margin-top:26px}
+.sh{display:flex;align-items:baseline;justify-content:space-between;padding:0 16px;margin-bottom:12px}
+.sh h3{font-size:19px;letter-spacing:-.02em}
+.sh a{font-size:13.5px;font-weight:700;color:var(--b5)}
+.card{background:var(--sf);border-radius:20px;box-shadow:var(--sh1)}
+.btn{display:flex;align-items:center;justify-content:center;gap:8px;height:52px;border-radius:16px;background:var(--cta);color:#fff;font-weight:700;font-size:16px;letter-spacing:-.01em;box-shadow:0 10px 20px -10px rgba(232,90,0,.75);width:100%}
+.btn.s{height:44px;font-size:15px;border-radius:14px}
+.btn.sec2{background:var(--b0);color:var(--b8);box-shadow:none;border:1px solid var(--b1)}
+.btn.w{background:#fff;color:var(--b9);box-shadow:none}
+.lnk{display:inline-flex;align-items:center;gap:4px;font-size:13.5px;font-weight:700;color:var(--b5)}
+.hs{display:flex;gap:12px;overflow-x:auto;scrollbar-width:none;padding:2px 16px 6px;scroll-snap-type:x mandatory}
+.hs::-webkit-scrollbar{display:none}
+.hs>*{scroll-snap-align:start}
+.prog{height:8px;border-radius:5px;background:var(--b1);overflow:hidden}
+.prog i{display:block;height:100%;border-radius:5px;background:linear-gradient(90deg,var(--b4),var(--b5))}
+.tag{display:inline-flex;align-items:center;gap:5px;height:24px;padding:0 9px;border-radius:8px;font-size:12px;font-weight:700}
+.t-ok{background:var(--ok0);color:var(--ok)}
+.t-gold{background:var(--gold0);color:#9A6412}
+.t-b{background:var(--b0);color:var(--b7)}
+.xp{font-size:13px;font-weight:700;color:var(--b7);background:var(--b0);border-radius:8px;padding:4px 8px;white-space:nowrap}
+
+/* ===== HOME ===== */
+.trail{margin:14px 16px 0;border-radius:24px;overflow:hidden;background:#fff;box-shadow:var(--sh2)}
+.trail .art{position:relative;height:148px}
+.trail .art>img{width:100%;height:100%;object-fit:cover;object-position:50% 38%}
+.trail .art:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(12,31,74,.55),rgba(12,31,74,0) 46%)}
+.trail .art .top{position:absolute;z-index:2;left:14px;right:14px;top:12px;display:flex;justify-content:space-between;align-items:flex-start;color:#fff}
+.trail .art .top small{display:block;font-size:12px;font-weight:600;opacity:.9}
+.trail .art .top b{font-size:20px;letter-spacing:-.02em}
+.trail .art .top a{display:flex;align-items:center;gap:4px;height:32px;padding:0 10px 0 12px;border-radius:10px;background:rgba(255,255,255,.2);backdrop-filter:blur(8px);font-size:13px;font-weight:700}
+.me{position:absolute;z-index:2;width:46px;height:46px;border-radius:50%;border:3px solid #fff;background:#FFE2C6;box-shadow:0 8px 16px rgba(0,0,0,.3)}
+.me img{width:100%;height:100%;border-radius:50%}
+.me:after{content:"";position:absolute;left:50%;bottom:-9px;transform:translateX(-50%);border:6px solid transparent;border-top-color:#fff}
+.trail .bd{padding:14px 16px 16px}
+.mile{position:relative;margin:2px 4px 0;height:44px}
+.mile .ln{position:absolute;left:14px;right:14px;top:16px;height:6px;border-radius:3px;background:var(--b1)}
+.mile .ln i{display:block;height:100%;width:3%;border-radius:3px;background:var(--gold)}
+.mile span{position:absolute;top:0;width:38px;height:38px;margin-left:-19px;border-radius:12px;background:#fff;border:1.5px solid var(--ln);display:grid;place-items:center}
+.mile span img{width:26px;opacity:.55;filter:grayscale(.5)}
+.mile span.n{border-color:var(--gold);background:var(--gold0);box-shadow:0 0 0 4px rgba(226,162,59,.18)}
+.mile span.n img{opacity:1;filter:none}
+.nx{display:flex;align-items:center;gap:12px;margin-top:10px}
+.nx div{flex:1}.nx .num{flex:none}.tst .r1 .xpn{flex:none}
+.nx small{display:block;font-size:12.5px;color:var(--mu)}
+.nx b{font-size:16px;letter-spacing:-.01em}
+.nx .num{text-align:right}
+.nx .num b{font-size:22px;color:var(--b9)}
+.mis{display:flex;align-items:center;gap:12px;margin-top:14px;padding:12px;border-radius:16px;background:var(--b0)}
+.mis img{width:44px;height:44px;border-radius:12px;object-fit:cover}
+.mis div{flex:1;line-height:1.25}
+.mis small{display:block;font-size:12px;font-weight:700;color:var(--b7)}
+.mis b{display:block;font-size:14.5px}
+.mis em{font-style:normal;font-size:12.5px;color:var(--mu)}
+.trail .acts{display:grid;grid-template-columns:1fr auto;gap:8px;margin-top:12px}
+.trail .acts .sec2{width:auto;padding:0 16px}
+
+.prize{margin:14px 16px 0;border-radius:24px;padding:18px 16px 16px;color:#fff;position:relative;overflow:hidden;background:radial-gradient(130% 120% at 100% 0%,#2a5bd7 0%,#13306a 48%,#07122f 100%);box-shadow:var(--sh2)}
+.prize:before{content:"";position:absolute;left:0;right:0;top:0;height:4px;background:var(--arco)}
+.prize .cl{position:absolute;right:-20px;top:4px;width:150px;filter:drop-shadow(0 16px 22px rgba(0,0,0,.35))}
+.prize small{font-size:12.5px;font-weight:600;color:#CFE6F6}
+.prize h3{font-size:42px;line-height:1;letter-spacing:-.04em;margin-top:6px}
+.prize h3 span{display:block;font-size:16px;letter-spacing:-.01em;font-weight:600;color:#E8F3FB;margin-top:4px}
+.cd{display:flex;gap:6px;margin-top:14px}
+.cd div{width:54px;padding:6px 0;border-radius:12px;background:rgba(255,255,255,.13);text-align:center}
+.cd b{display:block;font-size:20px;letter-spacing:-.02em}
+.cd small{font-size:10.5px}
+.prize .q{display:flex;align-items:flex-end;justify-content:space-between;margin:16px 0 10px;font-size:14px;font-weight:600;line-height:1.25}.prize .q span+span{font-size:12px}
+.prize .q span{color:#CFE6F6;font-weight:500}
+.live{display:flex;align-items:center;justify-content:center;gap:8px;margin-top:10px;font-size:12.5px;color:#CFE6F6}
+.live i{width:7px;height:7px;border-radius:50%;background:#46E08D;box-shadow:0 0 0 4px rgba(70,224,141,.2)}
+
+.r4{display:grid;grid-template-columns:1fr 1fr;gap:10px;padding:0 16px}
+.r4 a{background:#fff;border-radius:20px;padding:14px;box-shadow:var(--sh1);display:flex;flex-direction:column;gap:2px;min-height:132px;position:relative}
+.r4 .ic{width:44px;height:44px;border-radius:14px;display:grid;place-items:center;margin-bottom:8px}
+.r4 .ic img{width:32px;height:32px;object-fit:contain}
+.r4 b{font-size:22px;letter-spacing:-.03em;line-height:1.1}
+.r4 small{font-size:12.5px;color:var(--mu)}
+.r4 .go{margin-top:auto;padding-top:8px;display:flex;align-items:center;justify-content:space-between;font-size:13.5px;font-weight:700;color:var(--b5)}
+.r4 .go span{width:26px;height:26px;border-radius:50%;background:var(--b0);display:grid;place-items:center}
+
+.pk{display:flex;align-items:center;gap:12px;margin:12px 16px 0;padding:12px 12px 12px 14px;border-radius:20px;background:#fff;box-shadow:var(--sh1);border:1.5px solid #FFD8BD}
+.pk img{width:44px}
+.pk div{flex:1}
+.pk b{display:block;font-size:15px}
+.pk small{font-size:12.5px;color:var(--mu)}
+.pk .btn{width:auto;padding:0 16px}
+
+.ml a{display:flex;align-items:center;gap:12px;padding:12px 14px;border-bottom:1px solid var(--ln)}
+.ml a:last-child{border:0}
+.ml img{width:42px;height:42px;border-radius:12px;object-fit:cover}
+.ml div{flex:1}
+.ml b{display:block;font-size:14px;line-height:1.25}
+.ml small{font-size:12px;color:var(--mu)}
+.ml .prog{height:5px;margin-top:6px}
+
+.money{display:flex;align-items:center;gap:14px;margin:12px 16px 0;padding:14px 16px}
+.money .v{font-size:30px;font-weight:700;letter-spacing:-.04em;color:var(--ok)}
+.money p{font-size:13.5px;color:var(--ink2);line-height:1.35}
+.money p b{color:var(--ink)}
+
+.gm{flex:none;width:156px;border-radius:20px;overflow:hidden;background:#fff;box-shadow:var(--sh1)}
+.gm .im{position:relative;height:104px}
+.gm .im img{width:100%;height:100%;object-fit:cover}
+.gm .im .tag{position:absolute;left:8px;top:8px;background:rgba(255,255,255,.95);color:var(--ink)}
+.gm .tx{padding:10px 12px 12px}
+.gm b{display:block;font-size:14px}
+.gm small{font-size:12px;color:var(--mu)}
+
+.wk{display:flex;align-items:center;gap:12px;margin:12px 16px 0;padding:14px}
+.wk img{width:44px}
+.wk div{flex:1}
+.wk .r{display:flex;justify-content:space-between;font-size:14px}
+.wk .r small{color:var(--mu);font-size:12.5px}
+.wk .prog{margin:7px 0 5px;height:6px}
+.wk .prog i{background:var(--gold)}
+
+.pr{flex:none;width:146px;padding:10px;border-radius:20px;background:#fff;box-shadow:var(--sh1)}
+.pr .im{height:110px;border-radius:14px;background:#F6F8FA;display:grid;place-items:center;overflow:hidden;position:relative}
+.pr .im img{max-height:100%;object-fit:contain}
+.pr .im .tag{position:absolute;left:6px;bottom:6px}
+.pr small.br{display:block;font-size:10.5px;font-weight:700;color:var(--mu);letter-spacing:.04em;margin-top:9px}
+.pr b{display:block;font-size:13px;line-height:1.25;height:32px;overflow:hidden;margin-top:2px}
+.pr .p{display:flex;align-items:center;gap:6px;margin-top:8px}
+.pr .p s{font-size:12px;color:var(--mu)}
+.pr .p strong{display:flex;align-items:center;gap:4px;font-size:16px;color:var(--ink)}
+.pr .p img{width:17px}
+.pr.so .im img{opacity:.5;filter:grayscale(1)}
+
+.bn{flex:none;width:248px;padding:14px;border-radius:20px;background:#fff;box-shadow:var(--sh1)}
+.bn .t{display:flex;justify-content:space-between;align-items:flex-start}
+.bn .t img{width:36px}
+.bn small.k{display:block;margin-top:10px;font-size:12px;font-weight:700;color:var(--b7)}
+.bn b{display:block;font-size:15px;line-height:1.3;margin-top:2px}
+.bn small.d{font-size:12.5px;color:var(--mu)}
+.chips{display:flex;flex-wrap:wrap;gap:5px;margin-top:10px}
+.chips span{font-size:11.5px;font-weight:600;background:var(--bg);border-radius:7px;padding:3px 7px;color:var(--ink2)}
+.nt{font-size:12px;color:var(--mu);padding:8px 16px 0}
+
+.ft{margin:30px 16px 0;display:grid;gap:10px}
+.ft a{display:flex;align-items:center;gap:14px;padding:16px;border-radius:20px;background:#fff;box-shadow:var(--sh1)}
+.ft a div{flex:1}
+.ft small{display:block;font-size:12.5px;color:var(--mu)}
+.ft b{font-size:15.5px;line-height:1.3}
+.ft img{width:46px}
+.gift{position:absolute;right:16px;bottom:100px;z-index:8;width:56px;height:56px;border-radius:18px;background:#fff;display:grid;place-items:center;box-shadow:0 12px 24px -8px rgba(11,34,56,.35)}
+.gift img{width:36px}
+.gift i{position:absolute;top:-4px;right:-4px;min-width:20px;height:20px;border-radius:10px;background:var(--cta);border:2px solid #fff;color:#fff;font:700 11px/16px Inst;font-style:normal;text-align:center}
+
+/* ===== TRILHA ===== */
+.map{position:absolute;inset:0;overflow:hidden;background:#7cc6ea}
+.map>img{width:100%;margin-top:60px}
+.mn{position:absolute;width:42px;height:42px;border-radius:50%;background:#fff;border:3px solid var(--b5);display:grid;place-items:center;font-size:16px;font-weight:700;color:var(--b8);box-shadow:0 6px 12px rgba(0,0,0,.25)}
+.mn.l{border-color:#fff;background:rgba(255,255,255,.85);color:var(--mu)}
+.mb{position:absolute;width:54px;filter:drop-shadow(0 6px 8px rgba(0,0,0,.3))}
+.tst{position:absolute;z-index:5;left:12px;right:12px;top:56px;padding:14px;border-radius:22px;background:rgba(255,255,255,.95);backdrop-filter:blur(12px);box-shadow:var(--sh2)}
+.tst .r1{display:flex;align-items:center;gap:12px}
+.tst .r1 .av{width:48px;height:48px}
+.tst .r1 div{flex:1}
+.tst .r1 small{display:block;font-size:12.5px;color:var(--mu)}
+.tst .r1 b{font-size:19px;letter-spacing:-.02em}
+.tst .r1 .xpn{text-align:right}
+.tst .r1 .xpn b{color:var(--b7)}
+.tst .prog{margin-top:12px}
+.wd{display:flex;gap:6px;margin-top:12px;overflow-x:auto;scrollbar-width:none}
+.wd::-webkit-scrollbar{display:none}
+.wd span{flex:none;display:flex;align-items:center;gap:7px;height:36px;padding:0 12px 0 4px;border-radius:12px;background:var(--bg);font-size:12.5px;font-weight:700;color:var(--mu)}
+.wd span img{width:28px;height:28px;border-radius:9px;object-fit:cover}
+.wd span.on{background:var(--b9);color:#fff}
+.ck{position:absolute;z-index:5;right:12px;top:226px;height:40px;padding:0 14px;border-radius:12px;background:#fff;display:flex;align-items:center;gap:8px;font-size:13.5px;font-weight:700;color:var(--b8);box-shadow:var(--sh2)}
+.ck b{color:var(--cta)}
+.sheet{position:absolute;z-index:6;left:0;right:0;bottom:86px;background:#fff;border-radius:26px 26px 0 0;padding:10px 16px 16px;box-shadow:0 -14px 30px -12px rgba(11,34,56,.3)}
+.sheet .gr{width:40px;height:5px;border-radius:3px;background:var(--ln);margin:0 auto 12px}
+.sheet .nx img{width:50px}
+.sheet .tip{margin-top:12px;display:flex;align-items:center;gap:10px;padding:10px 12px;border-radius:14px;background:var(--gold0);font-size:13px;color:#6B4A12}
+.sheet .tip b{color:#3d2a08}
+.sheet .tip .lnk{color:var(--cta2);margin-left:auto;white-space:nowrap}
+
+/* ===== SORTEIOS ===== */
+.big{margin:14px 16px 0;border-radius:26px;padding:20px 18px 18px;color:#fff;position:relative;overflow:hidden;background:radial-gradient(120% 110% at 100% 0%,#2a5bd7 0%,#13306a 45%,#07122f 100%);box-shadow:var(--sh2)}
+.big:before{content:"";position:absolute;left:0;right:0;top:0;height:4px;background:var(--arco)}
+.big .cl{position:absolute;right:-26px;top:20px;width:168px;filter:drop-shadow(0 16px 22px rgba(0,0,0,.35))}
+.big small{font-size:12.5px;font-weight:600;color:#CFE6F6}
+.big h3{font-size:54px;line-height:.95;letter-spacing:-.045em;margin-top:8px}
+.big h3 span{display:block;font-size:17px;letter-spacing:-.01em;font-weight:600;color:#E8F3FB;margin-top:6px}
+.big .cd{margin-top:18px}
+.big .cd div{flex:1;width:auto;padding:8px 0}
+.big .cd b{font-size:26px}
+.big p{font-size:12.5px;color:#CFE6F6;margin-top:10px}
+.big .btn{margin-top:16px;height:56px;font-size:17px}
+.big .mine{display:flex;align-items:center;justify-content:space-between;margin-top:10px;height:50px;padding:0 6px 0 16px;border-radius:16px;background:rgba(255,255,255,.13);font-weight:700;font-size:15px}
+.big .mine span{height:38px;padding:0 12px;border-radius:12px;background:#fff;color:var(--b8);display:flex;align-items:center;font-size:13.5px}
+.proof{display:flex;align-items:center;gap:10px;margin:12px 16px 0;padding:12px 14px;border-radius:16px;background:#fff;box-shadow:var(--sh1);font-size:13.5px;color:var(--ink2)}
+.proof i{width:8px;height:8px;border-radius:50%;background:var(--ok);box-shadow:0 0 0 4px var(--ok0);flex:none}
+.proof b{color:var(--ink)}
+.wn{flex:none;width:200px;border-radius:20px;overflow:hidden;background:#fff;box-shadow:var(--sh1)}
+.wn .im{height:132px;position:relative}
+.wn .im img{width:100%;height:100%;object-fit:cover}
+.wn .im .tag{position:absolute;left:8px;bottom:8px;background:var(--gold);color:#2b1a05}
+.wn .tx{padding:10px 12px 12px}
+.wn b{display:block;font-size:14px}
+.wn small{font-size:12px;color:var(--mu)}
+
+/* ===== LOJÃO ===== */
+.wal{margin:14px 16px 0;border-radius:24px;padding:16px;color:#fff;background:linear-gradient(140deg,#0B78B8,#07122f);box-shadow:var(--sh2);position:relative;overflow:hidden}
+.wal:after{content:"";position:absolute;right:-40px;top:-50px;width:170px;height:170px;border-radius:50%;background:rgba(255,255,255,.08)}
+.wal small{font-size:12.5px;color:#CFE6F6;font-weight:600}
+.wal .v{display:flex;align-items:center;gap:8px;margin-top:4px}
+.wal .v img{width:32px}
+.wal .v b{font-size:38px;letter-spacing:-.04em}
+.wal .v a{margin-left:auto;font-size:13px;font-weight:700;color:#CFE6F6;text-decoration:underline;text-underline-offset:3px}
+.wal .ac{display:grid;grid-template-columns:1.2fr 1fr 1fr;gap:8px;margin-top:14px;position:relative;z-index:2}
+.wal .ac a{height:42px;border-radius:13px;background:rgba(255,255,255,.14);display:flex;align-items:center;justify-content:center;gap:6px;font-size:13px;font-weight:700}
+.wal .ac a.c{background:var(--cta);box-shadow:0 8px 16px -8px rgba(0,0,0,.5)}
+.wal .ac i{font-style:normal;background:#fff;color:var(--b8);border-radius:6px;padding:0 5px;font-size:11px}
+.srch{display:flex;align-items:center;gap:10px;margin:14px 16px 0;height:48px;padding:0 14px;border-radius:14px;background:#fff;box-shadow:var(--sh1);color:var(--mu);font-size:14.5px}
+.cats{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;padding:12px 16px 2px}
+.cats::-webkit-scrollbar{display:none}
+.cats span{flex:none;height:36px;padding:0 14px;border-radius:12px;background:#fff;box-shadow:var(--sh1);display:flex;align-items:center;font-size:13px;font-weight:600;color:var(--ink2)}
+.cats span.on{background:var(--b9);color:#fff}
+.od{display:flex;align-items:center;gap:12px;margin:0 16px;padding:12px 14px}
+.od img{width:44px;height:44px;border-radius:12px;background:var(--gold0);padding:6px}
+.od div{flex:1}
+.od b{display:block;font-size:14px}
+.od small{font-size:12px;color:var(--mu)}
+.shelf .sh small{font-size:12.5px;color:var(--mu);font-weight:500}
+
+.grp{font-size:26px;letter-spacing:-.02em;color:var(--b9);margin:46px 0 22px;display:flex;align-items:center;gap:14px}
+.grp:after{content:"";flex:1;height:1px;background:#cfdbe6}
+.deck>.grp:first-of-type{margin-top:10px}
+/* A */
+.jack{margin:12px 16px 0;border-radius:26px;padding:16px 16px 14px;color:#fff;position:relative;overflow:hidden;background:radial-gradient(120% 110% at 100% 0%,#2a5bd7 0%,#13306a 45%,#07122f 100%);box-shadow:var(--sh2)}
+.jack:before{content:"";position:absolute;left:0;right:0;top:0;height:4px;background:var(--arco)}
+.jack .lv{display:inline-flex;align-items:center;gap:7px;height:28px;padding:0 10px;border-radius:9px;background:rgba(255,255,255,.14);font-size:12px;font-weight:600}
+.jack .lv i,.live2 i{width:7px;height:7px;border-radius:50%;background:#46E08D;box-shadow:0 0 0 4px rgba(70,224,141,.22)}
+.jack .cl{position:absolute;right:-30px;top:30px;width:120px;opacity:.95;filter:drop-shadow(0 16px 22px rgba(0,0,0,.35))}
+.jack>small{display:block;margin-top:12px;font-size:12.5px;font-weight:600;color:#CFE6F6}
+.jack h3{position:relative;z-index:2;font-size:46px;line-height:.95;letter-spacing:-.045em;margin-top:6px}
+.jack h3 span{display:block;font-size:16px;letter-spacing:-.01em;font-weight:600;color:#E8F3FB;margin-top:6px}
+.jack .cd div{flex:1;width:auto}
+.mynum{display:flex;align-items:center;gap:8px;margin-top:12px;height:44px;padding:0 6px 0 10px;border-radius:14px;background:rgba(255,255,255,.12);font-size:14px}
+.mynum img{width:24px}.mynum span{flex:1}
+.mynum a{height:32px;padding:0 10px;border-radius:10px;background:#fff;color:var(--b8);font-size:12.5px;font-weight:700;display:flex;align-items:center}
+.ask{margin:14px 0 8px;font-size:16px;font-weight:700;letter-spacing:-.01em}
+.btn.xl{height:58px;font-size:18px;border-radius:18px}
+.r4h{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;padding:0 16px}
+.r4h a{background:#fff;border-radius:18px;box-shadow:var(--sh1);padding:10px 4px 8px;display:flex;flex-direction:column;align-items:center;text-align:center}
+.r4h .ic{width:44px;height:44px;border-radius:14px;display:grid;place-items:center}
+.r4h .ic img{width:32px;height:32px;object-fit:contain}
+.r4h b{font-size:17px;letter-spacing:-.03em;margin-top:6px;line-height:1.1}
+.r4h small{font-size:11.5px;color:var(--mu)}
+.r4h em{font-style:normal;margin-top:7px;width:100%;min-height:30px;border-radius:10px;background:var(--b0);color:var(--b7);font-size:11px;font-weight:700;line-height:1.15;display:grid;place-items:center;padding:3px}
+.tr2{display:flex;gap:12px;margin:0 16px;padding:12px;border-radius:20px;background:#fff;box-shadow:var(--sh1)}
+.tr2 .th{width:64px;height:64px;border-radius:14px;object-fit:cover}
+.tr2 .tx{flex:1}
+.tr2 .r{display:flex;justify-content:space-between}
+.tr2 small{font-size:12px;color:var(--mu)}
+.tr2 b{display:block;font-size:15px;margin:1px 0 7px}
+.tr2 .prog{height:6px;margin-bottom:6px}
+.tr2 .prog i{background:var(--gold)}
+.pbm{flex:none;width:236px;border-radius:18px;overflow:hidden;background:#fff;box-shadow:var(--sh1)}
+.pbm img{width:100%;aspect-ratio:2/1;object-fit:cover}
+.pbm span{display:block;padding:8px 12px;font-size:12.5px;font-weight:700;color:var(--b8)}
+/* C */
+.chn{margin:12px 16px 0;border-radius:26px;padding:14px 14px 14px;background:#fff;box-shadow:var(--sh2);border:1.5px solid var(--b2);position:relative;overflow:hidden}
+.chn:before{content:"";position:absolute;left:0;right:0;top:0;height:4px;background:var(--arco)}
+.chn .hd2{display:flex;align-items:center;gap:10px;padding:10px 12px;border-radius:16px;background:linear-gradient(140deg,#0B78B8,#07122f);color:#fff;margin-top:4px}
+.chn .hd2 div{flex:1}
+.chn .hd2 small{display:block;font-size:11.5px;color:#CFE6F6}
+.chn .hd2 b{font-size:18px;letter-spacing:-.02em}
+.chn .clock{display:flex;align-items:center;gap:5px;height:30px;padding:0 9px;border-radius:9px;background:rgba(255,255,255,.16);font-size:12.5px;font-weight:700}
+.chn h3{font-size:23px;line-height:1.1;letter-spacing:-.03em;margin-top:14px;color:var(--b9)}
+.chn .sub{font-size:13.5px;color:var(--mu);margin-top:4px}
+.tri{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-top:10px}
+.tri div{border-radius:14px;background:var(--bg);padding:9px 5px 8px;text-align:center}
+.tri div.hl{background:var(--gold0);box-shadow:inset 0 0 0 1.5px #F3D190}
+.tri img{width:30px;height:30px;margin:0 auto}
+.tri .em{display:block;font-size:24px;line-height:30px}
+.tri b{display:block;font-size:14.5px;letter-spacing:-.02em;margin-top:3px}
+.tri small{display:block;font-size:10.5px;line-height:1.2;color:var(--mu)}
+.buy{display:flex;gap:8px;margin-top:12px}
+.stp{display:flex;align-items:center;gap:2px;height:52px;padding:0 4px;border-radius:16px;background:var(--bg)}
+.stp a{width:32px;height:40px;display:grid;place-items:center;font-size:20px;font-weight:700;color:var(--b7)}
+.stp span{text-align:center;line-height:1}
+.stp b{display:block;font-size:17px}
+.stp small{font-size:10px;color:var(--mu)}
+.buy .btn{flex:1}
+.pix{display:flex;align-items:center;justify-content:center;gap:5px;margin-top:9px;font-size:12px;color:var(--ok);font-weight:600}
+.live2{display:flex;align-items:center;justify-content:center;gap:8px;margin-top:6px;font-size:12px;color:var(--mu)}
+.live2 b{color:var(--ink)}
+/* Sorteios parceiros */
+.plist{display:grid;gap:12px;padding:0 16px}
+.pb{display:block;border-radius:22px;overflow:hidden;background:#fff;box-shadow:var(--sh1)}
+.pb.hot{box-shadow:0 0 0 2px var(--cta),var(--sh2)}
+.pb .im{position:relative;aspect-ratio:2/1;overflow:hidden;background:#fff}
+.pb .im img{width:100%;height:100%;object-fit:cover}
+.pb .hoje{position:absolute;left:10px;top:10px;height:26px;padding:0 10px;border-radius:8px;background:var(--cta);color:#fff;font-size:12px;font-weight:700;display:flex;align-items:center}
+.pb .ft2{display:flex;align-items:center;gap:10px;padding:10px 10px 10px 14px}
+.pb .ft2 div{flex:1}
+.pb .ft2 b{display:block;font-size:15px}
+.pb .ft2 small{font-size:12px;color:var(--mu)}
+.pb .ft2 em{font-style:normal;font-weight:700;color:var(--cta2)}
+.cbtn{display:flex;align-items:center;gap:5px;height:42px;padding:0 12px;border-radius:13px;background:var(--cta);color:#fff;font-weight:700;font-size:15px;box-shadow:0 8px 16px -8px rgba(232,90,0,.7);white-space:nowrap}
+.cbtn img{width:18px}.cbtn small{font-size:10.5px;font-weight:600;opacity:.9}
+.pb:not(.hot) .cbtn{background:var(--b0);color:var(--b8);box-shadow:none;border:1px solid var(--b1)}
+
+.tick{display:flex;align-items:center;gap:10px;margin:12px 16px 0;height:38px;padding:0 4px 0 4px;border-radius:12px;background:var(--b9);color:#fff;overflow:hidden}
+.tick .on{flex:none;height:28px;padding:0 9px;border-radius:9px;background:#E5313B;font-size:11.5px;font-weight:700;display:flex;align-items:center;letter-spacing:.04em}
+.tick div{overflow:hidden;white-space:nowrap;flex:1}
+.tick p{display:inline-block;font-size:12.5px;animation:tk 18s linear infinite}
+@keyframes tk{from{transform:translateX(0)}to{transform:translateX(-100%)}}
+.vt{flex:none;width:290px;border-radius:22px;overflow:hidden;background:#fff;box-shadow:var(--sh1)}
+.vt.hot{box-shadow:0 0 0 2px var(--cta),var(--sh1)}
+.vt .im{position:relative;aspect-ratio:2/1;overflow:hidden}
+.vt .im img{width:100%;height:100%;object-fit:cover}
+.vt .hoje,.pb .hoje{position:absolute;left:10px;top:10px;height:26px;padding:0 10px;border-radius:8px;background:var(--cta);color:#fff;font-size:12px;font-weight:700;display:flex;align-items:center}
+.vt .ft2{display:flex;align-items:center;gap:10px;padding:10px 10px 10px 14px}
+.vt .ft2 div{flex:1}.vt .ft2 b{display:block;font-size:15px}.vt .ft2 small{font-size:12px;color:var(--mu)}.vt .ft2 em{font-style:normal;font-weight:700;color:var(--cta2)}
+.vt:not(.hot) .cbtn{background:var(--b0);color:var(--b8);box-shadow:none;border:1px solid var(--b1)}
+.mil{display:flex;align-items:center;gap:12px;margin:14px 16px 0;padding:12px 14px;border-radius:20px;color:#fff;background:linear-gradient(140deg,#0B78B8,#07122f);box-shadow:var(--sh2);position:relative;overflow:hidden}
+.mil:before{content:"";position:absolute;left:0;right:0;top:0;height:3px;background:var(--arco)}
+.mil img{width:46px}.mil small{display:block;font-size:12px;color:#CFE6F6}.mil b{font-size:16px;letter-spacing:-.01em}
+.ask2{font-size:15px;font-weight:700;margin:4px 0 8px;text-align:center;color:var(--b9)}
+.wins{margin:12px 16px 0;border-radius:26px;padding:16px;color:#fff;position:relative;overflow:hidden;background:radial-gradient(120% 110% at 100% 0%,#2a5bd7 0%,#13306a 45%,#07122f 100%);box-shadow:var(--sh2)}
+.wins:before{content:"";position:absolute;left:0;right:0;top:0;height:4px;background:var(--arco)}
+.wins>small{font-size:12.5px;font-weight:600;color:#CFE6F6}
+.wins .tot{display:flex;align-items:center;gap:12px;margin-top:2px}
+.wins .tot b{white-space:nowrap;font-size:48px;letter-spacing:-.05em;line-height:1;color:#7CF0B0}
+.wins .tot span{flex:1;font-size:15px;font-weight:600;line-height:1.25}
+.wins .tot em{font-style:normal;font-size:12.5px;font-weight:500;color:#CFE6F6}
+.g4{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:14px}
+.g4 a{background:#fff;color:var(--ink);border-radius:16px;padding:10px 12px;display:grid;grid-template-columns:34px 1fr;column-gap:8px;align-items:center}
+.g4 img{width:34px;height:34px;object-fit:contain;grid-row:span 2}
+.g4 b{font-size:15px;letter-spacing:-.02em;line-height:1.15}
+.g4 em{font-style:normal;font-size:12px;font-weight:700;color:var(--b5);display:flex;align-items:center;gap:2px}
+.wins .ext{display:block;text-align:center;margin-top:10px;font-size:13px;font-weight:700;color:#CFE6F6;text-decoration:underline;text-underline-offset:3px}
+.up{margin:12px 16px 0;padding:14px;border-radius:22px;background:#fff;box-shadow:var(--sh1);border:1.5px solid #FFD8BD}
+.up .r{display:flex;gap:12px;align-items:center;margin-bottom:12px}
+.up .r img{width:46px}.up b{display:block;font-size:16px;line-height:1.2;letter-spacing:-.01em}.up small{font-size:12px;color:var(--mu)}
+/* ===== 6 novas ===== */
+.qbar{display:flex;align-items:center;gap:10px;margin:12px 16px 0;padding:8px 8px 8px 12px;border-radius:18px;background:#fff;box-shadow:var(--sh1);border:1.5px solid #FFD8BD}
+.qbar img{width:34px}.qbar span{flex:1;font-size:14px;font-weight:700;line-height:1.2;color:var(--b9)}
+.qbar b{height:44px;padding:0 18px;border-radius:14px;background:var(--cta);color:#fff;display:flex;align-items:center;font-size:15px;white-space:nowrap;box-shadow:0 8px 16px -8px rgba(232,90,0,.75)}
+.qbar.dk{background:var(--b9);border-color:var(--b9)}.qbar.dk span{color:#fff}
+.tchip{display:flex;align-items:center;gap:10px;margin:12px 16px 0;height:44px;padding:0 12px 0 6px;border-radius:14px;background:#fff;box-shadow:var(--sh1);font-size:13px;color:var(--ink2)}
+.tchip img{width:32px;height:32px;border-radius:10px;object-fit:cover}.tchip span{flex:1}.tchip b{color:var(--ink)}
+/* 1 palco */
+.n1{position:relative;overflow:hidden;color:#fff;min-height:440px}
+.n1 .vid{position:absolute;inset:0;overflow:hidden;background:#07122f}
+.n1 .kb{width:100%;height:100%;object-fit:cover;animation:kb 16s ease-in-out infinite alternate;transform-origin:30% 40%}
+@keyframes kb{from{transform:scale(1.05) translate(0,0)}to{transform:scale(1.35) translate(-6%,4%)}}
+.n1 .vid:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(12,31,74,.35),rgba(12,31,74,.55) 40%,rgba(7,18,47,.92))}
+.n1 .sw{position:absolute;z-index:2;top:-20%;bottom:-20%;width:90px;background:linear-gradient(90deg,transparent,rgba(255,255,255,.35),transparent);transform:rotate(18deg);animation:sw 4.5s ease-in-out infinite}
+@keyframes sw{0%{left:-40%}60%,100%{left:130%}}
+.n1 .cn{position:absolute;z-index:2;width:26px;bottom:-30px;opacity:.9;animation:up 9s linear infinite;filter:drop-shadow(0 4px 6px rgba(0,0,0,.4))}
+@keyframes up{0%{transform:translateY(0) rotate(0)}100%{transform:translateY(-520px) rotate(360deg);opacity:0}}
+.n1 .rec{position:absolute;z-index:3;right:12px;top:10px;font-size:10.5px;font-weight:700;padding:3px 7px;border-radius:6px;background:rgba(0,0,0,.35)}
+.n1 .in{position:relative;z-index:3;padding:14px 16px 18px}
+.n1 .tp{display:flex;justify-content:space-between;gap:8px}
+.n1 .tp span{height:28px;padding:0 10px;border-radius:9px;background:rgba(255,255,255,.18);backdrop-filter:blur(8px);font-size:12px;font-weight:700;display:flex;align-items:center}
+.n1 .hh,.n3 .hh,.n4 .hh{display:flex;align-items:baseline;justify-content:space-between;margin-top:70px}
+.n1 h3{font-size:26px;letter-spacing:-.03em}.n1 .hh a{font-size:13px;font-weight:700;color:#CFE6F6;text-decoration:underline;text-underline-offset:3px}
+.n1 .g{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}
+.n1 .g a{border-radius:20px;padding:12px;background:rgba(255,255,255,.16);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border:1px solid rgba(255,255,255,.28);display:grid;grid-template-columns:1fr auto;align-items:center}
+.n1 .g img{width:40px;height:40px;object-fit:contain;grid-column:2;grid-row:1/3;filter:drop-shadow(0 6px 8px rgba(0,0,0,.35))}
+.n1 .g b{font-size:26px;letter-spacing:-.04em;line-height:1}.n1 .g small{font-size:12.5px;color:#E2EEF8}
+.n1 .g em{grid-column:1/3;margin-top:10px;height:34px;border-radius:11px;background:#fff;color:var(--b8);font-style:normal;font-size:12.5px;font-weight:700;display:flex;align-items:center;justify-content:center;gap:4px}
+/* 2 cartas */
+.n2{display:grid;grid-template-columns:1fr 1fr;gap:12px;padding:0 16px}
+.n2 a{position:relative;overflow:hidden;border-radius:22px;padding:12px 12px 12px;min-height:198px;display:flex;flex-direction:column;align-items:center;text-align:center;background:linear-gradient(165deg,var(--c2),#fff 70%);box-shadow:0 0 0 2px var(--c1),0 14px 26px -14px var(--c1)}
+.n2 .holo{position:absolute;inset:0;background:linear-gradient(115deg,transparent 30%,rgba(255,255,255,.85) 45%,rgba(180,220,255,.5) 50%,transparent 62%);background-size:250% 100%;animation:holo 3.6s ease-in-out infinite;mix-blend-mode:overlay;pointer-events:none}
+.n2 a:nth-child(2) .holo{animation-delay:.6s}.n2 a:nth-child(3) .holo{animation-delay:1.2s}.n2 a:nth-child(4) .holo{animation-delay:1.8s}
+@keyframes holo{0%{background-position:120% 0}60%,100%{background-position:-60% 0}}
+.n2 .lb{font-size:10.5px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--dk)}
+.n2 img{width:62px;height:62px;object-fit:contain;margin:6px 0 2px;filter:drop-shadow(0 8px 10px rgba(0,0,0,.2))}
+.n2 b{font-size:30px;letter-spacing:-.04em;line-height:1}.n2 small{font-size:12.5px;color:var(--mu)}
+.n2 em{margin-top:auto;width:100%;height:36px;border-radius:12px;background:var(--c1);color:#fff;font-style:normal;font-size:12.5px;font-weight:700;display:grid;place-items:center}
+/* 3 controle */
+.n3{position:relative;overflow:hidden;margin:12px 16px 0;border-radius:28px;padding:14px 14px 16px;color:#fff;background:radial-gradient(90% 70% at 50% 58%,#2a5bd7,#13306a 55%,#07122f)}
+.n3 .rg{position:absolute;left:50%;top:58%;border:1.5px dashed rgba(255,255,255,.22);border-radius:50%;transform:translate(-50%,-50%);animation:rot 30s linear infinite}
+.n3 .r1{width:250px;height:250px}.n3 .r2{width:330px;height:330px;animation-direction:reverse;border-style:dotted}
+@keyframes rot{to{transform:translate(-50%,-50%) rotate(360deg)}}
+.n3 .hh{margin-top:0;position:relative}.n3 h3{font-size:19px}.n3 .hh a{font-size:13px;font-weight:700;color:#CFE6F6}
+.n3 .pad{position:relative;height:370px;margin-top:6px}
+.n3 .pad a{position:absolute;z-index:2;width:120px;height:120px;border-radius:50%;background:#fff;color:var(--ink);display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;box-shadow:0 0 0 5px color-mix(in srgb,var(--c1) 45%,transparent),0 16px 24px -10px rgba(0,0,0,.5)}
+.n3 .p0{left:50%;top:0;transform:translateX(-50%)}.n3 .p1{right:0;top:50%;transform:translateY(-50%)}.n3 .p2{left:50%;bottom:0;transform:translateX(-50%)}.n3 .p3{left:0;top:50%;transform:translateY(-50%)}
+.n3 .pad img{width:38px;height:38px;object-fit:contain}
+.n3 .pad b{font-size:20px;letter-spacing:-.03em;line-height:1.05}.n3 .pad small{font-size:11px;color:var(--mu)}
+.n3 .pad em{font-style:normal;font-size:10.5px;font-weight:700;color:#fff;background:var(--c1);border-radius:8px;padding:3px 7px;margin-top:4px}
+.me3{position:absolute;left:50%;top:50%;width:104px;height:104px;transform:translate(-50%,-50%)}
+.me3 svg{position:absolute;inset:-14px;width:132px;height:132px}
+.me3 img{width:104px;height:104px;border-radius:50%;background:#FFE2C6;border:4px solid #fff}
+.me3 span{position:absolute;left:50%;top:-14px;transform:translateX(-50%);white-space:nowrap;font-size:11px;font-weight:700;background:#F2C14E;color:#3d2a08;border-radius:8px;padding:2px 7px}
+/* 4 carteira */
+.n4{margin:12px 16px 0}.n4 .hh{margin:0 0 12px}.n4 .hh small{font-size:12.5px;color:var(--mu)}.n4 h3{font-size:21px;letter-spacing:-.02em}.n4 .hh a{font-size:13.5px;font-weight:700;color:var(--b5)}
+.n4 .st{display:flex;flex-direction:column}
+.n4 .st a{position:relative;display:flex;align-items:center;gap:12px;height:96px;margin-top:-16px;padding:0 14px 14px;padding-top:12px;border-radius:22px;color:#fff;background:linear-gradient(120deg,var(--c1),var(--dk));box-shadow:0 -8px 20px -10px rgba(0,0,0,.45)}
+.n4 .st a:first-child{margin-top:0}
+.n4 .st a:last-child{padding-bottom:12px;height:84px}
+.n4 .st a:after{content:"";position:absolute;inset:0;border-radius:22px;background:radial-gradient(60% 90% at 100% 0%,rgba(255,255,255,.28),transparent 60%);pointer-events:none}
+.n4 .ic{width:52px;height:52px;border-radius:16px;background:rgba(255,255,255,.95);display:grid;place-items:center;flex:none}
+.n4 .ic img{width:38px;height:38px;object-fit:contain}
+.n4 .st div{flex:1}.n4 .st small{font-size:11.5px;opacity:.85}.n4 .st b{display:block;white-space:nowrap;font-size:25px;letter-spacing:-.04em;line-height:1.05}.n4 .st b i{white-space:nowrap;font-style:normal;font-size:14px;font-weight:600;letter-spacing:0}
+.n4 .st em{font-style:normal;flex:none;height:36px;padding:0 12px;border-radius:12px;background:#fff;color:var(--dk);font-size:12.5px;font-weight:700;display:flex;align-items:center;gap:4px}
+/* 5 bento */
+.n5{display:grid;grid-template-columns:1.05fr 1fr;grid-template-rows:auto auto auto;gap:10px;padding:0 16px}
+.n5 a{position:relative;overflow:hidden;border-radius:22px;padding:12px;background:#fff;box-shadow:var(--sh1);display:flex;flex-direction:column}
+.n5 b{font-size:26px;letter-spacing:-.04em;line-height:1}.n5 span{font-size:12.5px;color:var(--mu)}
+.n5 em{margin-top:auto;padding-top:8px;font-style:normal;font-size:12.5px;font-weight:700;color:var(--b5);display:flex;align-items:center;gap:4px}
+.t-num{grid-row:1/3;color:#fff;background:radial-gradient(120% 90% at 100% 0%,#2a5bd7,#13306a 50%,#07122f)!important;min-height:250px}
+.t-num:before{content:"";position:absolute;left:0;right:0;top:0;height:4px;background:var(--arco)}
+.t-num .bg{position:absolute;right:-34px;bottom:50px;width:110px;opacity:.95;filter:drop-shadow(0 12px 18px rgba(0,0,0,.35))}
+.t-num small{font-size:12px;color:#CFE6F6;font-weight:600;margin-top:4px}.t-num b{font-size:64px;margin-top:6px}.t-num span{color:#E2EEF8;font-size:14px}
+.t-num .cdm{position:relative;z-index:2;margin-top:8px;font-size:11.5px;font-weight:700;background:rgba(255,255,255,.14);border-radius:8px;padding:4px 7px;align-self:flex-start}
+.t-num em{color:#fff;position:relative;z-index:2;height:38px;margin-top:auto;padding:0;border-radius:12px;background:var(--cta);justify-content:center}
+.t-cre{background:linear-gradient(160deg,#FFEBDD,#fff 70%)!important;min-height:120px}
+.t-cre .pp{position:absolute;right:-8px;top:-4px;width:72px;opacity:.95}.t-cre .mo{width:26px;margin-bottom:6px}
+.t-niv{background:linear-gradient(160deg,#F6EBE0,#fff 70%)!important;min-height:120px}.t-niv img{width:30px;margin-bottom:6px}
+.t-jog{grid-column:1/3;flex-direction:row!important;align-items:center;gap:12px;background:var(--b9)!important;color:#fff}
+.t-jog .cv{display:flex}.t-jog .cv img{width:40px;height:40px;border-radius:12px;object-fit:cover;border:2px solid var(--b9);margin-left:-12px}.t-jog .cv img:first-child{margin-left:0}
+.t-jog .tx{flex:1}.t-jog b{font-size:22px}.t-jog span{display:block;color:#CFE6F6;font-size:11.5px}
+.t-jog em{margin:0;padding:0 12px;height:38px;border-radius:12px;background:#fff;color:var(--b8);white-space:nowrap}
+/* 6 placar */
+.n6{position:relative;overflow:hidden;padding:16px 14px 18px;background:radial-gradient(90% 60% at 50% 0%,#1a5f99,#05223d 70%)}
+.n6 .spot{position:absolute;top:-60px;width:220px;height:520px;background:linear-gradient(180deg,rgba(255,240,190,.35),transparent 75%);filter:blur(6px);transform-origin:50% 0;clip-path:polygon(45% 0,55% 0,100% 100%,0 100%)}
+.n6 .s1{left:-40px;animation:sp 6s ease-in-out infinite alternate}.n6 .s2{right:-40px;animation:sp 6s ease-in-out infinite alternate-reverse}
+@keyframes sp{from{transform:rotate(-22deg)}to{transform:rotate(22deg)}}
+.n6 .board{position:relative;border-radius:24px;padding:22px 12px 22px;background:linear-gradient(180deg,#0b2b4a,#061a2e);border:2px solid #F2C14E;box-shadow:0 0 0 5px rgba(242,193,78,.18),0 20px 40px -16px rgba(0,0,0,.7)}
+.n6 .bl{position:absolute;left:14px;right:14px;display:flex;justify-content:space-between}.n6 .bl.t{top:6px}.n6 .bl.b{bottom:6px}
+.n6 .bl i{width:7px;height:7px;border-radius:50%;background:#FFE08A;box-shadow:0 0 8px #FFD24A;animation:bl 1s steps(1) infinite}
+@keyframes bl{50%{opacity:.25}}
+.n6 .ttl{display:flex;align-items:center;justify-content:space-between;color:#fff}
+.n6 .ttl span{font-size:20px;font-weight:700;letter-spacing:-.02em;background:var(--arco);-webkit-background-clip:text;background-clip:text;color:transparent;filter:brightness(1.3)}
+.n6 .ttl a{font-size:12.5px;font-weight:700;color:#CFE6F6}
+.n6 .g{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}
+.n6 .g a{border-radius:18px;padding:8px;background:#0e3558;text-align:center;color:#fff;box-shadow:inset 0 0 0 1px rgba(255,255,255,.12)}
+.n6 .led{height:74px;border-radius:12px;background:repeating-linear-gradient(0deg,#03121f 0 3px,#051a2c 3px 4px);display:flex;align-items:center;justify-content:center;gap:8px;box-shadow:inset 0 0 0 1px rgba(242,193,78,.35)}
+.n6 .led img{width:34px;height:34px;object-fit:contain}
+.n6 .led b{font-size:30px;letter-spacing:-.02em;color:#FFE08A;text-shadow:0 0 12px rgba(255,210,74,.75);font-variant-numeric:tabular-nums}
+.n6 .g small{display:block;font-size:12px;color:#CFE6F6;margin-top:5px}
+.n6 .g em{display:grid;place-items:center;margin-top:6px;height:36px;border-radius:12px;background:var(--c1);font-style:normal;font-size:12.5px;font-weight:700}
+
+.t-par{background:#fff!important;padding:0!important;min-height:150px}
+.t-par .fd{position:relative;aspect-ratio:2/1;overflow:hidden;background:#eee}
+.t-par .fd span{position:absolute;inset:0;opacity:0;animation:fd 10s infinite}
+.t-par .fd img{width:100%;height:100%;object-fit:cover}
+@keyframes fd{0%{opacity:0}4%,25%{opacity:1}29%,100%{opacity:0}}
+.t-par .tx{padding:8px 12px 0}.t-par .tx span{display:block}.t-par b{font-size:20px}.t-par em{padding:6px 12px 10px!important}
+.trm{position:relative;display:block;margin:0 16px;height:196px;border-radius:22px;overflow:hidden;box-shadow:var(--sh2)}
+.trm .mp{width:100%;height:100%;object-fit:cover;object-position:50% 30%}
+.trm .ov{position:absolute;inset:0;padding:12px;display:flex;flex-direction:column;justify-content:space-between;background:linear-gradient(180deg,rgba(12,31,74,.55),transparent 35%,transparent 50%,rgba(7,18,47,.25))}
+.trm .r{display:flex;justify-content:space-between;align-items:flex-start;color:#fff}
+.trm .r small{display:block;font-size:11.5px;opacity:.9}.trm .r b{font-size:19px;letter-spacing:-.02em}
+.gl2{height:26px;padding:0 9px;border-radius:8px;background:rgba(255,255,255,.22);backdrop-filter:blur(8px);font-size:11.5px;font-weight:700;display:flex;align-items:center}
+.trm .bx{display:flex;align-items:center;gap:10px;padding:8px 8px 8px 10px;border-radius:16px;background:rgba(255,255,255,.95);backdrop-filter:blur(10px)}
+.trm .bx>img{width:38px}.trm .bx div{flex:1}.trm .bx small{display:block;font-size:11px;color:var(--mu)}.trm .bx b{font-size:14px}
+.trm .bx .prog{height:5px;margin-top:4px}.trm .bx .prog i{background:var(--gold)}
+
+.m5{display:grid;grid-template-columns:1fr 1fr;gap:10px;padding:0 16px}
+.m5>a{position:relative;overflow:hidden;border-radius:20px;padding:12px;background:#fff;box-shadow:var(--sh1);display:flex;flex-direction:column}
+.m5 .w{grid-column:1/3}
+.m5 b{font-size:24px;letter-spacing:-.04em;line-height:1.05}.m5 span{font-size:12px;color:var(--mu)}
+.m5 em{margin-top:auto;padding-top:6px;font-style:normal;font-size:12.5px;font-weight:700;color:var(--b5);display:flex;align-items:center;gap:4px}
+.m5 .num2,.m5 .cre2{min-height:118px}.m5 .num2>img,.m5 .cre2>img{width:30px;height:30px;margin-bottom:4px}
+.m5 .num2{background:radial-gradient(120% 90% at 100% 0%,#2a5bd7,#13306a 55%,#07122f);color:#fff}.m5 .num2 span{color:#CFE6F6}.m5 .num2 em{color:#fff}
+.m5 .cre2{background:linear-gradient(160deg,#FFEBDD,#fff 70%)}
+.m5 .par2{padding:0}.m5 .par2 .fd,.m5 .parw .fd{position:relative;overflow:hidden}
+.m5 .par2 .fd{aspect-ratio:2/1}.m5 .par2>div:last-child{padding:6px 12px 10px}.m5 .par2 b{font-size:18px}.m5 .par2 span{margin-left:4px}
+.m5 .fd span{position:absolute;inset:0;opacity:0;animation:fd 10s infinite}.m5 .fd img{width:100%;height:100%;object-fit:cover}
+.m5 .jog2{background:var(--b9);color:#fff}.m5 .jog2 .cv{display:flex;margin-bottom:6px}.m5 .jog2 .cv img,.m5 .jogw .cv img{width:34px;height:34px;border-radius:10px;object-fit:cover;border:2px solid var(--b9);margin-left:-10px}.m5 .cv img:first-child{margin-left:0!important}
+.m5 .jog2 em{color:#fff}
+.m5 .trl{height:150px;padding:0}.m5 .trl .mp{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 35%}
+.m5 .trl .ov{position:absolute;inset:auto 8px 8px 8px;padding:9px 11px;border-radius:14px;background:rgba(255,255,255,.95)}
+.m5 .trl small{font-size:11px;color:var(--mu)}.m5 .trl b{display:block;font-size:15px;letter-spacing:-.01em}
+.m5 .trl .prog{height:5px;margin:5px 0 2px}.m5 .trl .prog i{background:var(--gold)}.m5 .trl em{padding-top:2px;color:var(--cta2)}
+.mil2{color:#fff;background:radial-gradient(120% 110% at 100% 0%,#2a5bd7,#13306a 45%,#07122f)!important;min-height:200px}
+.mil2:before{content:"";position:absolute;left:0;right:0;top:0;height:4px;background:var(--arco)}
+.mil2 .bg{position:absolute;right:-20px;top:16px;width:120px;filter:drop-shadow(0 12px 18px rgba(0,0,0,.35))}
+.mil2 small{font-size:12px;color:#CFE6F6;font-weight:600}.mil2 .r{display:flex;align-items:center;gap:10px;margin-top:2px}
+.mil2 .r b{font-size:58px}.mil2 .r span{color:#fff;font-size:15px;font-weight:600;line-height:1.2}.mil2 .r i{font-style:normal;font-size:12px;color:#CFE6F6;font-weight:500}
+.mil2 p{position:relative;font-size:14.5px;font-weight:700;margin:6px 0 10px}
+.mil2 .bb{display:grid;grid-template-columns:1.4fr 1fr;gap:8px;position:relative}
+.mil2 .bb span{height:44px;border-radius:14px;display:grid;place-items:center;font-weight:700;font-size:15px;color:#fff}
+.mil2 .eu{background:var(--cta);box-shadow:0 8px 16px -8px rgba(0,0,0,.6)}.mil2 .vs{background:rgba(255,255,255,.16)!important;font-size:13.5px!important}
+.m5 .jog2{min-height:118px}
+.m5 .parw{flex-direction:row!important;align-items:center;gap:10px;padding:8px 10px 8px 8px}
+.m5 .parw .fd{width:110px;flex:none;aspect-ratio:2/1;border-radius:12px}
+.m5 .parw .tx{flex:1}.m5 .parw b,.m5 .jogw b{display:block;font-size:15px;letter-spacing:-.01em}.m5 .parw span{display:block;font-size:11.5px}
+.m5 .parw em{margin:0;padding:0 10px;height:36px;border-radius:12px;background:var(--cta);color:#fff;white-space:nowrap}
+.dk5{margin:12px 16px 0;padding:14px 12px 12px;border-radius:26px;background:linear-gradient(170deg,#13306a,#07122f);box-shadow:var(--sh2);color:#fff}
+.dk5 .sh h3{color:#fff}.dk5 .sh a{color:#9fd0f0}
+.dk5 .g{background:rgba(255,255,255,.08)!important;color:#fff;border:1px solid rgba(255,255,255,.14);box-shadow:none!important}
+.dk5 .g span{color:#b9d3e6}.dk5 .g em{color:#9fd0f0}.dk5 .t-jog{background:rgba(255,255,255,.08)!important;border:1px solid rgba(255,255,255,.14)}
+.qbar.in{margin:12px 0 0}
+.n1.vb .gl5{padding:0;margin-top:10px}
+.gl5>a{background:rgba(255,255,255,.16)!important;color:#fff;border:1px solid rgba(255,255,255,.28);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);box-shadow:none}
+.gl5 span{color:#E2EEF8!important}.gl5 em{color:#fff!important}
+.gl5 .num2,.gl5 .cre2{min-height:104px}
+.m5 .jogw{flex-direction:row!important;align-items:center;gap:10px;padding:10px}.m5 .jogw .cv{display:flex}.m5 .jogw .tx{flex:1}.m5 .jogw span{display:block;font-size:11.5px}
+.m5 .jogw em{margin:0;padding:0 10px;height:36px;border-radius:12px;background:#fff;color:var(--b8)!important;white-space:nowrap}
+
+
+/* topo e barra de baixo no azul claro do kit L (Oceano) */
+.hd{background:linear-gradient(165deg,#0b78b8,#08568a)!important;border-bottom:0!important;color:#fff;backdrop-filter:none}
+.hd .stat,.hd .ttl,.hd .ib{color:#fff}
+.hd .ib i{border-color:#0b78b8!important}
+.hd .bal{background:rgba(255,255,255,.16);border-color:rgba(255,255,255,.25);color:#fff}
+.hd .bal b{background:#fff;color:#0b78b8}
+.hd .av{background:conic-gradient(#F2C14E 0 30%,rgba(255,255,255,.3) 30% 100%)}
+.nav{background:linear-gradient(165deg,#0b78b8,#08568a)!important;border-top:0!important;backdrop-filter:none}
+.nav a{color:rgba(255,255,255,.72)}
+.nav a.on{color:#fff}
+.nav .mid span{background:linear-gradient(150deg,#13306a,#07122f);border-color:#0b78b8}
+.nav .mid small{color:#fff}
+.gift{bottom:100px}
+.dk5 .t-jog .cv img{width:32px;height:32px}.dk5 .t-jog .tx span{display:none}.dk5 .t-jog b{white-space:nowrap}
+.m5 .parw .fd{width:92px}.m5 .parw b{font-size:14px}
+.n1.vb{min-height:0}.n1.vb .in{padding-bottom:16px}
+
+/* ---- 7 · carrosséis grandes ---- */
+.c7{display:flex;gap:12px;overflow-x:auto;scrollbar-width:none;scroll-snap-type:x mandatory;padding:14px 37px 4px;scroll-padding:0 37px}
+.c7::-webkit-scrollbar{display:none}
+.c7>a{flex:none;width:300px;height:432px;scroll-snap-align:center;border-radius:28px;overflow:hidden;position:relative;display:flex;flex-direction:column;background:linear-gradient(180deg,#13306a,#0c1f4a 55%,#07122f);color:#fff;box-shadow:0 18px 34px -18px rgba(7,18,47,.7)}
+.c7 .art{position:relative;height:218px;flex:none;overflow:hidden}
+.c7 .art>img{width:100%;height:100%;object-fit:cover;object-position:78% 50%}
+.c7 .art:after{content:"";position:absolute;inset:auto 0 0;height:70px;background:linear-gradient(transparent,#0e2350)}
+.c7 .bd{flex:1;display:flex;flex-direction:column;padding:4px 20px 18px}
+.c7 .tg{align-self:flex-start;height:26px;padding:0 11px;border-radius:99px;background:rgba(242,169,28,.18);color:#f7c04a;font-size:11.5px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;display:flex;align-items:center;gap:6px}
+.c7 .tg.hot{background:var(--cta);color:#fff}
+.c7 h4{margin:10px 0 0;font-size:29px;line-height:1.02;letter-spacing:-.035em;font-weight:800}
+.c7 h4 span{display:block;font-size:17px;letter-spacing:-.01em;font-weight:600;color:#c7d6f5;margin-top:4px}
+.c7 p{margin:8px 0 0;font-size:13.5px;line-height:1.35;color:#c7d6f5}
+.c7 p b{color:#fff}
+.c7 .bt{margin-top:auto;height:52px;border-radius:99px;background:#fff;color:#13306a;font-weight:800;font-size:16px;display:flex;align-items:center;justify-content:center;gap:6px}
+.c7 .bt.o{background:var(--cta);color:#fff;box-shadow:0 12px 22px -10px rgba(239,106,26,.9)}
+.c7 .bt2{display:grid;grid-template-columns:1.25fr 1fr;gap:8px;margin-top:auto}
+.c7 .bt2 .bt{margin:0}
+.c7 .bt2 .bt.gh{background:rgba(255,255,255,.12);color:#fff}
+.c7 .cdn{display:flex;gap:6px;margin-top:10px}
+.c7 .cdn span{height:28px;padding:0 8px;white-space:nowrap;border-radius:9px;background:rgba(255,255,255,.1);font-size:12.5px;font-weight:700;display:flex;align-items:center;gap:4px}
+.c7 .cdn small{color:#9fb3dc;font-weight:600}
+.c7 .art .pin{position:absolute;left:14px;top:14px;z-index:2;height:28px;padding:0 10px;border-radius:99px;background:rgba(7,18,47,.6);backdrop-filter:blur(6px);font-size:12px;font-weight:700;display:flex;align-items:center;gap:6px}
+.c7 .art .pin i{width:7px;height:7px;border-radius:50%;background:#ff5a4e;animation:pl 1.2s infinite}
+.c7 .prog{height:7px;border-radius:9px;background:rgba(255,255,255,.14);margin-top:10px;overflow:hidden}
+.c7 .prog i{display:block;height:100%;width:4%;background:linear-gradient(90deg,#f2a91c,#ef6a1a);border-radius:9px}
+.c7 .art .me{position:absolute;left:58%;top:96px;z-index:2;width:42px;height:42px;border-radius:50%;border:3px solid #fff;overflow:hidden;background:#fff;box-shadow:0 6px 14px rgba(0,0,0,.4)}
+.c7 .art .me img{width:100%;height:100%}
+.c7 .art .bg7{position:absolute;right:16px;bottom:10px;z-index:2;font-size:64px;font-weight:800;letter-spacing:-.05em;line-height:1;text-shadow:0 6px 18px rgba(0,0,0,.45)}
+.c7 .art .bg7 small{font-size:15px;letter-spacing:0;font-weight:700;margin-left:4px}
+.c7 .prods{position:absolute;inset:0;background:radial-gradient(circle at 70% 40%,#2a5bd7,#0c1f4a 70%);display:grid;grid-template-columns:repeat(3,1fr);gap:8px;padding:22px 16px 40px;align-items:center}
+.c7 .prods img{width:100%;aspect-ratio:1;object-fit:contain;background:#fff;border-radius:16px;padding:6px;box-shadow:0 10px 20px -8px rgba(0,0,0,.5)}
+.c7 .prods img:nth-child(2){transform:translateY(-12px) scale(1.08)}
+.c7 .games{position:absolute;inset:0;display:grid;grid-template-columns:1.2fr 1fr;grid-template-rows:1fr 1fr;gap:6px;padding:12px}
+.c7 .games img{width:100%;height:100%;object-fit:cover;border-radius:14px}
+.c7 .games img:first-child{grid-row:span 2}
+.c7 .fd{position:absolute;inset:0}
+.c7 .fd span{position:absolute;inset:0;opacity:0;animation:fdx 10s infinite}
+.c7 .fd span img{width:100%;height:100%;object-fit:cover}
+.c7 .par3{position:absolute;inset:0}
+.c7 .par3 img{width:100%;height:100%;object-fit:cover}
+.dt7{display:flex;justify-content:center;gap:7px;margin:10px 0 0}
+.dt7 i{width:8px;height:8px;border-radius:9px;background:#b9c6de;transition:width .3s,background .3s}
+.dt7 i.on{width:26px;background:var(--cta)}
+.c7s{display:flex;gap:12px;overflow-x:auto;scrollbar-width:none;scroll-snap-type:x mandatory;padding:2px 16px 8px}
+.c7s::-webkit-scrollbar{display:none}
+.c7s>a{flex:none;width:158px;height:196px;scroll-snap-align:start;border-radius:24px;padding:14px;display:flex;flex-direction:column;position:relative;overflow:hidden;background:#fff;box-shadow:var(--sh1)}
+.c7s>a .ic{width:52px;height:52px;border-radius:16px;display:grid;place-items:center;background:var(--c2)}
+.c7s>a .ic img{width:36px;height:36px;object-fit:contain}
+.c7s>a b{margin-top:auto;font-size:30px;letter-spacing:-.04em;line-height:1;color:var(--ink)}
+.c7s>a small{font-size:13px;color:var(--mu);margin-top:3px}
+.c7s>a em{font-style:normal;margin-top:10px;height:36px;border-radius:99px;background:var(--c1);color:#fff;font-size:13.5px;font-weight:800;display:flex;align-items:center;justify-content:center;gap:4px}
+.c7s>a:before{content:"";position:absolute;right:-30px;top:-30px;width:110px;height:110px;border-radius:50%;background:var(--c2);opacity:.6}
+.c7s>a .ic,.c7s>a b,.c7s>a small,.c7s>a em{position:relative}
+.c7s>a.pc{padding:0;background:#13306a}
+.c7s>a.pc .fd{position:absolute;inset:0 0 auto;height:96px}
+.c7s>a.pc .fd span{position:absolute;inset:0;opacity:0;animation:fdx 10s infinite}
+.c7s>a.pc .fd span img{width:100%;height:100%;object-fit:cover}
+.c7s>a.pc .tx{margin-top:auto;padding:0 14px 14px;position:relative}
+.c7s>a.pc b{color:#fff;font-size:24px}
+.c7s>a.pc small{color:#c7d6f5;display:block}
+.c7s>a.pc:before{display:none}
+.c7w .vt{width:300px;scroll-snap-align:center}
+.c7w .vt .im{aspect-ratio:16/10}
+@keyframes fdx{0%{opacity:0}4%,25%{opacity:1}29%,100%{opacity:0}}
+@keyframes pl{50%{opacity:.3}}
+
+/* ---- stories + botão dos parceiros (carrossel sem texto) ---- */
+.sto{display:flex;gap:12px;overflow-x:auto;scrollbar-width:none;padding:14px 16px 2px}
+.sto::-webkit-scrollbar{display:none}
+.sto a{flex:none;width:66px;display:flex;flex-direction:column;align-items:center;gap:5px}
+.sto .rg{padding:3px;border-radius:50%;background:conic-gradient(#f26a12,#f7b733,#8a5cf6,#2f6fd6,#f26a12)}
+.sto .rg span{display:block;padding:2px;border-radius:50%;background:var(--bg)}
+.sto img{width:56px;height:56px;border-radius:50%;object-fit:cover;background:#fff;display:block}
+.sto img.ct{object-fit:contain;padding:9px;background:linear-gradient(160deg,#13306a,#07122f)}
+.sto small{font-size:11.5px;font-weight:600;color:var(--ink);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:66px}
+.pbtn{position:relative;display:block!important;aspect-ratio:2/1;border-radius:22px!important;overflow:hidden;padding:0!important;background:#13306a!important;border:0!important;box-shadow:0 0 0 2px #ef6a1a,0 14px 26px -12px rgba(239,106,26,.75)!important;animation:pg7 2.4s infinite}
+.n5 .pbtn{grid-column:1/3}
+.n5.pv .t-num{grid-row:auto;min-height:150px}
+.pbtn .fd{position:absolute!important;inset:0!important;width:auto!important;height:auto!important;aspect-ratio:auto!important;border-radius:0!important}
+.pbtn .fd span{position:absolute;inset:0;opacity:0;animation:fd 10s infinite}
+.pbtn .fd img{width:100%;height:100%;object-fit:cover}
+.sh7{position:absolute;inset:0;pointer-events:none;background:linear-gradient(105deg,transparent 35%,rgba(255,255,255,.38) 50%,transparent 65%);transform:translateX(-110%);animation:sw7 3.4s infinite}
+.pbtn .pd{position:absolute;left:50%;bottom:8px;transform:translateX(-50%);display:flex;gap:5px;z-index:2}
+.pbtn .pd i{height:6px;width:6px;border-radius:9px;background:rgba(255,255,255,.6);box-shadow:0 1px 3px rgba(0,0,0,.4);animation:pd7 10s infinite}
+.c7s>a.pbtn{width:300px;height:196px;aspect-ratio:auto}
+.c7>a.tk{padding:0;background:#07122f;box-shadow:0 0 0 2px #ef6a1a,0 18px 34px -16px rgba(239,106,26,.8);animation:pg7 2.4s infinite}
+.tkw{display:flex;flex-direction:column;gap:10px;padding:10px 10px 0;animation:tk7 16s linear infinite}
+.tkw span{flex:none;aspect-ratio:2/1;border-radius:16px;overflow:hidden;position:relative;display:block}
+.tkw img{width:100%;height:100%;object-fit:cover;display:block}
+@keyframes tk7{to{transform:translateY(-50%)}}
+@keyframes sw7{0%,40%{transform:translateX(-110%)}75%,100%{transform:translateX(110%)}}
+@keyframes pd7{0%,25%{width:16px;background:#fff}29%,100%{width:6px;background:rgba(255,255,255,.6)}}
+@keyframes pg7{50%{box-shadow:0 0 0 4px rgba(239,106,26,.55),0 14px 26px -12px rgba(239,106,26,.75)}}
+/* story aberto */
+.stv{position:absolute;inset:0;z-index:30;background:linear-gradient(180deg,#13306a,#07122f);color:#fff;display:flex;flex-direction:column;padding:52px 18px 30px}
+.stv .bars{display:flex;gap:4px}
+.stv .bars i{flex:1;height:3px;border-radius:3px;background:rgba(255,255,255,.3);overflow:hidden}
+.stv .bars i:first-child:after{content:"";display:block;height:100%;width:62%;background:#fff}
+.stv .who{display:flex;align-items:center;gap:8px;margin-top:12px;font-size:13px;font-weight:700}
+.stv .who img{width:30px;height:30px;border-radius:50%;background:#fff;object-fit:contain;padding:3px}
+.stv .who span{margin-left:auto;font-size:22px;opacity:.8}
+.stv .hero{flex:1;display:grid;place-items:center}
+.stv .hero img{width:190px;height:190px;object-fit:contain;filter:drop-shadow(0 20px 30px rgba(0,0,0,.5));animation:bob7 3s ease-in-out infinite}
+@keyframes bob7{50%{transform:translateY(-8px) rotate(-4deg)}}
+.stv small{font-size:12px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:#f7c04a}
+.stv h4{font-size:30px;line-height:1.05;letter-spacing:-.03em;margin:8px 0 0;font-weight:800}
+.stv p{font-size:15px;line-height:1.4;color:#c7d6f5;margin:10px 0 18px}
+.stv .bt{height:56px;border-radius:99px;background:var(--cta);color:#fff;font-weight:800;font-size:17px;display:flex;align-items:center;justify-content:center;gap:6px;box-shadow:0 14px 24px -10px rgba(239,106,26,.9)}
+/* mais chances (recarga) */
+.rc{margin:14px 16px 0;padding:20px 16px 16px;border-radius:26px;text-align:center;color:#fff;background:radial-gradient(120% 80% at 50% 0%,#2a5bd7,#13306a 55%,#07122f);box-shadow:var(--sh2);position:relative;overflow:hidden}
+.rc>small{font-size:11px;font-weight:800;letter-spacing:.16em;text-transform:uppercase;color:rgba(255,255,255,.7)}
+.rc .ics{display:flex;justify-content:center;align-items:flex-end;gap:4px;height:88px;margin-top:6px}
+.rc .ics img{width:62px;height:62px;animation:bob7 3s ease-in-out infinite}
+.rc .ics img:nth-child(2){width:84px;height:84px;animation-delay:.4s}
+.rc .ics img:nth-child(3){animation-delay:.8s}
+.rc p{margin:6px 0 0;font-size:15px;font-weight:600;color:rgba(255,255,255,.85)}
+.rc h4{margin:2px 0 0;font-size:38px;line-height:1;font-weight:800;letter-spacing:-.03em;color:#ffd76a}
+.rc .g3{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:14px}
+.rc .g3 div{background:#fff;color:var(--ink);border-radius:16px;padding:10px 4px}
+.rc .g3 img{width:30px;height:30px;display:block;margin:0 auto}
+.rc .g3 b{display:block;font-size:15px;margin-top:3px}
+.rc .g3 span{display:block;font-size:10.5px;color:#6b6b75;font-weight:600;line-height:1.2}
+.qt{display:flex;align-items:center;gap:8px;margin:14px 16px 0;padding:8px 8px 8px 10px;border-radius:20px;background:#fff;box-shadow:var(--sh1);border:1.5px solid #FFD8BD}
+.qt .st{display:flex;align-items:center;gap:6px}
+.qt .st a{width:38px;height:38px;border-radius:12px;background:var(--b0);display:grid;place-items:center;font-size:20px;font-weight:700;color:var(--b8)}
+.qt .st b{width:26px;text-align:center;font-size:18px}
+.qt .btn{flex:1;margin:0;height:52px}
+.ok7{margin:12px 16px 0;padding:12px 14px;border-radius:16px;background:var(--b0);border:1px solid var(--b2);font-size:13.5px;color:var(--ink)}
+
+.modo{position:sticky;top:12px;z-index:50;display:flex;gap:4px;width:max-content;margin:0 auto 6px;padding:4px;border-radius:99px;background:#fff;box-shadow:0 10px 24px -12px rgba(12,31,74,.45)}
+.modo a{height:38px;padding:0 18px;border-radius:99px;display:flex;align-items:center;font-weight:700;font-size:14px;color:var(--b8);cursor:pointer}
+.modo a.on{background:var(--b8);color:#fff}
+.row{align-items:flex-start}
+body.full .ph:not(.fx){height:auto}
+body.full .ph:not(.fx) .sc{height:auto;overflow:visible}
+body.full .ph:not(.fx):after{content:"fim da primeira dobra";position:absolute;left:0;right:0;top:726px;z-index:20;border-top:2px dashed rgba(239,106,26,.9);font-size:10.5px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:#ef6a1a;text-align:right;padding:2px 10px 0;pointer-events:none}
+body.full .ph:not(.fx) .gift{display:none}
+</style>
+</head>
+<body class="full">
+<div class="deck">
+<header>
+  <div>
+    <div class="sig"></div>
+    <h1>Trilha de Prêmios<span>protótipo da nova cara</span></h1>
+  </div>
+  <div>
+    <p class="lead">As 6 versões escolhidas da Home e as outras telas no mesmo padrão. Os 4 botões de recompensa na primeira dobra, os stories logo abaixo deles e os sorteios dos parceiros como um botão que é só o carrossel dos banners. Topo e barra de baixo no azul claro do kit (Oceano), blocos escuros no azul-marinho (Marinho), laranja só no que é compra.</p>
+    <div class="princ">
+      <div><b>Uma ação por tela</b><small>Cada tela tem um único botão laranja, sempre na primeira dobra.</small></div>
+      <div><b>Prêmio perto da compra</b><small>Valor, contagem e prova social colados no botão de comprar.</small></div>
+      <div><b>Hábito pela trilha</b><small>XP, baú e missão no topo trazem a pessoa de volta todo dia.</small></div>
+    </div>
+  </div>
+</header>
+<h2 class="grp">Home · as 6 versões escolhidas</h2><div class="modo"><a class="on" data-m="full">Tela inteira</a><a data-m="dobra">Primeira dobra</a></div><div class="row" id="row0"></div><div id="row" hidden></div><h2 class="grp">As outras telas no mesmo padrão</h2><div class="row" id="row2"></div>
+</div>
+
+<script>
+{
+const I='/trilhao-r4q8/trilha/a/arte/icones/',C='/trilhao-r4q8/trilha/a/covers/',FACE='/trilhao-r4q8/trilha/a/avatar-faces/face-1.svg',BAU='/trilhao-r4q8/trilha/a/maps/bau-fechado.svg',COIN=I+'moeda.webp';
+const ic={
+ home:'<path d="M3.5 10.5 12 4l8.5 6.5V20a1 1 0 0 1-1 1h-5v-6h-5v6h-5a1 1 0 0 1-1-1z"/>',
+ gift:'<rect x="3.5" y="8.5" width="17" height="12" rx="2"/><path d="M3.5 12.5h17M12 8.5v12M12 8.5S10.5 3.5 7.8 4.6C5.6 5.5 8 8.5 12 8.5zm0 0s1.5-5 4.2-3.9c2.2.9-.2 3.9-4.2 3.9"/>',
+ users:'<circle cx="9" cy="8" r="3.5"/><path d="M2.8 20a6.2 6.2 0 0 1 12.4 0"/><path d="M16 4.6a3.5 3.5 0 0 1 0 6.8M18 14.2a6.2 6.2 0 0 1 3.2 5.8"/>',
+ menu:'<path d="M4 7h16M4 12h16M4 17h16"/>',
+ bell:'<path d="M6 9a6 6 0 1 1 12 0c0 6.5 2.5 8 2.5 8h-17S6 15.5 6 9z"/><path d="M10 20.5a2.2 2.2 0 0 0 4 0"/>',
+ back:'<path d="M15 5l-7 7 7 7"/>',
+ arr:'<path d="M5 12h14M13 6l6 6-6 6"/>',
+ chev:'<path d="M9 5l7 7-7 7"/>',
+ search:'<circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/>',
+ cal:'<rect x="3.5" y="5" width="17" height="15.5" rx="2.5"/><path d="M3.5 10h17M8 3v4M16 3v4"/>',
+ heart:'<path d="M12 20s-7.5-4.6-7.5-10.1A4.3 4.3 0 0 1 12 7.3a4.3 4.3 0 0 1 7.5 2.6C19.5 15.4 12 20 12 20z"/>',
+ box:'<path d="M3.5 7.5 12 3l8.5 4.5v9L12 21l-8.5-4.5z"/><path d="M3.5 7.5 12 12l8.5-4.5M12 12v9"/>',
+ check:'<path d="m5 12.5 4.5 4.5L19 7.5"/>'};
+const s=(k,w=22,sw=1.9)=>`<svg width="${w}" height="${w}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="${sw}" stroke-linecap="round" stroke-linejoin="round">${ic[k]}</svg>`;
+const stat=`<div class="stat"><b>9:41</b><span><svg width="18" height="11" viewBox="0 0 18 11"><rect x="0" y="7" width="3" height="4" rx="1" fill="currentColor"/><rect x="5" y="5" width="3" height="6" rx="1" fill="currentColor"/><rect x="10" y="2.5" width="3" height="8.5" rx="1" fill="currentColor"/><rect x="15" y="0" width="3" height="11" rx="1" fill="currentColor"/></svg><svg width="26" height="12" viewBox="0 0 26 12"><rect x=".5" y=".5" width="22" height="11" rx="3" fill="none" stroke="currentColor" opacity=".4"/><rect x="2" y="2" width="17" height="8" rx="2" fill="currentColor"/></svg></span></div>`;
+const hdHome=`<div class="hd">${stat}<div class="in"><span class="av"><img src="${FACE}" alt=""></span><img class="logo" src="/trilhao-r4q8/trilha/a/brand/horizontal-gold.svg" alt="Trilha de Prêmios"><span class="sp"></span><a class="bal"><img src="${COIN}" alt="">1.000<b>+</b></a><a class="ib">${s('bell')}<i></i></a></div></div>`;
+const hdPg=(t,bal=true)=>`<div class="hd">${stat}<div class="in"><a class="ib" style="margin-left:-8px">${s('back')}</a><span class="ttl">${t}</span><span class="sp"></span>${bal?`<a class="bal"><img src="${COIN}" alt="">1.000<b>+</b></a>`:''}<a class="ib">${s('bell')}<i></i></a></div></div>`;
+const nav=(on,g=1)=>`${g?'<a class="gift">':'<a style="display:none">'}<img src="${I}presente.webp" alt=""><i>1</i></a><nav class="nav"><a class="${on=='home'?'on':''}">${s('home')}Início</a><a class="${on=='loja'?'on':''}">${s('gift')}Lojão</a><a class="mid"><span><img src="${I}trevo-nav.webp" alt=""></span><small>10d 10h</small></a><a>${s('users')}Social</a><a>${s('menu')}Mais</a></nav>`;
+const sh=(t,l)=>`<div class="sh"><h3>${t}</h3>${l?`<a>${l}</a>`:''}</div>`;
+const fmt=n=>n.toLocaleString('pt-BR');
+
+/* ---------------- INÍCIO ---------------- */
+const MIS=[['games/memoria','Vença 1 partida de Memória','0/1 vitória · 1 contra 1','+20 XP',0],['loja/viagem-300','Troque 1 item no Lojão','0/1 troca · a partir de 20 créditos','+25 XP',0],['games/sinuca','Jogue 2 partidas de Sinuca','1/2 partidas · renova em 05h33','+15 XP',50]];
+const GAMES=[['raspadinha','Raspadinha do dia','Prêmios na hora','Volte amanhã'],['chute-a-gol','Chute a Gol','Cada gol vale +4 XP','3 jogadas'],['memoria','Memória','1 contra 1 valendo créditos','Novo'],['sinuca','Sinuca','Bola 8 contra outro jogador','']];
+const PROD=[['fone-bud','BUD AUDIO','Fone Bluetooth Bud 5.4 ANC 34 h',200,80],['cafeteira','ARNO','Cafeteira Elétrica Arno Classic',199,100],['stick','BOCA ROSA','Stick BR22 Amarelado Quente',40,20],['stick','BOCA ROSA','Stick BR10 Oliva Quente',40,20],['talheres','TRAMONTINA','Conjunto de Talheres Tramontina Leme',0,54],['panettone','KOPENHAGEN','Panettone Kopenhagen Chocolate',0,130],['jogo-cama','BUETTNER','Jogo de Cama Solteiro Buettner',0,100],['bola-pet','BRAZUCA PET','Brinquedo Mini Crazy Ball Brazuca',0,40]];
+const pr=([im,br,n,de,por],so)=>`<a class="pr ${so?'so':''}"><div class="im"><img src="${C}loja/${im}.webp" alt="">${so?'<span class="tag" style="background:#fff;color:var(--ink)">Esgotado</span>':''}</div><small class="br">${br}</small><b>${n}</b><div class="p">${de?`<s>${de}</s>`:''}<strong><img src="${COIN}" alt="">${por}</strong></div></a>`;
+
+const R4H=[['trevo','#FFF4DE','3','números','Ver sorteio'],['moeda','#FFEBDD','1.000','créditos','Trocar no Lojão'],['trofeu','#F6EBE0','Bronze','nível','Ver meu nível'],['bola8','var(--b0)','11','jogos','Jogar agora']].map(([k,bg,v,u,a])=>`<a><span class="ic" style="background:${bg}"><img src="${I}${k}.webp" alt=""></span><b>${v}</b><small>${u}</small><em>${a}</em></a>`).join('');
+
+const TRAIL=`<section class="trail">
+ <div class="art"><img src="/trilhao-r4q8/trilha/a/maps/capa/praia.webp" alt="">
+  <div class="top"><div><small>Trilha de dezembro</small><b>Praia do Rio</b></div><a>Ver trilha ${s('chev',14,2.4)}</a></div>
+  <span class="me" style="left:34%;top:74px"><img src="${FACE}" alt=""></span></div>
+ <div class="bd">
+  <div class="mile"><div class="ln"><i></i></div>${['Baú comum','Parada 2','Parada 3','Parada 4','Parada 5'].map((p,i)=>`<span class="${i?'':'n'}" style="left:${8+i*21}%" title="${p}"><img src="${BAU}" alt=""></span>`).join('')}</div>
+  <div class="nx"><div><small>Próximo: Baú comum · Parada 1 de 30</small><b>Regata Marinho</b></div><div class="num"><b>100 XP</b><small>faltam</small></div></div>
+  <div class="acts"><a class="btn s">Pegar recompensa</a><a class="btn s sec2">Ver missões</a></div>
+ </div>
+</section>`;
+const PRIZE=`<section class="prize">
+ <img class="cl" src="${I}trevo.webp" alt="">
+ <small>Sorteio · sábado, 26/12 às 20h</small>
+ <h3>R$ 1 milhão<span>em barras de ouro</span></h3>
+ <div class="cd"><div><b>10</b><small>dias</small></div><div><b>10</b><small>horas</small></div><div><b>54</b><small>min</small></div></div>
+ <div class="q"><span style="color:#fff;font-weight:600">Você quer ter mais chances de ganhar?</span><span style="white-space:nowrap;margin-left:10px">Você tem 3 números</span></div>
+ <a class="btn">Eu quero</a>
+ <div class="live"><i></i>João, de Campinas, pegou 1 pacote · 2.341 hoje</div>
+</section>`;
+const R4=`<section class="sec">${sh('Minhas recompensas','Ver extrato')}
+ <div class="r4">
+  <a><span class="ic" style="background:#FFF4DE"><img src="${I}trevo.webp" alt=""></span><b>3 números</b><small>Sorteio do milhão</small><span class="go">Ver sorteio<span>${s('arr',14,2.4)}</span></span></a>
+  <a><span class="ic" style="background:#FFEBDD"><img src="${COIN}" alt=""></span><b>1.000 créditos</b><small>Créditos no Lojão</small><span class="go">Trocar no Lojão<span>${s('arr',14,2.4)}</span></span></a>
+  <a><span class="ic" style="background:#F6EBE0"><img src="${I}trofeu.webp" alt=""></span><b>Bronze</b><small>Seu nível</small><span class="go">Ver meu nível<span>${s('arr',14,2.4)}</span></span></a>
+  <a><span class="ic" style="background:var(--b0)"><img src="${I}bola8.webp" alt=""></span><b>11 jogos</b><small>Jogos</small><span class="go">Jogar agora<span>${s('arr',14,2.4)}</span></span></a>
+ </div>
+</section>`;
+const RESTO=`<a class="pk"><img src="${I}presente.webp" alt=""><div><b>É hora de abrir seu pacote!</b><small>1 pacote de boas notícias esperando</small></div><span class="btn s">Abrir</span></a>
+
+<section class="sec">${sh('Suas missões')}
+ <div class="mis" style="margin:0 16px 10px;background:#fff;box-shadow:var(--sh1);border:1.5px solid var(--b2)"><img src="${C}games/chute-a-gol.webp" alt=""><div><small>Missão da trilha agora</small><b>Marque 3 gols no Chute a Gol</b><em>0/3 gols · Baú: Regata Marinho</em></div><span class="xp">+30 XP</span></div>
+ <div class="card ml" style="margin:0 16px">${MIS.map(([im,t,d,x,p])=>`<a><img src="${C}${im}.webp" alt=""><div><b>${t}</b><small>${d}</small><div class="prog"><i style="width:${p}%"></i></div></div><span class="xp">${x}</span></a>`).join('')}</div>
+ <a class="card wk"><img src="${BAU}" alt=""><div><div class="r"><b>Baú da semana</b><small>2/15 missões</small></div><div class="prog"><i style="width:13%"></i></div><small style="font-size:12px;color:var(--mu)">renova em 05h33</small></div></a>
+</section>
+
+<a class="card money"><span class="v">R$ 40</span><p>Em dezembro você já recebeu <b>R$ 40</b> de volta.<br><span style="color:var(--ok);font-weight:600">Sua assinatura já se pagou 2× este mês</span></p></a>
+
+<section class="sec">${sh('Jogue e ganhe mais','Ver todos')}
+ <div class="hs">${GAMES.map(([k,n,d,t])=>`<a class="gm"><div class="im"><img src="${C}games/${k}.webp" alt="">${t?`<span class="tag">${t}</span>`:''}</div><div class="tx"><b>${n}</b><small>${d}</small></div></a>`).join('')}</div>
+</section>
+
+<section class="sec">${sh('Dá pra trocar no Lojão','Ver tudo')}
+ <div class="hs">${PROD.map(p=>pr(p)).join('')}</div>
+</section>
+
+<section class="sec">${sh('Seus benefícios de dezembro')}
+ <div class="hs">
+  <a class="bn"><div class="t"><img src="${I}cupom.webp" alt=""><span class="tag t-ok">Economize até R$ 40</span></div><small class="k">Cupom do mês</small><b>Até 70% off em marcas parceiras</b><small class="d">Escolha 1 de 4 marcas</small><div class="chips"><span>Cinépolis</span><span>Avon</span><span>Stanley</span><span>Cinemark</span></div></a>
+  <a class="bn"><div class="t"><img src="${I}capelo.webp" alt=""><span class="tag t-ok">Vale R$ 45 na livraria</span></div><small class="k">Livro do mês</small><b>O Poder do Hábito</b><small class="d">E-book e audiolivro liberados</small></a>
+  <a class="bn"><div class="t"><img src="${I}estrela.webp" alt=""><span class="tag t-ok">Economize R$ 49</span></div><small class="k">Parceiro</small><b>Inglês com a Fluency</b><small class="d">30 dias de curso no pacote extra</small></a>
+ </div>
+ <p class="nt">Economia estimada com preços de referência. Sorteio do milhão: sábado, 26 de dezembro, 20h.</p>
+</section>
+
+<div class="ft">
+ <a><div><small>Indique e ganhe</small><b>Chame um amigo e leve +10 créditos</b></div><img src="${I}presente.webp" alt=""></a>
+ <a><div><small>Ficou com dúvida?</small><b>Veja como funcionam trilha, baús e sorteios</b></div><span style="color:var(--mu)">${s('chev')}</span></a>
+</div>`;
+const PARC=[['sonhos-buq','Virada de Sonhos','2026-12-16T20:00:00-03:00','Hoje · 20h'],['barone-premios','Barone Prêmios','2026-12-20T11:00:00-03:00','Dom, 20/12 · 11h'],['sortudao','Sortudão','2026-12-28T20:00:00-03:00','Seg, 28/12 · 20h'],['bolada-pix','Bolada Pix','2027-01-06T20:00:00-03:00','Qua, 06/01 · 20h'],['68-premios','68 Prêmios','2026-12-13T11:00:00-03:00','Dom, 13/12 · 11h'],['lary-premiacoes','Lary Premiações','2026-12-10T21:00:00-03:00','Qui, 10/12 · 21h']];
+const falta=q=>{const ms=new Date(q)-new Date('2026-12-16T10:06:00-03:00');if(ms<=0)return '';const d=Math.floor(ms/864e5),h=Math.floor(ms%864e5/36e5),m=Math.floor(ms%36e5/6e4);return d?`${d}d ${h}h`:`${h}h ${String(m).padStart(2,'0')}min`};
+const bimg=(id)=>`<img src="/trilhao-r4q8/trilha/a/arte/sorteios/banner-${id}.webp" alt="" ${id==='sonhos-buq'?'style="transform:scale(1.22)"':''}>`;
+
+/* trilha compacta (A e C) */
+const TRAIL2=`<a class="tr2"><img class="th" src="/trilhao-r4q8/trilha/a/maps/mini/praia.webp" alt=""><div class="tx"><div class="r"><small>Trilha · Praia do Rio</small><small>Parada 0 de 30</small></div><b>Próximo baú: Regata Marinho</b><div class="prog"><i style="width:3%"></i></div><small>faltam 100 XP · missão: 3 gols no Chute a Gol <span class="xp" style="padding:1px 6px;font-size:11.5px">+30 XP</span></small></div></a>
+<div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:8px 16px 0"><a class="btn s">Pegar recompensa</a><a class="btn s sec2">Ver trilha</a></div>`;
+
+/* A · PRÊMIO NA FRENTE */
+const homeA=`${hdHome}
+<section class="jack">
+ <div class="lv"><i></i>2.341 pessoas pegaram pacote hoje</div>
+ <img class="cl" src="${I}trevo.webp" alt="">
+ <small>Sorteio · sábado, 26/12 às 20h</small>
+ <h3>R$ 1 milhão<span>em barras de ouro</span></h3>
+ <div class="cd"><div><b>10</b><small>dias</small></div><div><b>10</b><small>horas</small></div><div><b>54</b><small>min</small></div><div><b>07</b><small>seg</small></div></div>
+ <div class="mynum"><img src="${I}trevo.webp" alt=""><span>Você tem <b>3 números</b></span><a>Ver sorteio</a></div>
+ <p class="ask">Você quer ter mais chances de ganhar?</p>
+ <a class="btn xl">Eu quero</a>
+ <div class="live"><i></i>João, de Campinas, pegou 1 pacote agora</div>
+</section>
+<section class="sec">${sh('Minhas recompensas','Ver extrato')}<div class="r4h">${R4H}</div></section>
+<section class="sec">${sh('Sua trilha','Ver trilha')}${TRAIL2.replace('<a class="tr2">','<a class="tr2" style="margin-top:0">')}</section>
+<section class="sec">${sh('Mais sorteios esta semana','Ver todos')}<div class="hs">${PARC.slice(0,4).map(([id,n,q,d])=>`<a class="pbm">${bimg(id)}<span>${d}</span></a>`).join('')}</div></section>
+${RESTO}`;
+
+/* C · RECARGA EM 1 TOQUE */
+const homeC=`${hdHome}
+<section class="chn">
+ <div class="hd2"><div><small>Sorteio de R$ 1 milhão · 26/12</small><b>Você tem 3 números</b></div><span class="clock">${s('cal',15)}10d 10h</span></div>
+ <h3>Você quer ter mais chances de ganhar?</h3>
+ <p class="sub">A cada R$ 20 você leva</p>
+ <div class="tri">
+  <div><img src="${COIN}" alt=""><b>2.000</b><small>créditos para Lojão, sorteios e jogos</small></div>
+  <div><span class="em">🚙</span><b>+3 números</b><small>no sorteio da Hilux 0 km</small></div>
+  <div class="hl"><img src="${I}trevo.webp" alt=""><b>+2 números</b><small>no sorteio de R$ 1 milhão</small></div>
+ </div>
+ <div class="buy"><div class="stp"><a>−</a><span><b>1</b><small>recarga</small></span><a>+</a></div><a class="btn">Eu quero · R$ 20</a></div>
+ <div class="pix">${s('check',14,2.6)}Pix ou cartão · os números entram na hora</div>
+ <div class="live2"><i></i>João, de Campinas, pegou 1 pacote · <b>2.341 hoje</b></div>
+</section>
+<section class="sec">${sh('Minhas recompensas','Ver extrato')}<div class="r4h">${R4H}</div></section>
+<section class="sec">${sh('Sua trilha','Ver trilha')}${TRAIL2.replace('<a class="tr2">','<a class="tr2" style="margin-top:0">')}</section>
+${RESTO}`;
+
+const homeB=`${hdHome}
+${TRAIL}
+${PRIZE}
+${R4}
+${RESTO}`;
+
+
+/* ---------------- TRILHA ---------------- */
+const trilha=`<div class="map"><img src="/trilhao-r4q8/trilha/a/maps/praia.svg" alt="">
+ <span class="me" style="left:58px;top:330px;width:52px;height:52px"><img src="${FACE}" alt=""></span>
+ <img class="mb" src="${BAU}" alt="" style="left:132px;top:348px">
+ <span class="mn l" style="left:154px;top:448px">2</span><img class="mb" src="${BAU}" alt="" style="left:212px;top:436px">
+ <span class="mn l" style="left:220px;top:540px">3</span>
+</div>
+<div style="position:absolute;inset:0 0 auto 0;z-index:7;background:linear-gradient(180deg,rgba(255,255,255,.9),rgba(255,255,255,0))">${stat}</div>
+<div class="tst">
+ <div class="r1"><span class="av"><img src="${FACE}" alt=""></span><div><small>Praia do Rio · Dezembro</small><b>Parada 0 de 30</b></div><div class="xpn"><b>0 XP</b><small>de 100</small></div></div>
+ <div class="prog"><i style="width:3%"></i></div>
+ <div class="wd"><span class="on"><img src="/trilhao-r4q8/trilha/a/maps/mini/praia.webp" alt="">Praia do Rio</span><span><img src="/trilhao-r4q8/trilha/a/maps/mini/cidade.webp" alt="">Cidade Grande</span><span><img src="/trilhao-r4q8/trilha/a/maps/mini/futebol.webp" alt="">Estádio dos Campeões</span><span><img src="/trilhao-r4q8/trilha/a/maps/mini/floresta.webp" alt="">Floresta Encantada</span></div>
+</div>
+<a class="ck">${s('cal',18)}Check-in <b>+15 XP</b></a>
+<div class="sheet"><div class="gr"></div>
+ <div class="nx"><img src="${BAU}" alt=""><div><small>Parada 1 · Baú comum</small><b>Regata Marinho</b></div><div class="num"><b>100 XP</b><small>faltam</small></div></div>
+ <div class="mis"><img src="${C}games/chute-a-gol.webp" alt=""><div><small>Missão da trilha agora</small><b>Marque 3 gols no Chute a Gol</b><em>0/3 gols</em></div><span class="xp">+30 XP</span></div>
+ <div class="tip">Comprar um pacote extra dá <b>+60 XP</b><a class="lnk">Quero ${s('arr',13,2.4)}</a></div>
+ <a class="btn" style="margin-top:12px">Ganhar XP agora</a>
+</div>`;
+
+/* ---------------- SORTEIOS ---------------- */
+const WIN=[[6805146,'R$ 100 mil','Equipe do Carlos','Recife, PE · 28/11'],[8348739,'R$ 10 mil','Diego e amigos','Campinas, SP · 21/11'],[6817003,'Carro 0 km','Paulo L.','Londrina, PR · 14/11'],[7642037,'Casa própria','Família Souza','Contagem, MG · 31/10']];
+const pcard=([id,n,q,d],i)=>{const f=falta(q);return `<a class="pb ${i===0?'hot':''}"><div class="im">${bimg(id)}${i===0?'<span class="hoje">Sorteio hoje</span>':''}</div><div class="ft2"><div><b>${n}</b><small>${d}${f?` · faltam <em>${f}</em>`:''}</small></div><span class="cbtn"><img src="${COIN}" alt="">250 <small>por número</small></span></div></a>`};
+const sorteios=`${hdPg('Sorteios')}
+<section class="big">
+ <img class="cl" src="${I}trevo.webp" alt="">
+ <small>Último sábado do mês · 20h</small>
+ <h3>R$ 1 milhão<span>em barras de ouro</span></h3>
+ <div class="cd"><div><b>10</b><small>dias</small></div><div><b>10</b><small>horas</small></div><div><b>54</b><small>min</small></div><div><b>07</b><small>seg</small></div></div>
+ <p>Sábado, 26/12 · 20h · resultado pela Loteria Federal</p>
+ <a class="btn">Quero Ganhar!</a>
+ <a class="mine">Meus Números <span>50 números ${s('chev',14,2.4)}</span></a>
+</section>
+<div class="proof"><i></i><span>João, de Campinas, pegou 1 pacote · <b>2.341 hoje</b></span></div>
+<section class="sec">
+ <div class="sh" style="align-items:flex-end"><div><h3>Sorteios dos parceiros</h3><small style="font-size:13px;color:var(--mu)">Use seus créditos para concorrer</small></div><span class="bal" style="height:32px;font-size:13px"><img src="${COIN}" alt="">1.000</span></div>
+ <div class="plist">${PARC.map(pcard).join('')}</div>
+</section>
+<section class="sec">${sh('Quem já ganhou','prêmios entregues')}
+ <div class="hs">${WIN.map(([id,p,n,o])=>`<a class="wn"><div class="im"><img src="https://images.pexels.com/photos/${id}/pexels-photo-${id}.jpeg?auto=compress&cs=tinysrgb&w=500" alt=""><span class="tag">${p}</span></div><div class="tx"><b>${n}</b><small>${o}</small></div></a>`).join('')}</div>
+ <p class="nt">Fotos de banco de imagens e nomes fictícios: dados mocados do protótipo.</p>
+</section>`;
+
+/* ---------------- LOJÃO ---------------- */
+const lojao=`${hdPg('Lojão',false)}
+<section class="wal"><small>Seus créditos</small>
+ <div class="v"><img src="${COIN}" alt=""><b>1.000</b><a>extrato</a></div>
+ <div class="ac"><a class="c">+ Créditos</a><a>${s('box',16)}Pedidos <i>1</i></a><a>${s('heart',16)}Favoritos</a></div>
+</section>
+<div class="srch">${s('search',20)}Buscar produto, marca ou tipo</div>
+<div class="cats"><span class="on">Todos os tipos</span><span>Revendedor</span><span>Cama e banho</span><span>Casa e cozinha</span><span>Eletrônicos</span><span>Eletrodomésticos</span><span>Beleza</span><span>Alimentos</span><span>Pet</span><span>Viagens</span><span>Livros</span></div>
+<section class="sec">${sh('Pedidos recentes','Ver todos')}
+ <div class="card od"><img src="${I}estrela.webp" alt=""><div><b>Acesso exclusivo a Fluency</b><small>26/11/2026 · 20 créditos</small></div><span class="tag t-ok">Confirmado</span></div>
+</section>
+<section class="sec shelf">${sh('Black Friday Trilha','Ver tudo')}
+ <div class="hs">${pr(['toalhas','BUETTNER','Kit 2 Toalhas Sociais Buettner Platine',50,20],1)}${pr(['bule','TRAMONTINA','Bule Térmico Tramontina Exata Preto',75,20],1)}${pr(['frigideira','TRAMONTINA','Frigideira Tramontina Turim 24 cm',70,20],1)}${pr(PROD[0])}${pr(PROD[1])}</div>
+</section>
+<section class="sec shelf">${sh('Stick Pele Multifuncional','Ver tudo')}<div class="hs">${pr(PROD[2])}${pr(PROD[3])}</div></section>
+<section class="sec shelf">${sh('Viagens para você e sua família','Ver tudo')}
+ <div class="hs">${[100,300,500].map(v=>pr(['viagem-'+v,'BEFLY TRAVEL',`Desconto de R$ ${v} na sua próxima viagem`,0,v])).join('')}</div>
+</section>`;
+
+
+/* D · VITRINE DE SORTEIOS */
+const homeD=`${hdHome}
+<div class="tick"><span class="on">AO VIVO</span><div><p>João, de Campinas, pegou 1 pacote · 2.341 hoje · Equipe do Carlos ganhou R$ 100 mil · Paulo L. levou um carro 0 km</p></div></div>
+<section class="sec" style="margin-top:14px">${sh('Sorteios de hoje e da semana','Ver todos')}
+ <div class="hs">${PARC.slice(0,4).map(([id,n,q,d],i)=>`<a class="vt ${i?'':'hot'}"><div class="im">${bimg(id)}${i?'':'<span class="hoje">Sorteio hoje</span>'}</div><div class="ft2"><div><b>${n}</b><small>${d}${falta(q)?` · <em>${falta(q)}</em>`:''}</small></div><span class="cbtn"><img src="${COIN}" alt="">250</span></div></a>`).join('')}</div>
+</section>
+<a class="mil"><img src="${I}trevo.webp" alt=""><div><small>Sábado, 26/12 · 20h · você tem 3 números</small><b>R$ 1 milhão em barras de ouro</b></div></a>
+<div class="pd" style="margin-top:8px"><p class="ask2">Você quer ter mais chances de ganhar?</p><a class="btn">Eu quero</a></div>
+<section class="sec">${sh('Minhas recompensas','Ver extrato')}<div class="r4h">${R4H}</div></section>
+<section class="sec">${sh('Sua trilha','Ver trilha')}${TRAIL2.replace('<a class="tr2">','<a class="tr2" style="margin-top:0">')}</section>
+${RESTO}`;
+
+/* E · SEUS GANHOS PRIMEIRO */
+const homeE=`${hdHome}
+<section class="wins">
+ <small>Seus ganhos em dezembro</small>
+ <div class="tot"><b>R$ 40</b><span>de volta<br><em>sua assinatura já se pagou 2×</em></span></div>
+ <div class="g4">${[['trevo','3 números','Ver sorteio'],['moeda','1.000 créditos','Trocar no Lojão'],['trofeu','Bronze','Ver meu nível'],['bola8','11 jogos','Jogar agora']].map(([k,v,a])=>`<a><img src="${I}${k}.webp" alt=""><b>${v}</b><em>${a} ${s('chev',12,2.6)}</em></a>`).join('')}</div>
+ <a class="ext">Ver extrato</a>
+</section>
+<section class="up">
+ <div class="r"><img src="${I}trevo.webp" alt=""><div><b>Você quer ter mais chances de ganhar?</b><small>R$ 1 milhão · sábado, 26/12 às 20h · faltam 10d 10h</small></div></div>
+ <a class="btn">Eu quero</a>
+ <div class="live2"><i></i>João, de Campinas, pegou 1 pacote · <b>2.341 hoje</b></div>
+</section>
+<a class="pk"><img src="${I}presente.webp" alt=""><div><b>É hora de abrir seu pacote!</b><small>1 pacote de boas notícias esperando</small></div><span class="btn s">Abrir</span></a>
+<section class="sec">${sh('Sua trilha','Ver trilha')}${TRAIL2.replace('<a class="tr2">','<a class="tr2" style="margin-top:0">')}</section>
+${RESTO.replace(/<a class="pk">[\s\S]*?<\/a>\n/,'').replace(/<a class="card money">[\s\S]*?<\/a>\n/,'')}`;
+
+
+/* ======== 6 versões: os 4 botões em destaque na primeira dobra ======== */
+const B4=[{k:'trevo',v:'3',u:'números',l:'Sorteio do milhão',a:'Ver sorteio',c1:'#f2a91c',c2:'#fff1c7',dk:'#8a5a00'},
+ {k:'moeda',v:'1.000',u:'créditos',l:'Para trocar no Lojão',a:'Trocar no Lojão',c1:'#ef6a1a',c2:'#ffe3cf',dk:'#8f3500'},
+ {k:'trofeu',v:'Bronze',u:'nível',l:'Seu nível',a:'Ver meu nível',c1:'#2a52b8',c2:'#dfe7fb',dk:'#1a3580'},
+ {k:'bola8',v:'11',u:'jogos',l:'Para jogar hoje',a:'Jogar agora',c1:'#23995a',c2:'#d9f2e3',dk:'#0f6a3a'}];
+const QBAR=(cls='')=>`<a class="qbar ${cls}"><img src="${I}trevo.webp" alt=""><span>Você quer ter mais chances de ganhar?</span><b>Eu quero</b></a>`;
+const DEPOIS=`<section class="sec">${sh('Sua trilha','Ver trilha')}${TRAIL2.replace('<a class="tr2">','<a class="tr2" style="margin-top:0">')}</section>${RESTO}`;
+const arr=s('arr',14,2.6);
+
+/* 1 · Palco: bloco com vídeo de fundo */
+const coins=[[8,0],[22,3],[40,6],[63,1.5],[80,4.5],[92,8]].map(([x,d])=>`<img class="cn" src="${COIN}" alt="" style="left:${x}%;animation-delay:-${d}s">`).join('');
+const n1=`${hdHome}
+<section class="n1"><div class="vid"><img class="kb" src="/trilhao-r4q8/trilha/a/maps/capa/praia.webp" alt=""><i class="sw"></i>${coins}<span class="rec">● vídeo</span></div>
+ <div class="in">
+  <div class="tp"><span>Praia do Rio · Parada 0 de 30</span><span>faltam 100 XP</span></div>
+  <div class="hh"><h3>Minhas recompensas</h3><a>Ver extrato</a></div>
+  <div class="g">${B4.map(b=>`<a><img src="${I}${b.k}.webp" alt=""><b>${b.v}</b><small>${b.u}</small><em>${b.a} ${arr}</em></a>`).join('')}</div>
+ </div></section>
+${QBAR()}${DEPOIS}`;
+
+/* 2 · Cartas: os botões viram cartas colecionáveis com brilho holográfico */
+const n2=`${hdHome}
+<a class="tchip"><img src="/trilhao-r4q8/trilha/a/maps/mini/praia.webp" alt=""><span><b>Praia do Rio</b> · próximo baú em 100 XP</span>${s('chev',14,2.4)}</a>
+<div class="sh" style="margin-top:14px"><h3>Minhas recompensas</h3><a>Ver extrato</a></div>
+<div class="n2">${B4.map(b=>`<a style="--c1:${b.c1};--c2:${b.c2};--dk:${b.dk}"><i class="holo"></i><span class="lb">${b.l}</span><img src="${I}${b.k}.webp" alt=""><b>${b.v}</b><small>${b.u}</small><em>${b.a}</em></a>`).join('')}</div>
+${QBAR()}${DEPOIS}`;
+
+/* 3 · Controle: os 4 botões em cruz em volta do seu personagem, como um controle de videogame */
+const R=58,cf=2*Math.PI*R;
+const n3=`${hdHome}
+<section class="n3"><i class="rg r1"></i><i class="rg r2"></i>
+ <div class="hh"><h3>Minhas recompensas</h3><a>Ver extrato</a></div>
+ <div class="pad">
+  ${B4.map((b,i)=>`<a class="p${i}" style="--c1:${b.c1}"><img src="${I}${b.k}.webp" alt=""><b>${b.v}</b><small>${b.u}</small><em>${b.a}</em></a>`).join('')}
+  <div class="me3"><svg viewBox="0 0 132 132"><circle cx="66" cy="66" r="${R}" fill="none" stroke="rgba(255,255,255,.18)" stroke-width="8"/><circle cx="66" cy="66" r="${R}" fill="none" stroke="#F2C14E" stroke-width="8" stroke-linecap="round" stroke-dasharray="${cf*.04} ${cf}" transform="rotate(-90 66 66)"/></svg><img src="${FACE}" alt=""><span>0/100 XP</span></div>
+ </div>
+</section>
+${QBAR('dk')}${DEPOIS}`;
+
+/* 4 · Carteira: 4 passes empilhados, como cartões numa carteira digital */
+const n4=`${hdHome}
+<section class="n4"><div class="hh"><div><small>Sua carteira de prêmios</small><h3>Minhas recompensas</h3></div><a>Ver extrato</a></div>
+ <div class="st">${B4.map((b,i)=>`<a style="--c1:${b.c1};--dk:${b.dk};z-index:${4-i}"><span class="ic"><img src="${I}${b.k}.webp" alt=""></span><div><small>${b.l}</small><b>${b.v} <i>${b.u}</i></b></div><em>${b.a} ${arr}</em></a>`).join('')}</div>
+</section>
+${QBAR()}
+<a class="tchip" style="margin-top:10px"><img src="/trilhao-r4q8/trilha/a/maps/mini/praia.webp" alt=""><span><b>Praia do Rio</b> · Parada 0 de 30 · faltam 100 XP</span>${s('chev',14,2.4)}</a>
+${RESTO}`;
+
+
+/* stories (os mesmos do app) e o botão dos parceiros sem texto */
+const STO=`<div class="sto">${[['moeda','R$ de volta',1],['/trilhao-r4q8/trilha/a/maps/capa/praia.webp','Praia do Rio'],[C+'loja/viagem-300.webp','Viagem'],[C+'loja/panettone.webp','Natal'],[C+'games/raspadinha.webp','Raspadinha'],['trevo','R$ 1 milhão',1]].map(([im,n,ct])=>`<a><span class="rg"><span><img class="${ct?'ct':''}" src="${ct?I+im+'.webp':im}" alt=""></span></span><small>${n}</small></a>`).join('')}</div>`;
+const PIN=()=>`${PARC.length?`<div class="fd">${PARC.slice(0,4).map(([id],i)=>`<span style="animation-delay:${i*2.5}s">${bimg(id)}</span>`).join('')}</div>`:''}<i class="sh7"></i><span class="pd">${[0,1,2,3].map(i=>`<i style="animation-delay:${i*2.5}s"></i>`).join('')}</span>`;
+const PBTN=(c='')=>`<a class="pbtn ${c}" aria-label="Sorteios dos parceiros: concorrer">${PIN()}</a>`;
+/* 5 · Mosaico: o Bronze dá lugar aos sorteios dos parceiros; duas variações (trilha ou carrossel) */
+const PTILE=`<a class="t-par"><div class="fd">${PARC.slice(0,4).map(([id],i)=>`<span style="animation-delay:${i*2.5}s">${bimg(id)}</span>`).join('')}</div><div class="tx"><b>6 sorteios</b><span>dos parceiros</span></div><em>Concorrer ${arr}</em></a>`;
+const MOS=`<div class="sh" style="margin-top:14px"><h3>Minhas recompensas</h3><a>Ver extrato</a></div>
+<section class="n5 pv">
+ <a class="t-num"><img class="bg" src="${I}trevo.webp" alt=""><small>Sorteio do milhão</small><b>3</b><span>números</span><div class="cdm">26/12 · faltam 10d 10h</div><em>Ver sorteio ${arr}</em></a>
+ <a class="t-cre"><img class="pp" src="${C}loja/panettone.webp" alt=""><img class="mo" src="${COIN}" alt=""><b>1.000</b><span>créditos</span><em>Trocar no Lojão ${arr}</em></a>
+ ${PBTN()}
+ <a class="t-jog"><div class="cv">${['chute-a-gol','sinuca','memoria'].map(g=>`<img src="${C}games/${g}.webp" alt="">`).join('')}</div><div class="tx"><b>11 jogos</b><span>Chute a Gol, Sinuca e mais</span></div><em>Jogar agora ${arr}</em></a>
+</section>`;
+const TRAILM=`<a class="trm"><img class="mp" src="/trilhao-r4q8/trilha/a/maps/capa/praia.webp" alt=""><span class="me" style="left:44%;top:30px;width:40px;height:40px"><img src="${FACE}" alt=""></span>
+ <div class="ov"><div class="r"><div><small>Trilha de dezembro</small><b>Praia do Rio</b></div><span class="gl2">Parada 0 de 30</span></div>
+ <div class="bx"><img src="${BAU}" alt=""><div><small>Próximo baú · faltam 100 XP</small><b>Regata Marinho</b><div class="prog"><i style="width:3%"></i></div></div><span class="btn s" style="width:auto;padding:0 12px">Pegar</span></div></div></a>`;
+const n5a=`${hdHome}
+${MOS}
+${STO}
+${QBAR()}
+<section class="sec" style="margin-top:16px">${sh('Sua trilha','Ver trilha')}${TRAILM}</section>
+${RESTO}`;
+const n5b=`${hdHome}
+${MOS}
+${STO}
+${QBAR()}
+<section class="sec" style="margin-top:16px">${sh('Sorteios dos parceiros','Ver todos')}<div class="hs">${PARC.slice(0,4).map(([id,n,q,d],i)=>`<a class="vt ${i?'':'hot'}" style="width:270px"><div class="im">${bimg(id)}${i?'':'<span class="hoje">Sorteio hoje</span>'}</div><div class="ft2"><div><b>${n}</b><small>${d}${falta(q)?` · <em>${falta(q)}</em>`:''}</small></div><span class="cbtn"><img src="${COIN}" alt="">250</span></div></a>`).join('')}</div></section>
+<section class="sec">${sh('Sua trilha','Ver trilha')}${TRAIL2.replace('<a class="tr2">','<a class="tr2" style="margin-top:0">')}</section>
+${RESTO}`;
+
+/* 6 · Placar de programa de TV: palco com luzes, letreiro de lâmpadas e 4 painéis */
+const bulbs=n=>Array.from({length:n},(_,i)=>`<i style="animation-delay:${(i%2)*.5}s"></i>`).join('');
+const n6=`${hdHome}
+<section class="n6"><i class="spot s1"></i><i class="spot s2"></i>
+ <div class="board"><div class="bl t">${bulbs(14)}</div><div class="bl b">${bulbs(14)}</div>
+  <div class="ttl"><span>Placar de prêmios</span><a>Ver extrato</a></div>
+  <div class="g">${B4.map(b=>`<a style="--c1:${b.c1}"><div class="led"><img src="${I}${b.k}.webp" alt=""><b>${b.v}</b></div><small>${b.u}</small><em>${b.a}</em></a>`).join('')}</div>
+ </div>
+</section>
+${QBAR('dk')}${DEPOIS}`;
+
+
+/* ---- mais variações do mosaico ---- */
+const fdr=(n=4)=>`<div class="fd">${PARC.slice(0,n).map(([id],i)=>`<span style="animation-delay:${i*2.5}s">${bimg(id)}</span>`).join('')}</div>`;
+const JOG3=`<div class="cv">${['chute-a-gol','sinuca','memoria'].map(g=>`<img src="${C}games/${g}.webp" alt="">`).join('')}</div>`;
+
+/* 5C · Trilha dentro do mosaico */
+const n5c=`${hdHome}
+<div class="sh" style="margin-top:14px"><h3>Minhas recompensas</h3><a>Ver extrato</a></div>
+<section class="m5">
+ <a class="w trl"><img class="mp" src="/trilhao-r4q8/trilha/a/maps/capa/praia.webp" alt=""><span class="me" style="left:62%;top:14px;width:38px;height:38px"><img src="${FACE}" alt=""></span><div class="ov"><small>Trilha · Praia do Rio · Parada 0 de 30</small><b>Próximo baú: Regata Marinho</b><div class="prog"><i style="width:3%"></i></div><em>faltam 100 XP · Pegar recompensa ${arr}</em></div></a>
+ <a class="num2"><img src="${I}trevo.webp" alt=""><b>3</b><span>números · milhão</span><em>Ver sorteio ${arr}</em></a>
+ <a class="cre2"><img src="${COIN}" alt=""><b>1.000</b><span>créditos</span><em>Trocar no Lojão ${arr}</em></a>
+ <a class="par2">${fdr()}<div><b>6 sorteios</b><span>parceiros</span><em>Concorrer ${arr}</em></div></a>
+ <a class="jog2">${JOG3}<b>11 jogos</b><em>Jogar agora ${arr}</em></a>
+</section>
+${QBAR()}${RESTO}`;
+
+/* 5D · Milhão grande com o Eu quero dentro */
+const n5d=`${hdHome}
+<div class="sh" style="margin-top:14px"><h3>Minhas recompensas</h3><a>Ver extrato</a></div>
+<section class="m5">
+ <a class="w mil2"><img class="bg" src="${I}trevo.webp" alt=""><small>Sorteio do milhão · 26/12 às 20h</small><div class="r"><b>3</b><span>números<br><i>faltam 10d 10h</i></span></div><p>Você quer ter mais chances de ganhar?</p><div class="bb"><span class="eu">Eu quero</span><span class="vs">Ver sorteio</span></div></a>
+ <a class="cre2"><img src="${COIN}" alt=""><b>1.000</b><span>créditos</span><em>Trocar no Lojão ${arr}</em></a>
+ <a class="jog2">${JOG3}<b>11 jogos</b><em>Jogar agora ${arr}</em></a>
+ <a class="w parw">${fdr()}<div class="tx"><b>6 sorteios dos parceiros</b><span>Virada de Sonhos hoje, 20h</span></div><em>Concorrer ${arr}</em></a>
+</section>
+<section class="sec">${sh('Sua trilha','Ver trilha')}${TRAILM}</section>
+${RESTO}`;
+
+/* 5E · Mosaico escuro, premium */
+const n5e=`${hdHome}
+<section class="dk5"><div class="sh" style="padding:0"><h3>Minhas recompensas</h3><a>Ver extrato</a></div>
+ <div class="n5 pv" style="padding:0;margin-top:10px">
+  <a class="t-num"><img class="bg" src="${I}trevo.webp" alt=""><small>Sorteio do milhão</small><b>3</b><span>números</span><div class="cdm">26/12 · faltam 10d 10h</div><em>Ver sorteio ${arr}</em></a>
+  <a class="t-cre g"><img class="pp" src="${C}loja/panettone.webp" alt=""><img class="mo" src="${COIN}" alt=""><b>1.000</b><span>créditos</span><em>Trocar no Lojão ${arr}</em></a>
+  ${PBTN()}
+  <a class="t-jog">${JOG3}<div class="tx"><b>11 jogos</b><span>Chute a Gol, Sinuca e mais</span></div><em>Jogar agora ${arr}</em></a>
+ </div>
+ ${QBAR('in')}
+</section>
+${STO}
+<section class="sec">${sh('Sua trilha','Ver trilha')}${TRAILM}</section>
+${RESTO}`;
+
+/* 5F · Mosaico sobre o vídeo */
+const n5f=`${hdHome}
+<section class="n1 vb"><div class="vid"><img class="kb" src="/trilhao-r4q8/trilha/a/maps/capa/praia.webp" alt=""><i class="sw"></i>${coins}<span class="rec">● vídeo</span></div>
+ <div class="in"><div class="tp"><span>Praia do Rio · Parada 0 de 30</span><span>faltam 100 XP</span></div>
+ <div class="hh" style="margin-top:12px"><h3 style="font-size:22px">Minhas recompensas</h3><a>Ver extrato</a></div>
+ <div class="m5 gl5">
+  <a class="num2"><img src="${I}trevo.webp" alt=""><b>3</b><span>números · milhão</span><em>Ver sorteio ${arr}</em></a>
+  <a class="cre2"><img src="${COIN}" alt=""><b>1.000</b><span>créditos</span><em>Trocar no Lojão ${arr}</em></a>
+  ${PBTN("w")}
+  <a class="w jogw">${JOG3}<div class="tx"><b>11 jogos</b><span>Chute a Gol, Sinuca e mais</span></div><em>Jogar agora ${arr}</em></a>
+ </div></div></section>
+${STO}
+${QBAR()}${RESTO}`;
+
+
+/* ---- 7 · carrosséis grandes ---- */
+const fd7=(n=4)=>`<div class="fd">${PARC.slice(0,n).map(([id],i)=>`<span style="animation-delay:${i*2.5}s">${bimg(id)}</span>`).join('')}</div>`;
+const S_MIL=`<a><div class="art"><img src="/trilhao-r4q8/trilha/a/arte/banners/hero-1.webp" alt=""><span class="pin"><i></i>Sorteio · sáb 26/12 às 20h</span></div>
+ <div class="bd"><span class="tg">Loteria Federal</span><h4>R$ 1 milhão<span>em barras de ouro</span></h4>
+ <div class="cdn"><span>10 <small>dias</small></span><span>10 <small>horas</small></span><span>54 <small>min</small></span><span style="background:rgba(242,169,28,.18);color:#f7c04a">3 números</span></div>
+ <p>Você quer ter mais chances de ganhar?</p>
+ <span class="bt o" style="margin-top:auto">Eu quero ${arr}</span></div></a>`;
+const S_TRI=`<a><div class="art"><img src="/trilhao-r4q8/trilha/a/arte/banners/hero-2.webp" alt=""><span class="pin">Trilha de dezembro</span><span class="me"><img src="${FACE}" alt=""></span></div>
+ <div class="bd"><span class="tg">Praia do Rio · Parada 0 de 30</span><h4>Cada ação abre um baú</h4>
+ <p>Próximo baú: <b>Regata Marinho</b> · faltam 100 XP</p><div class="prog"><i></i></div>
+ <span class="bt">Ver trilha ${arr}</span></div></a>`;
+const S_PAR=`<a><div class="art"><div class="par3">${bimg('sonhos-buq')}</div><span class="pin"><i></i>Hoje às 20h · faltam ${falta('2026-12-16T20:00:00-03:00')}</span></div>
+ <div class="bd"><span class="tg hot">Sorteio hoje</span><h4>Virada de Sonhos<span>e mais 5 sorteios dos parceiros</span></h4>
+ <p>Use seus créditos · <b>250 por número</b></p>
+ <span class="bt o">Concorrer ${arr}</span></div></a>`;
+const S_LOJ=`<a><div class="art"><div class="prods">${['fone-bud','panettone','cafeteira'].map(k=>`<img src="${C}loja/${k}.webp" alt="">`).join('')}</div><span class="bg7">1.000<small>créditos</small></span></div>
+ <div class="bd"><span class="tg">Seus créditos</span><h4>Troque no Lojão<span>Fone, panettone, cafeteira e mais</span></h4>
+ <p>Itens a partir de <b>20 créditos</b></p>
+ <span class="bt">Trocar no Lojão ${arr}</span></div></a>`;
+const S_NUM=`<a><div class="art"><img src="/trilhao-r4q8/trilha/a/arte/capas/sorte.webp" alt="" style="object-position:50% 50%"><span class="pin">Sorteio do milhão · 26/12</span><span class="bg7">3<small>números</small></span></div>
+ <div class="bd"><span class="tg">R$ 1 milhão em barras de ouro</span><h4>Você quer ter mais chances de ganhar?</h4>
+ <p>Faltam <b>10 dias e 10 horas</b> · Loteria Federal</p>
+ <div class="bt2"><span class="bt o">Eu quero</span><span class="bt gh">Ver sorteio</span></div></div></a>`;
+const S_PAR2=`<a class="tk" aria-label="Sorteios dos parceiros: concorrer"><div class="tkw">${[...PARC.slice(0,4),...PARC.slice(0,4)].map(([id])=>`<span>${bimg(id)}</span>`).join('')}</div><i class="sh7"></i></a>`;
+const S_JOG=`<a><div class="art"><div class="games">${['chute-a-gol','sinuca','memoria'].map(g=>`<img src="${C}games/${g}.webp" alt="">`).join('')}</div><span class="bg7">11<small>jogos</small></span></div>
+ <div class="bd"><span class="tg">Jogue e ganhe mais</span><h4>Chute a Gol, Sinuca e mais<span>Cada gol vale +4 XP</span></h4>
+ <p>Raspadinha do dia com prêmios na hora</p>
+ <span class="bt">Jogar agora ${arr}</span></div></a>`;
+const dots=n=>`<div class="dt7">${Array.from({length:n},(_,i)=>`<i class="${i?'':'on'}"></i>`).join('')}</div>`;
+const R7=`<div class="sh" style="margin-top:14px"><h3>Minhas recompensas</h3><a>Ver extrato</a></div>
+<div class="c7s">
+ <a style="--c1:#f2a91c;--c2:#fff1c7"><span class="ic"><img src="${I}trevo.webp" alt=""></span><b>3</b><small>números · milhão</small><em>Ver sorteio</em></a>
+ <a style="--c1:#ef6a1a;--c2:#ffe3cf"><span class="ic"><img src="${COIN}" alt=""></span><b>1.000</b><small>créditos</small><em>Trocar no Lojão</em></a>
+ ${PBTN("pc")}
+ <a style="--c1:#23995a;--c2:#d9f2e3"><span class="ic"><img src="${I}bola8.webp" alt=""></span><b>11</b><small>jogos</small><em>Jogar agora</em></a>
+</div>`;
+const PARC7=`<section class="sec">${sh('Sorteios dos parceiros','Ver todos')}<div class="hs c7w" style="padding:2px 37px 6px">${PARC.slice(0,4).map(([id,n,q,d],i)=>`<a class="vt ${i?'':'hot'}"><div class="im">${bimg(id)}${i?'':'<span class="hoje">Sorteio hoje</span>'}</div><div class="ft2"><div><b>${n}</b><small>${d}${falta(q)?` · <em>${falta(q)}</em>`:''}</small></div><span class="cbtn"><img src="${COIN}" alt="">250</span></div></a>`).join('')}</div></section>`;
+const n7a=`${hdHome}
+<div class="c7" data-car>${S_MIL}${S_TRI}${S_PAR}</div>${dots(3)}
+${R7}
+${STO}
+${QBAR()}
+${PARC7}
+<section class="sec">${sh('Sua trilha','Ver trilha')}${TRAILM}</section>
+${RESTO}`;
+const n7b=`${hdHome}
+<div class="c7" data-car>${S_NUM}${S_LOJ}${S_PAR2}${S_JOG}</div>${dots(4)}
+${STO}
+<section class="sec" style="margin-top:14px">${sh('Sua trilha','Ver trilha')}<div class="c7" style="padding-top:2px">${S_TRI}${S_PAR}</div></section>
+${QBAR()}
+${PARC7}
+${RESTO}`;
+const NOVAS=[
+ ['7A · Carrossel grande',n7a,['Um carrossel grande abre a Home, com arte de ponta a ponta: o milhão com o “Eu quero”, a trilha e o sorteio de hoje dos parceiros. Os cards vizinhos aparecem nas bordas e o carrossel passa sozinho.','Os 4 botões vêm logo embaixo, num segundo carrossel que já aparece no fim da tela: dá pra ver que tem mais coisa abaixo.']],
+ ['7B · Recompensas em carrossel',n7b,['Os 4 botões viram os slides do carrossel grande: números (com “Eu quero”), créditos no Lojão, sorteios dos parceiros (no lugar do Bronze) e jogos.','Logo abaixo, a trilha começa a aparecer no fim da tela, puxando a rolagem; depois o carrossel dos parceiros.']],
+ ['1 · Palco com vídeo',n1,['Um bloco só para os botões com vídeo de fundo: o mapa da trilha em movimento, um brilho passando e moedas subindo (aqui é animação; no app entra o vídeo).','Os 4 botões em vidro, grandes, com valor e ação; o “Eu quero” logo abaixo, tudo na primeira dobra.']],
+ ['2 · Cartas colecionáveis',n2,['Cada botão vira uma carta com brilho holográfico, na cor do formato 1B da tecla L (ouro, laranja, azul, verde).','Ícone grande, valor enorme e a ação como rodapé da carta: dá vontade de tocar.']],
+ ['3 · Controle de videogame',n3,['Os 4 botões em cruz em volta do seu personagem, com o anel de XP da trilha no centro.','Fundo azul com anéis girando: tem cara de jogo, não de app de banco.']],
+ ['4 · Carteira de prêmios',n4,['Os 4 viram passes empilhados, como cartões de uma carteira digital, cada um na sua cor.','Lê de cima para baixo como uma lista de saldos: valor grande à esquerda, ação à direita.']],
+ ['5A · Mosaico + trilha',n5a,['O Bronze sai e entra o botão dos sorteios parceiros: o bloco inteiro é um carrossel dos banners (Virada de Sonhos, Barone, Sortudão, Bolada Pix), sem texto, com cara de chamada.','Os stories do app vêm logo abaixo dos botões.','Logo depois do “Eu quero”, a trilha num cartão com o mapa, o seu personagem e o próximo baú.']],
+ ['5B · Mosaico + sorteios',n5b,['O mesmo mosaico, com os parceiros no lugar do Bronze.','Logo depois do “Eu quero”, o carrossel dos sorteios dos parceiros; o que sorteia hoje vem primeiro. A trilha vem em seguida.']],
+ ['5C · Trilha dentro do mosaico',n5c,['A trilha vira o bloco largo do topo do mosaico, com o mapa, o personagem e o próximo baú: tudo na primeira dobra.','Embaixo, números, créditos, parceiros (banners passando) e jogos em blocos do mesmo tamanho.']],
+ ['5D · Milhão com Eu quero',n5d,['O bloco do milhão fica grande e já traz o “Eu quero” dentro, ao lado do “Ver sorteio”.','Créditos e jogos lado a lado; os parceiros num bloco largo avisando o sorteio de hoje. A trilha vem logo abaixo.']],
+ ['5E · Mosaico escuro',n5e,['O mesmo mosaico sobre um painel azul-escuro, com os blocos em vidro: mais premium e com mais contraste.','O “Eu quero” fecha o painel; a trilha vem logo abaixo.']],
+ ['5F · Mosaico sobre vídeo',n5f,['Junta a 1 e a 5: o mosaico em vidro por cima do mapa da trilha em movimento.','Os parceiros e os jogos em blocos largos; o “Eu quero” logo abaixo.']],
+ ['6 · Placar de TV',n6,['Palco de programa de auditório: holofotes girando e letreiro de lâmpadas piscando em volta de 4 painéis.','O mais SBT de todos: os seus prêmios como o placar do programa.']],
+];
+
+const HOMES=[
+ ['A · Prêmio na frente',homeA,['Abre pelo maior desejo do público do SBT: o R$ 1 milhão, com contagem, os seus números e “Eu quero” em botão grande na primeira dobra.','Prova social em dobro: quantos pegaram hoje no topo e o último comprador embaixo do botão.','Os 4 botões viram uma faixa única, todos visíveis sem rolar; depois a trilha e os sorteios parceiros.']],
+ ['B · Trilha na frente',homeB,['A versão de antes, refinada: o hábito diário (trilha, baú, missão) abre o app.','O sorteio vem logo em seguida, com “Eu quero” como o único botão laranja.','Melhor para retenção: a pessoa volta todo dia e encontra a compra no caminho.']],
+ ['C · Recarga em 1 toque',homeC,['A compra acontece na própria Home: o que cada R$ 20 dá, a quantidade e “Eu quero · R$ 20” sem trocar de tela.','Mostra o ganho concreto (2.000 créditos, +3 números da Hilux, +2 do milhão) em vez de só pedir o clique.','A mais agressiva para conversão: menos passos entre a vontade e o pagamento.']],
+, ['D · Vitrine de sorteios',homeD,['Cara de programa de TV: faixa “ao vivo” com ganhadores rodando e os sorteios dos parceiros, com os rostos do SBT, logo no topo.','O que sorteia hoje abre na frente com contagem e o preço em créditos no botão.','Depois, o milhão e o “Eu quero”, os 4 botões e a trilha.']],
+ ['E · Seus ganhos primeiro',homeE,['Abre mostrando o que a pessoa já ganhou: R$ 40 de volta e “sua assinatura já se pagou 2×”, junto com os 4 botões de recompensa num cartão só.','Quem vê o valor que já recebeu cancela menos e compra mais: logo abaixo vem o “Eu quero”.','Boa para segurar o assinante e fazer a venda extra no mesmo lugar.']],
+];
+
+const story=`<div class="stv"><div class="bars"><i></i><i></i></div><div class="who"><img src="${COIN}" alt="">R$ de volta<span>×</span></div>
+ <div class="hero"><img src="${COIN}" alt=""></div>
+ <small>Seu dinheiro de volta</small><h4>Você já recebeu R$ 40 de volta em dezembro</h4>
+ <p>Sua assinatura já se pagou 2× este mês. Os créditos estão esperando no Lojão.</p>
+ <a class="bt">Trocar meus créditos ${arr}</a></div>`;
+const chances=`${hdPg('Mais chances')}
+<section class="rc"><small>Recarga Trilha · vale para tudo no app</small>
+ <div class="ics"><img src="${COIN}" alt=""><img src="${I}trevo.webp" alt=""><img src="${I}presente.webp" alt=""></div>
+ <p>A cada R$ 20 você leva</p><h4>2.000 créditos</h4>
+ <div class="g3"><div><img src="${COIN}" alt=""><b>2.000</b><span>para Lojão,<br>sorteios e jogos</span></div><div><span style="font-size:26px;line-height:30px">🚙</span><b>+3 números</b><span>no sorteio da<br>Hilux 0 km</span></div><div><img src="${I}trevo.webp" alt=""><b>+2 números</b><span>no sorteio de<br>R$ 1 milhão</span></div></div>
+</section>
+<div class="qt"><div class="st"><a>−</a><b>1</b><a>+</a></div><a class="btn">Eu quero · R$ 20</a></div>
+<div class="live" style="margin:10px 16px 0;color:var(--ink2)"><i></i>João, de Campinas, pegou 1 pacote · 2.341 hoje</div>
+<section class="sec">${sh('Sorteios')}<div style="margin:0 16px 10px;height:44px;border-radius:16px;background:#13306a;color:#fff;font-weight:700;display:grid;place-items:center">Use seus créditos para concorrer</div>
+ <div style="display:flex;flex-direction:column;gap:12px;padding:0 16px">${PARC.slice(0,4).map(pcard).join('')}</div></section>`;
+const OUT=[
+ ['Trilha',trilha,'',['O mapa ocupa a tela; placar, mundos e check-in flutuam por cima.','A gaveta de baixo mostra o próximo baú, a missão e o atalho “pacote extra dá +60 XP”.']],
+ ['Sorteios',sorteios,'',['O milhão no topo com “Quero Ganhar!” e “Meus Números”.','Os 6 sorteios dos parceiros com os banners oficiais, do mais próximo ao mais distante, cada um com contagem e o preço em créditos no botão.','O que sorteia hoje ganha o selo “Sorteio hoje”.']],
+ ['Mais chances',chances,'',['A compra em uma tela: o que cada R$ 20 dá (2.000 créditos, +3 números da Hilux, +2 do milhão), a quantidade e o “Eu quero · R$ 20”.','Prova social colada no botão e, logo abaixo, os sorteios dos parceiros pagos com os créditos.']],
+ ['Story aberto',story,'',['Os stories abrem em tela cheia, como no Instagram, e cada um termina num botão de compra ou de troca de créditos.','Aqui, o “R$ 40 de volta” leva direto ao Lojão.']],
+ ['Lojão',lojao,'loja',['O saldo vira uma carteira com “+ Créditos” em destaque.','Vitrines por marca em cartões brancos; o preço em créditos é o que mais aparece.']],
+];
+const shot=(t,h,on,b,tr)=>`<div class="shot"><h2>${t}</h2><div class="ph ${tr?'fx':''}">${tr?h+nav('',0):`<div class="sc">${h}</div>${nav(on)}`}</div><ul>${b.map(x=>`<li>${x}</li>`).join('')}</ul></div>`;
+document.addEventListener('click',e=>{const a=e.target.closest('.modo a');if(!a)return;document.body.classList.toggle('full',a.dataset.m==='full');document.querySelectorAll('.modo a').forEach(x=>x.classList.toggle('on',x===a))});
+const ESC=['7A','7B','5A','5B','5E','5F'];const NOV2=ESC.map(k=>NOVAS.find(v=>v[0].startsWith(k+' ')));
+document.getElementById('row0').innerHTML=NOV2.map(([t,h,b])=>shot(t,h,'home',b)).join('');
+document.querySelectorAll('[data-car]').forEach(c=>{const ds=c.nextElementSibling&&c.nextElementSibling.classList.contains('dt7')?[...c.nextElementSibling.children]:[];const w=312;let k=0;
+ c.addEventListener('scroll',()=>{const i=Math.round(c.scrollLeft/w);ds.forEach((d,j)=>d.classList.toggle('on',j===i));k=i},{passive:true});
+ setInterval(()=>{if(c.matches(':hover'))return;k=(k+1)%c.children.length;c.scrollTo({left:k*w,behavior:'smooth'})},3800);});
+document.getElementById('row').innerHTML=HOMES.map(([t,h,b])=>shot(t,h,'home',b)).join('');
+document.getElementById('row2').innerHTML=OUT.map(([t,h,on,b])=>shot(t,h,on,b,t==='Trilha'||t==='Story aberto')).join('');
+}
+</script>
+</body>
+</html>

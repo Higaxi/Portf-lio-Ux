@@ -730,27 +730,26 @@ body.full .ph:not(.fx){height:auto}
 body.full .ph:not(.fx) .sc{height:auto;overflow:visible}
 body.full .ph:not(.fx):after{content:"fim da primeira dobra";position:absolute;left:0;right:0;top:726px;z-index:20;border-top:2px dashed rgba(239,106,26,.9);font-size:10.5px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:#ef6a1a;text-align:right;padding:2px 10px 0;pointer-events:none}
 body.full .ph:not(.fx) .gift{display:none}
+
+/* ---- modo app: um celular, versão escolhida pela tecla L ---- */
+body.appm{min-height:100vh}
+.app{min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;padding:28px 16px}
+.app .dica{font-size:13px;color:var(--ink2)}
+.app .dica b{display:inline-grid;place-items:center;width:22px;height:22px;border-radius:6px;background:#fff;box-shadow:var(--sh1);color:var(--b8)}
+.app .ph a,.app .ph button{cursor:pointer}
+.lsel{position:fixed;top:96px;left:50%;transform:translateX(-50%);z-index:100;display:flex;align-items:center;gap:4px;padding:6px;border-radius:12px;background:#1d2340;box-shadow:0 4px 14px rgba(0,0,0,.3);font-family:inherit}
+.lsel[hidden]{display:none}
+.lsel span{padding:0 6px;font-size:11px;font-weight:600;color:rgba(255,255,255,.6)}
+.lsel button,.lsel a{height:34px;min-width:34px;padding:0 7px;border:0;border-radius:8px;background:#33395a;color:#fff;font:700 14px/34px inherit;font-family:inherit;cursor:pointer;text-align:center}
+.lsel button.on{background:#f26a12}
+.lsel .x{background:transparent;color:rgba(255,255,255,.6);min-width:28px;font-size:16px}
+.lsel a{background:transparent;color:rgba(255,255,255,.75);font-size:12px;font-weight:600}
+@media(max-width:520px){.app{padding:0;gap:0;justify-content:flex-start}.app .dica{display:none}.app .ph{width:100vw;height:100vh;height:100dvh;border-radius:0;box-shadow:none}}
 </style>
 </head>
-<body class="full">
-<div class="deck">
-<header>
-  <div>
-    <div class="sig"></div>
-    <h1>Trilha de Prêmios<span>protótipo da nova cara</span></h1>
-  </div>
-  <div>
-    <p class="lead">As 6 versões escolhidas da Home e as outras telas no mesmo padrão. Os 4 botões de recompensa na primeira dobra, os stories logo abaixo deles e os sorteios dos parceiros como um botão que é só o carrossel dos banners. Topo e barra de baixo no azul claro do kit (Oceano), blocos escuros no azul-marinho (Marinho), laranja só no que é compra.</p>
-    <div class="princ">
-      <div><b>Uma ação por tela</b><small>Cada tela tem um único botão laranja, sempre na primeira dobra.</small></div>
-      <div><b>Prêmio perto da compra</b><small>Valor, contagem e prova social colados no botão de comprar.</small></div>
-      <div><b>Hábito pela trilha</b><small>XP, baú e missão no topo trazem a pessoa de volta todo dia.</small></div>
-    </div>
-  </div>
-</header>
-<h2 class="grp">Home · as 6 versões escolhidas</h2><div class="modo"><a class="on" data-m="full">Tela inteira</a><a data-m="dobra">Primeira dobra</a></div><div class="row" id="row0"></div><div id="row" hidden></div><h2 class="grp">As outras telas no mesmo padrão</h2><div class="row" id="row2"></div>
-</div>
-
+<body class="appm">
+<main class="app"><div class="ph" id="ph"></div><p class="dica">Tecla <b>L</b>: trocar a versão da Home</p></main>
+<div class="lsel" id="lsel" role="toolbar" aria-label="Versão da Home" hidden></div>
 <script>
 {
 const I='/trilhao-r4q8/trilha/a/arte/icones/',C='/trilhao-r4q8/trilha/a/covers/',FACE='/trilhao-r4q8/trilha/a/avatar-faces/face-1.svg',BAU='/trilhao-r4q8/trilha/a/maps/bau-fechado.svg',COIN=I+'moeda.webp';
@@ -1236,14 +1235,51 @@ const OUT=[
  ['Lojão',lojao,'loja',['O saldo vira uma carteira com “+ Créditos” em destaque.','Vitrines por marca em cartões brancos; o preço em créditos é o que mais aparece.']],
 ];
 const shot=(t,h,on,b,tr)=>`<div class="shot"><h2>${t}</h2><div class="ph ${tr?'fx':''}">${tr?h+nav('',0):`<div class="sc">${h}</div>${nav(on)}`}</div><ul>${b.map(x=>`<li>${x}</li>`).join('')}</ul></div>`;
-document.addEventListener('click',e=>{const a=e.target.closest('.modo a');if(!a)return;document.body.classList.toggle('full',a.dataset.m==='full');document.querySelectorAll('.modo a').forEach(x=>x.classList.toggle('on',x===a))});
-const ESC=['7A','7B','5A','5B','5E','5F'];const NOV2=ESC.map(k=>NOVAS.find(v=>v[0].startsWith(k+' ')));
-document.getElementById('row0').innerHTML=NOV2.map(([t,h,b])=>shot(t,h,'home',b)).join('');
-document.querySelectorAll('[data-car]').forEach(c=>{const ds=c.nextElementSibling&&c.nextElementSibling.classList.contains('dt7')?[...c.nextElementSibling.children]:[];const w=312;let k=0;
- c.addEventListener('scroll',()=>{const i=Math.round(c.scrollLeft/w);ds.forEach((d,j)=>d.classList.toggle('on',j===i));k=i},{passive:true});
- setInterval(()=>{if(c.matches(':hover'))return;k=(k+1)%c.children.length;c.scrollTo({left:k*w,behavior:'smooth'})},3800);});
-document.getElementById('row').innerHTML=HOMES.map(([t,h,b])=>shot(t,h,'home',b)).join('');
-document.getElementById('row2').innerHTML=OUT.map(([t,h,on,b])=>shot(t,h,on,b,t==='Trilha'||t==='Story aberto')).join('');
+const ESC=['7A','7B','5A','5B','5E','5F'];
+const HV=Object.fromEntries(ESC.map(k=>[k,NOVAS.find(v=>v[0].startsWith(k+' '))]));
+const TELAS={lojao:[lojao,'loja'],sorteios:[sorteios,''],trilha:[trilha,'',1],chances:[chances,''],story:[story,'',1]};
+const CH='trilha2:home';
+let ver=((new URLSearchParams(location.search).get('home'))||(()=>{try{return localStorage.getItem(CH)}catch(e){return ''}})()||'7A').toUpperCase();
+if(!HV[ver])ver='7A';
+let tela='home',tms=[];
+const ph=document.getElementById('ph'),lsel=document.getElementById('lsel');
+function carros(){tms.forEach(clearInterval);tms=[];
+ ph.querySelectorAll('[data-car]').forEach(c=>{const ds=c.nextElementSibling&&c.nextElementSibling.classList.contains('dt7')?[...c.nextElementSibling.children]:[];const w=312;let k=0;
+  c.addEventListener('scroll',()=>{const i=Math.round(c.scrollLeft/w);ds.forEach((d,j)=>d.classList.toggle('on',j===i));k=i},{passive:true});
+  tms.push(setInterval(()=>{if(c.matches(':hover'))return;k=(k+1)%c.children.length;c.scrollTo({left:k*w,behavior:'smooth'})},3800));});}
+function render(){let h,on,tr;
+ if(tela==='home'){h=HV[ver][1];on='home'}else{[h,on,tr]=TELAS[tela]}
+ ph.className='ph'+(tr?' fx':'');
+ ph.innerHTML=tr?h+nav('',0):`<div class="sc">${h}</div>${nav(on)}`;
+ const sc=ph.querySelector('.sc');if(sc)sc.scrollTop=0;
+ carros();menu();
+ document.title=tela==='home'?`Trilha de Prêmios · Home ${ver}`:'Trilha de Prêmios';}
+function menu(){lsel.innerHTML=`<span>Home</span>${ESC.map(k=>`<button type="button" data-v="${k}" class="${k===ver?'on':''}" aria-pressed="${k===ver}">${k}</button>`).join('')}<a href="versoes.html">Ver todas</a><button type="button" class="x" aria-label="Fechar">×</button>`;}
+function escolher(k){ver=k;try{localStorage.setItem(CH,k)}catch(e){}
+ const u=new URL(location.href);if(u.searchParams.has('home')){u.searchParams.delete('home');history.replaceState(null,'',u)}
+ tela='home';render();}
+function ir(t){if(t===tela)return;tela=t;render();}
+addEventListener('keydown',e=>{if(e.key.toLowerCase()!=='l'||e.ctrlKey||e.metaKey||e.altKey)return;const t=e.target;if(t&&(t.isContentEditable||/^(INPUT|TEXTAREA|SELECT)$/.test(t.tagName)))return;lsel.hidden=!lsel.hidden;});
+lsel.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;if(b.classList.contains('x')){lsel.hidden=true;return}escolher(b.dataset.v);});
+// no celular, sem teclado: 3 toques rápidos no logo abrem o mesmo menu
+let tq=[];
+ph.addEventListener('click',e=>{
+ if(e.target.closest('.logo')){const n=Date.now();tq=tq.filter(x=>n-x<700);tq.push(n);if(tq.length>=3){tq=[];lsel.hidden=!lsel.hidden}return}
+ const el=e.target.closest('a,button,.sto a');if(!el)return;
+ const nv=el.closest('.nav');
+ if(nv){const i=[...nv.children].indexOf(el);if(i===0)ir('home');else if(i===1)ir('lojao');else if(i===2)ir('sorteios');return}
+ if(el.classList.contains('gift'))return;
+ const tx=(el.textContent||'').replace(/\s+/g,' ').trim();
+ if(tela==='story'){ir(/Trocar/.test(tx)?'lojao':'home');return}
+ if(el.closest('.stv'))return;
+ if(el.matches('.hd .ib')&&el.querySelector('svg')&&el===el.parentElement.querySelector('.ib')&&tela!=='home'){ir('home');return}
+ if(el.closest('.sto')){ir('story');return}
+ if(/Eu quero|Quero Ganhar|Pegar pacote|Comprar|\+ Créditos/.test(tx)||el.matches('.qbar,.bal,.qt .btn')){ir('chances');return}
+ if(/Trocar|Lojão|créditos/.test(tx)&&!/Concorrer/.test(tx)){ir('lojao');return}
+ if(el.matches('.pbtn,.tk,.vt,.pb,.t-num,.num2,.mil2')||/sorteio|Concorrer|Meus Números|números/i.test(tx)){ir('sorteios');return}
+ if(el.matches('.trm,.tr2,.trl,.tchip')||/trilha|Pegar|baú/i.test(tx)){ir('trilha');return}
+});
+render();
 }
 </script>
 </body>
