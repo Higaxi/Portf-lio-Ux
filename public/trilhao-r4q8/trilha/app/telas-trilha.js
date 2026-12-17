@@ -255,10 +255,16 @@
     olhos: { n: "Olhos", ic: "olhos", ops: () => [1, 2, 3, 5, 6, 7, 8, 9, 10, 11].map((n, i) => ({ v: n, img: `${PV}masc-eye-${n}.svg`, l: `Olhos ${i + 1}` })) },
     corpo: { n: "Corpo", ic: "corpo", ops: () => [{ v: "masculino", img: `${A}character/masculino.svg`, l: "Masculino" }, { v: "feminino", img: `${A}character/feminino.svg`, l: "Feminino" }] },
   };
+  /* igual ao Trilhão: só as 5 abas dele, e o palco mostra sempre o mesmo menino (masculino.svg inteiro, escondendo as peças que não estão em uso) */
+  delete CATS.barba; delete CATS.olhos; delete CATS.corpo;
+  CORES.splice(CORES.findIndex((c) => c[0] === "branco"), 1);
+  if (!CATS[E.look.cat]) E.look.cat = "looks";
+  const boneco = () => `<img class="tr-pers__boneco" src="/trilhao-r4q8/trilha/a/personagem-padrao.svg" alt="Seu personagem">`;
   const opAtual = (k) => CATS[k].ops().find((o) => o.v === E.look[k]) || CATS[k].ops()[0];
   X.tela("personagem", () => {
+    if (!CATS[E.look.cat]) E.look.cat = "looks";
     const k = E.look.cat, cat = CATS[k], atual = opAtual(k);
-    const palco = atual.img ? `<img src="${atual.img}" alt="${esc(atual.l)}">` : `<img class="face" src="${FACE}" alt="">`;
+    const palco = boneco();
     return X.pg("Meu personagem", `<section class="tr-pers">
       <div class="tr-pers__palco"><div class="tr-pers__luz"></div>${palco}<span class="tr-pers__leg"><small>${cat.n}</small><b>${atual.l}</b></span></div>
       <div class="tr-pers__cats" role="tablist">${Object.entries(CATS).map(([id, c]) => `<button type="button" role="tab" aria-selected="${id === k}" class="${id === k ? "on" : ""}" data-acao="tr_pers_cat" data-c="${id}"><img src="${A}icons/${c.ic}.svg" alt="">${c.n}</button>`).join("")}</div>
