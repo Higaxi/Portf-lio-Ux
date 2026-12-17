@@ -286,3 +286,6 @@ a.x-card{display:block;cursor:pointer}
 .ph .c7>a:not(.tk){height:auto!important;min-height:432px}
 .ph .c7{align-items:stretch}
 .ph .c7>a.tk{height:auto!important;min-height:432px}
+/* 7B "Sua trilha": tudo numa visão só, um cartão embaixo do outro, sem rolar para o lado */
+.ph .c7:not([data-car]){display:grid!important;grid-template-columns:1fr;gap:14px;overflow:visible!important;padding:4px 16px 4px!important;scroll-snap-type:none}
+.ph .c7:not([data-car])>a{width:auto!important;min-height:0!important;height:auto!important}
