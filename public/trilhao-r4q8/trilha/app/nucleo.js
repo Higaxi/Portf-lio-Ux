@@ -336,7 +336,7 @@
   const blocos = (ph) => {
     const pg = ph.querySelector(".sc .x-pg") || ph.querySelector(".sc");
     if (!pg) return [];
-    let lista = [...pg.children].filter((e) => !e.matches(".hd,script,style,[hidden]"));
+    let lista = [...pg.children].filter((e) => !e.matches(".hd,script,style,[hidden],.so-barra"));
     // telas antigas com um único invólucro: anima os filhos dele
     if (lista.length === 1 && lista[0].children.length > 1) lista = [...lista[0].children];
     return lista;

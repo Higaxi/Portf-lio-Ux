@@ -278,3 +278,46 @@
 .so-loja .so-it:hover .so-it__im img{transform:scale(1.07)}
 .so-loja .so-it__im i{z-index:1;background:var(--lj);color:var(--ljt)}
 .so-loja .so-it__bt{background:var(--lj)!important;color:var(--ljt)}
+
+/* ===== conversão: botões que chamam para a ação ===== */
+.so-mini__tx em{font-style:normal;font-weight:800;color:var(--cta2,#e85a00)}
+.so-mini__bt{flex:none;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;height:46px;padding:0 12px;border-radius:14px;background:var(--cta);color:#fff;box-shadow:0 10px 18px -10px rgba(232,90,0,.8)}
+.so-mini__bt b{display:flex;align-items:center;gap:4px;font-size:13.5px;color:#fff!important}
+.so-mini__bt b svg{width:13px;height:13px}
+.so-mini__bt small{display:flex;align-items:center;gap:3px;font-size:10.5px;font-weight:700;opacity:.92;color:#fff!important}
+.so-mini__bt small img{width:12px;height:12px}
+.ph[data-pk] .so-mini__bt{background:var(--pk-btn);color:var(--pk-btnt);box-shadow:0 10px 18px -10px var(--pk-bg2)}
+.ph[data-pk] .so-mini__bt :is(b,small){color:var(--pk-btnt)!important}
+.ph[data-fam=e] .so-mini__tx em,.ph[data-fam=e] .so-mini__tx small{color:#ffd76a}
+
+/* +10 em destaque */
+.so-rap button{position:relative}
+.so-rap .so-top{border-width:2px!important;border-color:var(--cta)!important;font-weight:800}
+.so-rap .so-top i{position:absolute;left:50%;top:-9px;transform:translateX(-50%);white-space:nowrap;font-style:normal;font-size:8.5px;font-weight:800;letter-spacing:.02em;text-transform:uppercase;padding:2px 6px;border-radius:99px;background:var(--cta);color:#fff}
+.ph[data-pk] .so-rap .so-top{border-color:var(--pk-ac)!important}
+.ph[data-pk] .so-rap .so-top i{background:var(--pk-ac);color:var(--pk-ac2)}
+.ph[data-pk=sortudao] .so-rap .so-top i,.ph[data-pk=lary-premiacoes] .so-rap .so-top i,.ph[data-pk=sonhos-buq] .so-rap .so-top i{color:#fff}
+.so-qtd .so-ir{height:58px;font-size:17px;font-weight:800}
+.so-sel{list-style:none;display:flex;flex-wrap:wrap;justify-content:center;gap:4px 12px;margin:-4px 0 0;padding:0;font-size:11.5px;font-weight:700;color:var(--ok)}
+
+/* barra fixa de compra no checkout, logo acima do menu */
+.so-pg{padding-bottom:8px}
+.so-barra{position:sticky;bottom:96px;z-index:7;display:flex;align-items:center;gap:10px;margin:18px 12px 0;padding:10px 10px 10px 16px;border-radius:22px;background:rgba(255,255,255,.94);backdrop-filter:blur(14px);box-shadow:0 18px 40px -16px rgba(12,31,74,.55),0 0 0 1px rgba(12,31,74,.06)}
+.so-barra__tx{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}
+.so-barra__tx b{font-size:13px;line-height:1.2;color:var(--ink)}
+.so-barra__tx small{font-size:12px;color:var(--mu)}
+.so-barra__tx em{font-style:normal;font-weight:800;color:var(--cta2,#e85a00)}
+.so-barra .so-barra__bt{width:auto;flex:none;height:52px;padding:0 18px;font-size:16px;font-weight:800;border-radius:16px}
+.so-barra .so-barra__bt.so-off{opacity:.5;pointer-events:none}
+.ph[data-fam=c] .so-barra .so-barra__bt,.ph[data-fam=c] .so-barra{border-radius:99px}
+.ph[data-pk] .so-barra{border:1.5px solid var(--pk-line)}
+.ph[data-pk] .so-barra .so-barra__bt{background:var(--pk-btn)!important;color:var(--pk-btnt)!important;box-shadow:0 12px 22px -12px var(--pk-bg2)}
+.ph[data-pk] .so-barra__tx em{color:var(--pk-ac2)}
+.ph[data-pk] .so-barra__tx b{color:var(--pk-ac2)}
+.ph[data-pk]>.gift{display:none!important}
+@media (prefers-reduced-motion:no-preference){
+  .so-barra{animation:so-barra .6s cubic-bezier(.2,.9,.3,1.2) both .5s}
+  @keyframes so-barra{from{opacity:0;transform:translateY(30px) scale(.96)}}
+  .so-barra__bt,.cbtn,.so-mini__bt{animation:so-chama 2.4s ease-in-out infinite}
+  @keyframes so-chama{0%,70%,100%{transform:none}78%{transform:scale(1.05)}86%{transform:scale(.98)}}
+}

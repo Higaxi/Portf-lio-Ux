@@ -100,7 +100,7 @@
   const wn = ([id, p, n, o]) => `<div class="so-wn"><div class="so-wn__im"><img src="${foto(id)}" alt=""><span class="x-tag ou">${p}</span></div><div class="so-wn__tx"><b>${n}</b><small>${o}</small></div></div>`;
   const outros = (menos) => {
     const lista = PARC().filter(([id, , q]) => id !== menos && !passou(q));
-    return `<div class="so-mini">${lista.map(([id, n, q, d]) => `<a class="so-mini__li" data-ir="sorteio/${id}"><span class="so-mini__im"><img src="${banner(id)}" alt="" ${id === "sonhos-buq" ? 'class="so-zoom"' : ""}></span><span class="so-mini__tx"><b>${n}</b><small>${d} · faltam ${T.falta(q)}</small></span>${X.moeda(PRECO)}</a>`).join("")}</div>`;
+    return `<div class="so-mini">${lista.map(([id, n, q, d]) => `<a class="so-mini__li" data-ir="sorteio/${id}"><span class="so-mini__im"><img src="${banner(id)}" alt="" ${id === "sonhos-buq" ? 'class="so-zoom"' : ""}></span><span class="so-mini__tx"><b>${n}</b><small>${d} · faltam <em>${T.falta(q)}</em></small></span><span class="so-mini__bt"><b>Concorrer${T.arr}</b><small><img src="${ARTE}icones/moeda.webp" alt="">${PRECO}</small></span></a>`).join("")}</div>`;
   };
   const loja = () => `<div class="x-chips so-lojas">${[["", "Todas"], ...LOJAS.map(([k, n]) => [k, n])].map(([k, n], j) => `<button type="button" class="${j ? "" : "on"}" data-acao="so_loja" data-l="${k}">${n}</button>`).join("")}</div>
 ${LOJAS.map(([k, n, d, em, itens]) => `<div class="so-loja" data-loja="${k}" style="--lj:${LOGOS[k].cor};--ljt:${LOGOS[k].tx};--ljb:${LOGOS[k].lbg};--ljs:${LOGOS[k].soft}">
@@ -137,7 +137,7 @@ ${LOJAS.map(([k, n, d, em, itens]) => `<div class="so-loja" data-loja="${k}" sty
     <button type="button" class="so-pm" data-acao="so_menos" aria-label="Menos um número">−</button>
     <b class="so-n" aria-live="polite">1</b>
     <button type="button" class="so-pm so-pm--mais" data-acao="so_mais" aria-label="Mais um número">+</button>
-    <span class="so-rap">${[5, 10, 20].map((n) => `<button type="button" data-acao="so_add" data-n="${n}">+${n}</button>`).join("")}</span>
+    <span class="so-rap">${[5, 10, 20].map((n) => `<button type="button" data-acao="so_add" data-n="${n}"${n === 10 ? ' class="so-top"' : ""}>+${n}${n === 10 ? "<i>Mais escolhido</i>" : ""}</button>`).join("")}</span>
   </div>
   <dl class="x-kv so-tot">
     <div><dt>Total da compra</dt><dd data-so="total">${X.moeda(PRECO)}</dd></div>
@@ -145,7 +145,8 @@ ${LOJAS.map(([k, n, d, em, itens]) => `<div class="so-loja" data-loja="${k}" sty
     <div><dt data-so="rot">Saldo depois da compra</dt><dd data-so="saldo">${X.moeda(SALDO - PRECO)}</dd></div>
   </dl>
   <a class="btn x-btn so-ir" data-acao="so_concorrer" data-so-id="${id}"><span data-so="bt">Concorrer · ${fmt(PRECO)} créditos</span></a>
-  <p class="so-dica" data-so="dica">Os números saem na hora e aparecem em Meus números.</p>`, "so-qtd");
+  <p class="so-dica" data-so="dica">Os números saem na hora e aparecem em Meus números.</p>
+  <ul class="so-sel"><li>✓ Números na hora</li><li>✓ Resultado pela Loteria Federal</li><li>✓ Sem taxa extra</li></ul>`, "so-qtd");
     return X.pg(nome,
       topo + `<div class="so-pad">${compra}</div>` + prova() +
       (meus.length ? X.sec("Seus números neste sorteio", bilhetes(meus), "Meus números", "meus-numeros") : "") +
@@ -153,11 +154,12 @@ ${LOJAS.map(([k, n, d, em, itens]) => `<div class="so-loja" data-loja="${k}" sty
       X.sec("Quem já ganhou", `<div class="so-hs so-wns">${GANHOU.map(wn).join("")}</div>`, "+1.240 ganhadores", "ganhadores") +
       X.sec("Outros sorteios", outros(id), "Todos", "sorteios") +
       X.sec("", X.lista([{ ic: "📄", t: "Regulamento", s: "Regras, datas e como o sorteio é feito", r: "regulamentos" }, { ic: "trofeu", t: "Ganhadores", s: "Quem já ganhou na Trilha", r: "ganhadores" }])) +
-      X.nota("Preços de referência; promoções e links de afiliado de exemplo. Fotos de banco de imagens e nomes fictícios: dados mocados do protótipo."),
+      X.nota("Preços de referência; promoções e links de afiliado de exemplo. Fotos de banco de imagens e nomes fictícios: dados mocados do protótipo.") +
+      (fim ? "" : `<div class="so-barra"><span class="so-barra__tx"><b data-so="bq">1 número · ${fmt(PRECO)} créditos</b><small>⏳ Sorteio em <em>${T.falta(q) || "breve"}</em></small></span><a class="btn so-barra__bt" data-acao="so_concorrer" data-so-id="${id}"><span data-so="bb">Concorrer agora</span>${T.arr}</a></div>`),
       { cls: "so-pg" });
   });
 
-  const qtdAtual = (el) => el.closest(".x-card")?.querySelector(".so-qtd__row");
+  const qtdAtual = (el) => el.closest(".x-card")?.querySelector(".so-qtd__row") || T.ph.querySelector(".so-qtd__row");
   const mudar = (el, delta) => {
     const row = qtdAtual(el);
     if (!row) return;
@@ -171,6 +173,15 @@ ${LOJAS.map(([k, n, d, em, itens]) => `<div class="so-loja" data-loja="${k}" sty
     set("rot", falta > 0 ? "Faltam" : "Saldo depois da compra");
     set("saldo", X.moeda(falta > 0 ? falta : SALDO - total));
     card.querySelector('[data-so="saldo"]').classList.toggle("so-falta", falta > 0);
+    const barra = T.ph.querySelector(".so-barra");
+    if (barra) {
+      barra.querySelector('[data-so="bq"]').textContent = q ? `${q} ${q === 1 ? "número" : "números"} · ${fmt(total)} créditos` : "Escolha quantos números";
+      const bb = barra.querySelector(".so-barra__bt");
+      bb.dataset.acao = falta > 0 ? "so_recarga" : "so_concorrer";
+      bb.classList.toggle("so-off", q === 0);
+      bb.querySelector('[data-so="bb"]').textContent = falta > 0 ? "Recarregar" : "Concorrer agora";
+      barra.classList.remove("x-pulo"); void barra.offsetWidth; barra.classList.add("x-pulo");
+    }
     const bt = card.querySelector(".so-ir");
     bt.classList.toggle("so-off", q === 0);
     if (falta > 0) {

@@ -941,7 +941,7 @@ const trilha=`<div class="map"><img src="/trilhao-r4q8/trilha/a/maps/praia.svg" 
 
 /* ---------------- SORTEIOS ---------------- */
 const WIN=[[6805146,'R$ 100 mil','Equipe do Carlos','Recife, PE · 28/11'],[8348739,'R$ 10 mil','Diego e amigos','Campinas, SP · 21/11'],[6817003,'Carro 0 km','Paulo L.','Londrina, PR · 14/11'],[7642037,'Casa própria','Família Souza','Contagem, MG · 31/10']];
-const pcard=([id,n,q,d],i)=>{const f=falta(q);return `<a class="pb ${i===0?'hot':''}"><div class="im">${bimg(id)}${i===0?'<span class="hoje">Sorteio hoje</span>':''}</div><div class="ft2"><div><b>${n}</b><small>${d}${f?` · faltam <em>${f}</em>`:''}</small></div><span class="cbtn"><img src="${COIN}" alt="">250 <small>por número</small></span></div></a>`};
+const pcard=([id,n,q,d],i)=>{const f=falta(q);return `<a class="pb ${i===0?'hot':''}"><div class="im">${bimg(id)}${i===0?'<span class="hoje">Sorteio hoje</span>':''}</div><div class="ft2"><div><b>${n}</b><small>${d}${f?` · faltam <em>${f}</em>`:''}</small></div><span class="cbtn"><b>Concorrer${s('arr',14,2.6)}</b><span class="cbtn__v"><img src="${COIN}" alt="">250 por número</span></span></div></a>`};
 const sorteios=`${hdPg('Sorteios')}
 <section class="big">
  <img class="cl" src="${I}trevo.webp" alt="">
@@ -986,7 +986,7 @@ const lojao=`${hdPg('Loja',false)}
 const homeD=`${hdHome}
 <div class="tick"><span class="on">AO VIVO</span><div><p>João, de Campinas, pegou 1 pacote · 2.341 hoje · Equipe do Carlos ganhou R$ 100 mil · Paulo L. levou um carro 0 km</p></div></div>
 <section class="sec" style="margin-top:14px">${sh('Sorteios de hoje e da semana','Ver todos')}
- <div class="hs">${PARC.slice(0,4).map(([id,n,q,d],i)=>`<a class="vt ${i?'':'hot'}"><div class="im">${bimg(id)}${i?'':'<span class="hoje">Sorteio hoje</span>'}</div><div class="ft2"><div><b>${n}</b><small>${d}${falta(q)?` · <em>${falta(q)}</em>`:''}</small></div><span class="cbtn"><img src="${COIN}" alt="">250</span></div></a>`).join('')}</div>
+ <div class="hs">${PARC.slice(0,4).map(([id,n,q,d],i)=>`<a class="vt ${i?'':'hot'}"><div class="im">${bimg(id)}${i?'':'<span class="hoje">Sorteio hoje</span>'}</div><div class="ft2"><div><b>${n}</b><small>${d}${falta(q)?` · <em>${falta(q)}</em>`:''}</small></div><span class="cbtn"><b>Concorrer${s('arr',14,2.6)}</b><span class="cbtn__v"><img src="${COIN}" alt="">250 por número</span></span></div></a>`).join('')}</div>
 </section>
 <a class="mil"><img src="${I}trevo.webp" alt=""><div><small>Sábado, 26/12 · 20h · você tem 3 números</small><b>R$ 1 milhão em barras de ouro</b></div></a>
 <div class="pd" style="margin-top:8px"><p class="ask2">Você quer ter mais chances de ganhar?</p><a class="btn">Eu quero</a></div>
@@ -1089,7 +1089,7 @@ const n5b=`${hdHome}
 ${MOS}
 ${STO}
 ${QBAR()}
-<section class="sec" style="margin-top:16px">${sh('Sorteios dos parceiros','Ver todos')}<div class="hs">${PARC.slice(0,4).map(([id,n,q,d],i)=>`<a class="vt ${i?'':'hot'}" style="width:270px"><div class="im">${bimg(id)}${i?'':'<span class="hoje">Sorteio hoje</span>'}</div><div class="ft2"><div><b>${n}</b><small>${d}${falta(q)?` · <em>${falta(q)}</em>`:''}</small></div><span class="cbtn"><img src="${COIN}" alt="">250</span></div></a>`).join('')}</div></section>
+<section class="sec" style="margin-top:16px">${sh('Sorteios dos parceiros','Ver todos')}<div class="hs">${PARC.slice(0,4).map(([id,n,q,d],i)=>`<a class="vt ${i?'':'hot'}" style="width:270px"><div class="im">${bimg(id)}${i?'':'<span class="hoje">Sorteio hoje</span>'}</div><div class="ft2"><div><b>${n}</b><small>${d}${falta(q)?` · <em>${falta(q)}</em>`:''}</small></div><span class="cbtn"><b>Concorrer${s('arr',14,2.6)}</b><span class="cbtn__v"><img src="${COIN}" alt="">250 por número</span></span></div></a>`).join('')}</div></section>
 <section class="sec">${sh('Sua trilha','Ver trilha')}${TRAIL2.replace('<a class="tr2">','<a class="tr2" style="margin-top:0">')}</section>
 ${RESTO}`;
 
@@ -1199,7 +1199,7 @@ const R7=`<div class="sh" style="margin-top:14px"><h3>Minhas recompensas</h3><a>
  ${PSQ("pc")}
  <a style="--c1:#23995a;--c2:#d9f2e3"><span class="ic"><img src="${I}bola8.webp" alt=""></span><b>11</b><small>jogos</small><em>Jogar agora</em></a>
 </div>`;
-const PARC7=`<section class="sec">${sh('Sorteios dos parceiros','Ver todos')}<div class="hs c7w" style="padding:2px 37px 6px">${PARC.slice(0,4).map(([id,n,q,d],i)=>`<a class="vt ${i?'':'hot'}"><div class="im">${bimg(id)}${i?'':'<span class="hoje">Sorteio hoje</span>'}</div><div class="ft2"><div><b>${n}</b><small>${d}${falta(q)?` · <em>${falta(q)}</em>`:''}</small></div><span class="cbtn"><img src="${COIN}" alt="">250</span></div></a>`).join('')}</div></section>`;
+const PARC7=`<section class="sec">${sh('Sorteios dos parceiros','Ver todos')}<div class="hs c7w" style="padding:2px 37px 6px">${PARC.slice(0,4).map(([id,n,q,d],i)=>`<a class="vt ${i?'':'hot'}"><div class="im">${bimg(id)}${i?'':'<span class="hoje">Sorteio hoje</span>'}</div><div class="ft2"><div><b>${n}</b><small>${d}${falta(q)?` · <em>${falta(q)}</em>`:''}</small></div><span class="cbtn"><b>Concorrer${s('arr',14,2.6)}</b><span class="cbtn__v"><img src="${COIN}" alt="">250 por número</span></span></div></a>`).join('')}</div></section>`;
 const n7a=`${hdHome}
 <div class="c7" data-car>${S_MIL}${S_TRI}${S_PAR}</div>${dots(3)}
 ${R7}
@@ -1311,12 +1311,12 @@ window.TRI={I,C,FACE,BAU,COIN,ic,s,stat,hdHome,hdPg,nav,sh,fmt,MIS,GAMES,PROD,pr
 addEventListener('DOMContentLoaded',()=>(window.TRI_INICIO||render)());
 }
 </script>
-<link rel="stylesheet" href="/trilhao-r4q8/trilha/app/app.css?v=20261217e"><link rel="stylesheet" href="/trilhao-r4q8/trilha/app/telas-entrada.css?v=20261217e"><link rel="stylesheet" href="/trilhao-r4q8/trilha/app/telas-sorteios.css?v=20261217e"><link rel="stylesheet" href="/trilhao-r4q8/trilha/app/telas-lojao.css?v=20261217e"><link rel="stylesheet" href="/trilhao-r4q8/trilha/app/telas-trilha.css?v=20261217e"><link rel="stylesheet" href="/trilhao-r4q8/trilha/app/telas-conta.css?v=20261217e">
-<script src="/trilhao-r4q8/trilha/app/nucleo.js?v=20261217e"></script>
-<script src="/trilhao-r4q8/trilha/app/telas-entrada.js?v=20261217e"></script>
-<script src="/trilhao-r4q8/trilha/app/telas-sorteios.js?v=20261217e"></script>
-<script src="/trilhao-r4q8/trilha/app/telas-lojao.js?v=20261217e"></script>
-<script src="/trilhao-r4q8/trilha/app/telas-trilha.js?v=20261217e"></script>
-<script src="/trilhao-r4q8/trilha/app/telas-conta.js?v=20261217e"></script>
+<link rel="stylesheet" href="/trilhao-r4q8/trilha/app/app.css?v=20261217g"><link rel="stylesheet" href="/trilhao-r4q8/trilha/app/telas-entrada.css?v=20261217g"><link rel="stylesheet" href="/trilhao-r4q8/trilha/app/telas-sorteios.css?v=20261217g"><link rel="stylesheet" href="/trilhao-r4q8/trilha/app/telas-lojao.css?v=20261217g"><link rel="stylesheet" href="/trilhao-r4q8/trilha/app/telas-trilha.css?v=20261217g"><link rel="stylesheet" href="/trilhao-r4q8/trilha/app/telas-conta.css?v=20261217g">
+<script src="/trilhao-r4q8/trilha/app/nucleo.js?v=20261217g"></script>
+<script src="/trilhao-r4q8/trilha/app/telas-entrada.js?v=20261217g"></script>
+<script src="/trilhao-r4q8/trilha/app/telas-sorteios.js?v=20261217g"></script>
+<script src="/trilhao-r4q8/trilha/app/telas-lojao.js?v=20261217g"></script>
+<script src="/trilhao-r4q8/trilha/app/telas-trilha.js?v=20261217g"></script>
+<script src="/trilhao-r4q8/trilha/app/telas-conta.js?v=20261217g"></script>
 </body>
 </html>
