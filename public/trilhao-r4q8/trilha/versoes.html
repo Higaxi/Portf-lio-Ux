@@ -276,7 +276,7 @@ svg{flex:none}
 .wn b{display:block;font-size:14px}
 .wn small{font-size:12px;color:var(--mu)}
 
-/* ===== LOJÃO ===== */
+/* ===== LOJA ===== */
 .wal{margin:14px 16px 0;border-radius:24px;padding:16px;color:#fff;background:linear-gradient(140deg,#0B78B8,#07122f);box-shadow:var(--sh2);position:relative;overflow:hidden}
 .wal:after{content:"";position:absolute;right:-40px;top:-50px;width:170px;height:170px;border-radius:50%;background:rgba(255,255,255,.08)}
 .wal small{font-size:12.5px;color:#CFE6F6;font-weight:600}
@@ -797,17 +797,17 @@ const s=(k,w=22,sw=1.9)=>`<svg width="${w}" height="${w}" viewBox="0 0 24 24" fi
 const stat=`<div class="stat"><b>9:41</b><span><svg width="18" height="11" viewBox="0 0 18 11"><rect x="0" y="7" width="3" height="4" rx="1" fill="currentColor"/><rect x="5" y="5" width="3" height="6" rx="1" fill="currentColor"/><rect x="10" y="2.5" width="3" height="8.5" rx="1" fill="currentColor"/><rect x="15" y="0" width="3" height="11" rx="1" fill="currentColor"/></svg><svg width="26" height="12" viewBox="0 0 26 12"><rect x=".5" y=".5" width="22" height="11" rx="3" fill="none" stroke="currentColor" opacity=".4"/><rect x="2" y="2" width="17" height="8" rx="2" fill="currentColor"/></svg></span></div>`;
 const hdHome=`<div class="hd">${stat}<div class="in"><span class="av"><img src="${FACE}" alt=""></span><img class="logo" src="/trilhao-r4q8/trilha/a/brand/horizontal-gold.svg" alt="Trilha de Prêmios"><span class="sp"></span><a class="bal"><img src="${COIN}" alt="">1.000<b>+</b></a><a class="ib">${s('bell')}<i></i></a></div></div>`;
 const hdPg=(t,bal=true)=>`<div class="hd">${stat}<div class="in"><a class="ib" style="margin-left:-8px">${s('back')}</a><span class="ttl">${t}</span><span class="sp"></span>${bal?`<a class="bal"><img src="${COIN}" alt="">1.000<b>+</b></a>`:''}<a class="ib">${s('bell')}<i></i></a></div></div>`;
-const nav=(on,g=1)=>`${g?'<a class="gift">':'<a style="display:none">'}<img src="${I}presente.webp" alt=""><i>1</i></a><nav class="nav"><a class="${on=='home'?'on':''}">${s('home')}Início</a><a class="${on=='loja'?'on':''}">${s('gift')}Lojão</a><a class="mid"><span><img src="${I}trevo-nav.webp" alt=""></span><small>10d 10h</small></a><a>${s('users')}Social</a><a>${s('menu')}Mais</a></nav>`;
+const nav=(on,g=1)=>`${g?'<a class="gift">':'<a style="display:none">'}<img src="${I}presente.webp" alt=""><i>1</i></a><nav class="nav"><a class="${on=='home'?'on':''}">${s('home')}Início</a><a class="${on=='loja'?'on':''}">${s('gift')}Loja</a><a class="mid"><span><img src="${I}trevo-nav.webp" alt=""></span><small>10d 10h</small></a><a>${s('users')}Social</a><a>${s('menu')}Mais</a></nav>`;
 const sh=(t,l)=>`<div class="sh"><h3>${t}</h3>${l?`<a>${l}</a>`:''}</div>`;
 const fmt=n=>n.toLocaleString('pt-BR');
 
 /* ---------------- INÍCIO ---------------- */
-const MIS=[['games/memoria','Vença 1 partida de Memória','0/1 vitória · 1 contra 1','+20 XP',0],['loja/viagem-300','Troque 1 item no Lojão','0/1 troca · a partir de 20 créditos','+25 XP',0],['games/sinuca','Jogue 2 partidas de Sinuca','1/2 partidas · renova em 05h33','+15 XP',50]];
+const MIS=[['games/memoria','Vença 1 partida de Memória','0/1 vitória · 1 contra 1','+20 XP',0],['loja/viagem-300','Troque 1 item na Loja','0/1 troca · a partir de 20 créditos','+25 XP',0],['games/sinuca','Jogue 2 partidas de Sinuca','1/2 partidas · renova em 05h33','+15 XP',50]];
 const GAMES=[['raspadinha','Raspadinha do dia','Prêmios na hora','Volte amanhã'],['chute-a-gol','Chute a Gol','Cada gol vale +4 XP','3 jogadas'],['memoria','Memória','1 contra 1 valendo créditos','Novo'],['sinuca','Sinuca','Bola 8 contra outro jogador','']];
 const PROD=[['fone-bud','BUD AUDIO','Fone Bluetooth Bud 5.4 ANC 34 h',200,80],['cafeteira','ARNO','Cafeteira Elétrica Arno Classic',199,100],['stick','BOCA ROSA','Stick BR22 Amarelado Quente',40,20],['stick','BOCA ROSA','Stick BR10 Oliva Quente',40,20],['talheres','TRAMONTINA','Conjunto de Talheres Tramontina Leme',0,54],['panettone','KOPENHAGEN','Panettone Kopenhagen Chocolate',0,130],['jogo-cama','BUETTNER','Jogo de Cama Solteiro Buettner',0,100],['bola-pet','BRAZUCA PET','Brinquedo Mini Crazy Ball Brazuca',0,40]];
 const pr=([im,br,n,de,por],so)=>`<a class="pr ${so?'so':''}"><div class="im"><img src="${C}loja/${im}.webp" alt="">${so?'<span class="tag" style="background:#fff;color:var(--ink)">Esgotado</span>':''}</div><small class="br">${br}</small><b>${n}</b><div class="p">${de?`<s>${de}</s>`:''}<strong><img src="${COIN}" alt="">${por}</strong></div></a>`;
 
-const R4H=[['trevo','#FFF4DE','3','números','Ver sorteio'],['moeda','#FFEBDD','1.000','créditos','Trocar no Lojão'],['trofeu','#F6EBE0','Bronze','nível','Ver meu nível'],['bola8','var(--b0)','11','jogos','Jogar agora']].map(([k,bg,v,u,a])=>`<a><span class="ic" style="background:${bg}"><img src="${I}${k}.webp" alt=""></span><b>${v}</b><small>${u}</small><em>${a}</em></a>`).join('');
+const R4H=[['trevo','#FFF4DE','3','números','Ver sorteio'],['moeda','#FFEBDD','1.000','créditos','Trocar na Loja'],['trofeu','#F6EBE0','Bronze','nível','Ver meu nível'],['bola8','var(--b0)','11','jogos','Jogar agora']].map(([k,bg,v,u,a])=>`<a><span class="ic" style="background:${bg}"><img src="${I}${k}.webp" alt=""></span><b>${v}</b><small>${u}</small><em>${a}</em></a>`).join('');
 
 const TRAIL=`<section class="trail">
  <div class="art"><img src="/trilhao-r4q8/trilha/a/maps/capa/praia.webp" alt="">
@@ -831,7 +831,7 @@ const PRIZE=`<section class="prize">
 const R4=`<section class="sec">${sh('Minhas recompensas','Ver extrato')}
  <div class="r4">
   <a><span class="ic" style="background:#FFF4DE"><img src="${I}trevo.webp" alt=""></span><b>3 números</b><small>Sorteio do milhão</small><span class="go">Ver sorteio<span>${s('arr',14,2.4)}</span></span></a>
-  <a><span class="ic" style="background:#FFEBDD"><img src="${COIN}" alt=""></span><b>1.000 créditos</b><small>Créditos no Lojão</small><span class="go">Trocar no Lojão<span>${s('arr',14,2.4)}</span></span></a>
+  <a><span class="ic" style="background:#FFEBDD"><img src="${COIN}" alt=""></span><b>1.000 créditos</b><small>Créditos na Loja</small><span class="go">Trocar na Loja<span>${s('arr',14,2.4)}</span></span></a>
   <a><span class="ic" style="background:#F6EBE0"><img src="${I}trofeu.webp" alt=""></span><b>Bronze</b><small>Seu nível</small><span class="go">Ver meu nível<span>${s('arr',14,2.4)}</span></span></a>
   <a><span class="ic" style="background:var(--b0)"><img src="${I}bola8.webp" alt=""></span><b>11 jogos</b><small>Jogos</small><span class="go">Jogar agora<span>${s('arr',14,2.4)}</span></span></a>
  </div>
@@ -850,7 +850,7 @@ const RESTO=`<a class="pk"><img src="${I}presente.webp" alt=""><div><b>É hora d
  <div class="hs">${GAMES.map(([k,n,d,t])=>`<a class="gm"><div class="im"><img src="${C}games/${k}.webp" alt="">${t?`<span class="tag">${t}</span>`:''}</div><div class="tx"><b>${n}</b><small>${d}</small></div></a>`).join('')}</div>
 </section>
 
-<section class="sec">${sh('Dá pra trocar no Lojão','Ver tudo')}
+<section class="sec">${sh('Dá pra trocar na Loja','Ver tudo')}
  <div class="hs">${PROD.map(p=>pr(p)).join('')}</div>
 </section>
 
@@ -900,7 +900,7 @@ const homeC=`${hdHome}
  <h3>Você quer ter mais chances de ganhar?</h3>
  <p class="sub">A cada R$ 20 você leva</p>
  <div class="tri">
-  <div><img src="${COIN}" alt=""><b>2.000</b><small>créditos para Lojão, sorteios e jogos</small></div>
+  <div><img src="${COIN}" alt=""><b>2.000</b><small>créditos para Loja, sorteios e jogos</small></div>
   <div><span class="em">🚙</span><b>+3 números</b><small>no sorteio da Hilux 0 km</small></div>
   <div class="hl"><img src="${I}trevo.webp" alt=""><b>+2 números</b><small>no sorteio de R$ 1 milhão</small></div>
  </div>
@@ -963,8 +963,8 @@ const sorteios=`${hdPg('Sorteios')}
  <p class="nt">Fotos de banco de imagens e nomes fictícios: dados mocados do protótipo.</p>
 </section>`;
 
-/* ---------------- LOJÃO ---------------- */
-const lojao=`${hdPg('Lojão',false)}
+/* ---------------- LOJA ---------------- */
+const lojao=`${hdPg('Loja',false)}
 <section class="wal"><small>Seus créditos</small>
  <div class="v"><img src="${COIN}" alt=""><b>1.000</b><a>extrato</a></div>
  <div class="ac"><a class="c">+ Créditos</a><a>${s('box',16)}Pedidos <i>1</i></a><a>${s('heart',16)}Favoritos</a></div>
@@ -1000,7 +1000,7 @@ const homeE=`${hdHome}
 <section class="wins">
  <small>Seus ganhos em dezembro</small>
  <div class="tot"><b>R$ 40</b><span>de volta<br><em>sua assinatura já se pagou 2×</em></span></div>
- <div class="g4">${[['trevo','3 números','Ver sorteio'],['moeda','1.000 créditos','Trocar no Lojão'],['trofeu','Bronze','Ver meu nível'],['bola8','11 jogos','Jogar agora']].map(([k,v,a])=>`<a><img src="${I}${k}.webp" alt=""><b>${v}</b><em>${a} ${s('chev',12,2.6)}</em></a>`).join('')}</div>
+ <div class="g4">${[['trevo','3 números','Ver sorteio'],['moeda','1.000 créditos','Trocar na Loja'],['trofeu','Bronze','Ver meu nível'],['bola8','11 jogos','Jogar agora']].map(([k,v,a])=>`<a><img src="${I}${k}.webp" alt=""><b>${v}</b><em>${a} ${s('chev',12,2.6)}</em></a>`).join('')}</div>
  <a class="ext">Ver extrato</a>
 </section>
 <section class="up">
@@ -1015,7 +1015,7 @@ ${RESTO.replace(/<a class="pk">[\s\S]*?<\/a>\n/,'').replace(/<a class="card mone
 
 /* ======== 6 versões: os 4 botões em destaque na primeira dobra ======== */
 const B4=[{k:'trevo',v:'3',u:'números',l:'Sorteio do milhão',a:'Ver sorteio',c1:'#f2a91c',c2:'#fff1c7',dk:'#8a5a00'},
- {k:'moeda',v:'1.000',u:'créditos',l:'Para trocar no Lojão',a:'Trocar no Lojão',c1:'#ef6a1a',c2:'#ffe3cf',dk:'#8f3500'},
+ {k:'moeda',v:'1.000',u:'créditos',l:'Para trocar na Loja',a:'Trocar na Loja',c1:'#ef6a1a',c2:'#ffe3cf',dk:'#8f3500'},
  {k:'trofeu',v:'Bronze',u:'nível',l:'Seu nível',a:'Ver meu nível',c1:'#2a52b8',c2:'#dfe7fb',dk:'#1a3580'},
  {k:'bola8',v:'11',u:'jogos',l:'Para jogar hoje',a:'Jogar agora',c1:'#23995a',c2:'#d9f2e3',dk:'#0f6a3a'}];
 const QBAR=(cls='')=>`<a class="qbar ${cls}"><img src="${I}trevo.webp" alt=""><span>Você quer ter mais chances de ganhar?</span><b>Eu quero</b></a>`;
@@ -1073,7 +1073,7 @@ const PTILE=`<a class="t-par"><div class="fd">${PARC.slice(0,4).map(([id],i)=>`<
 const MOS=`<div class="sh" style="margin-top:14px"><h3>Minhas recompensas</h3><a>Ver extrato</a></div>
 <section class="n5">
  <a class="t-num"><img class="bg" src="${I}trevo.webp" alt=""><small>Sorteio do milhão</small><b>3</b><span>números</span><div class="cdm">26/12 · faltam 10d 10h</div><em>Ver sorteio ${arr}</em></a>
- <a class="t-cre"><img class="pp" src="${C}loja/panettone.webp" alt=""><img class="mo" src="${COIN}" alt=""><b>1.000</b><span>créditos</span><em>Trocar no Lojão ${arr}</em></a>
+ <a class="t-cre"><img class="pp" src="${C}loja/panettone.webp" alt=""><img class="mo" src="${COIN}" alt=""><b>1.000</b><span>créditos</span><em>Trocar na Loja ${arr}</em></a>
  ${PSQ()}
  <a class="t-jog"><div class="cv">${['chute-a-gol','sinuca','memoria'].map(g=>`<img src="${C}games/${g}.webp" alt="">`).join('')}</div><div class="tx"><b>11 jogos</b><span>Chute a Gol, Sinuca e mais</span></div><em>Jogar agora ${arr}</em></a>
 </section>`;
@@ -1116,7 +1116,7 @@ const n5c=`${hdHome}
 <section class="m5">
  <a class="w trl"><img class="mp" src="/trilhao-r4q8/trilha/a/maps/capa/praia.webp" alt=""><span class="me" style="left:62%;top:14px;width:38px;height:38px"><img src="${FACE}" alt=""></span><div class="ov"><small>Trilha · Praia do Rio · Parada 0 de 30</small><b>Próximo baú: Regata Marinho</b><div class="prog"><i style="width:3%"></i></div><em>faltam 100 XP · Pegar recompensa ${arr}</em></div></a>
  <a class="num2"><img src="${I}trevo.webp" alt=""><b>3</b><span>números · milhão</span><em>Ver sorteio ${arr}</em></a>
- <a class="cre2"><img src="${COIN}" alt=""><b>1.000</b><span>créditos</span><em>Trocar no Lojão ${arr}</em></a>
+ <a class="cre2"><img src="${COIN}" alt=""><b>1.000</b><span>créditos</span><em>Trocar na Loja ${arr}</em></a>
  <a class="par2">${fdr()}<div><b>6 sorteios</b><span>parceiros</span><em>Concorrer ${arr}</em></div></a>
  <a class="jog2">${JOG3}<b>11 jogos</b><em>Jogar agora ${arr}</em></a>
 </section>
@@ -1127,7 +1127,7 @@ const n5d=`${hdHome}
 <div class="sh" style="margin-top:14px"><h3>Minhas recompensas</h3><a>Ver extrato</a></div>
 <section class="m5">
  <a class="w mil2"><img class="bg" src="${I}trevo.webp" alt=""><small>Sorteio do milhão · 26/12 às 20h</small><div class="r"><b>3</b><span>números<br><i>faltam 10d 10h</i></span></div><p>Você quer ter mais chances de ganhar?</p><div class="bb"><span class="eu">Eu quero</span><span class="vs">Ver sorteio</span></div></a>
- <a class="cre2"><img src="${COIN}" alt=""><b>1.000</b><span>créditos</span><em>Trocar no Lojão ${arr}</em></a>
+ <a class="cre2"><img src="${COIN}" alt=""><b>1.000</b><span>créditos</span><em>Trocar na Loja ${arr}</em></a>
  <a class="jog2">${JOG3}<b>11 jogos</b><em>Jogar agora ${arr}</em></a>
  <a class="w parw">${fdr()}<div class="tx"><b>6 sorteios dos parceiros</b><span>Virada de Sonhos hoje, 20h</span></div><em>Concorrer ${arr}</em></a>
 </section>
@@ -1139,7 +1139,7 @@ const n5e=`${hdHome}
 <section class="dk5"><div class="sh" style="padding:0"><h3>Minhas recompensas</h3><a>Ver extrato</a></div>
  <div class="n5" style="padding:0;margin-top:10px">
   <a class="t-num"><img class="bg" src="${I}trevo.webp" alt=""><small>Sorteio do milhão</small><b>3</b><span>números</span><div class="cdm">26/12 · faltam 10d 10h</div><em>Ver sorteio ${arr}</em></a>
-  <a class="t-cre g"><img class="pp" src="${C}loja/panettone.webp" alt=""><img class="mo" src="${COIN}" alt=""><b>1.000</b><span>créditos</span><em>Trocar no Lojão ${arr}</em></a>
+  <a class="t-cre g"><img class="pp" src="${C}loja/panettone.webp" alt=""><img class="mo" src="${COIN}" alt=""><b>1.000</b><span>créditos</span><em>Trocar na Loja ${arr}</em></a>
   ${PSQ()}
   <a class="t-jog">${JOG3}<div class="tx"><b>11 jogos</b><span>Chute a Gol, Sinuca e mais</span></div><em>Jogar agora ${arr}</em></a>
  </div>
@@ -1156,7 +1156,7 @@ const n5f=`${hdHome}
  <div class="hh" style="margin-top:12px"><h3 style="font-size:22px">Minhas recompensas</h3><a>Ver extrato</a></div>
  <div class="m5 gl5">
   <a class="num2"><img src="${I}trevo.webp" alt=""><b>3</b><span>números · milhão</span><em>Ver sorteio ${arr}</em></a>
-  <a class="cre2"><img src="${COIN}" alt=""><b>1.000</b><span>créditos</span><em>Trocar no Lojão ${arr}</em></a>
+  <a class="cre2"><img src="${COIN}" alt=""><b>1.000</b><span>créditos</span><em>Trocar na Loja ${arr}</em></a>
   ${PMQ("w h")}
   <a class="w jogw">${JOG3}<div class="tx"><b>11 jogos</b><span>Chute a Gol, Sinuca e mais</span></div><em>Jogar agora ${arr}</em></a>
  </div></div></section>
@@ -1180,9 +1180,9 @@ const S_PAR=`<a><div class="art"><div class="par3">${bimg('sonhos-buq')}</div><s
  <p>Use seus créditos · <b>250 por número</b></p>
  <span class="bt o">Concorrer ${arr}</span></div></a>`;
 const S_LOJ=`<a><div class="art"><div class="prods">${['fone-bud','panettone','cafeteira'].map(k=>`<img src="${C}loja/${k}.webp" alt="">`).join('')}</div><span class="bg7">1.000<small>créditos</small></span></div>
- <div class="bd"><span class="tg">Seus créditos</span><h4>Troque no Lojão<span>Fone, panettone, cafeteira e mais</span></h4>
+ <div class="bd"><span class="tg">Seus créditos</span><h4>Troque na Loja<span>Fone, panettone, cafeteira e mais</span></h4>
  <p>Itens a partir de <b>20 créditos</b></p>
- <span class="bt">Trocar no Lojão ${arr}</span></div></a>`;
+ <span class="bt">Trocar na Loja ${arr}</span></div></a>`;
 const S_NUM=`<a><div class="art"><img src="/trilhao-r4q8/trilha/a/arte/capas/sorte.webp" alt="" style="object-position:50% 50%"><span class="pin">Sorteio do milhão · 26/12</span><span class="bg7">3<small>números</small></span></div>
  <div class="bd"><span class="tg">R$ 1 milhão em barras de ouro</span><h4>Você quer ter mais chances de ganhar?</h4>
  <p>Faltam <b>10 dias e 10 horas</b> · Loteria Federal</p>
@@ -1196,7 +1196,7 @@ const dots=n=>`<div class="dt7">${Array.from({length:n},(_,i)=>`<i class="${i?''
 const R7=`<div class="sh" style="margin-top:14px"><h3>Minhas recompensas</h3><a>Ver extrato</a></div>
 <div class="c7s">
  <a style="--c1:#f2a91c;--c2:#fff1c7"><span class="ic"><img src="${I}trevo.webp" alt=""></span><b>3</b><small>números · milhão</small><em>Ver sorteio</em></a>
- <a style="--c1:#ef6a1a;--c2:#ffe3cf"><span class="ic"><img src="${COIN}" alt=""></span><b>1.000</b><small>créditos</small><em>Trocar no Lojão</em></a>
+ <a style="--c1:#ef6a1a;--c2:#ffe3cf"><span class="ic"><img src="${COIN}" alt=""></span><b>1.000</b><small>créditos</small><em>Trocar na Loja</em></a>
  ${PSQ("pc")}
  <a style="--c1:#23995a;--c2:#d9f2e3"><span class="ic"><img src="${I}bola8.webp" alt=""></span><b>11</b><small>jogos</small><em>Jogar agora</em></a>
 </div>`;
@@ -1218,7 +1218,7 @@ ${PARC7}
 ${RESTO}`;
 const NOVAS=[
  ['7A · Carrossel grande',n7a,['Um carrossel grande abre a Home, com arte de ponta a ponta: o milhão com o “Eu quero”, a trilha e o sorteio de hoje dos parceiros. Os cards vizinhos aparecem nas bordas e o carrossel passa sozinho.','Os 4 botões vêm logo embaixo, num segundo carrossel que já aparece no fim da tela: dá pra ver que tem mais coisa abaixo.']],
- ['7B · Recompensas em carrossel',n7b,['Os 4 botões viram os slides do carrossel grande: números (com “Eu quero”), créditos no Lojão, sorteios dos parceiros (no lugar do Bronze) e jogos.','Logo abaixo, a trilha começa a aparecer no fim da tela, puxando a rolagem; depois o carrossel dos parceiros.']],
+ ['7B · Recompensas em carrossel',n7b,['Os 4 botões viram os slides do carrossel grande: números (com “Eu quero”), créditos na Loja, sorteios dos parceiros (no lugar do Bronze) e jogos.','Logo abaixo, a trilha começa a aparecer no fim da tela, puxando a rolagem; depois o carrossel dos parceiros.']],
  ['1 · Palco com vídeo',n1,['Um bloco só para os botões com vídeo de fundo: o mapa da trilha em movimento, um brilho passando e moedas subindo (aqui é animação; no app entra o vídeo).','Os 4 botões em vidro, grandes, com valor e ação; o “Eu quero” logo abaixo, tudo na primeira dobra.']],
  ['2 · Cartas colecionáveis',n2,['Cada botão vira uma carta com brilho holográfico, na cor do formato 1B da tecla L (ouro, laranja, azul, verde).','Ícone grande, valor enorme e a ação como rodapé da carta: dá vontade de tocar.']],
  ['3 · Controle de videogame',n3,['Os 4 botões em cruz em volta do seu personagem, com o anel de XP da trilha no centro.','Fundo azul com anéis girando: tem cara de jogo, não de app de banco.']],
@@ -1243,13 +1243,13 @@ const HOMES=[
 const story=`<div class="stv"><div class="bars"><i></i><i></i></div><div class="who"><img src="${COIN}" alt="">R$ de volta<span>×</span></div>
  <div class="hero"><img src="${COIN}" alt=""></div>
  <small>Seu dinheiro de volta</small><h4>Você já recebeu R$ 40 de volta em dezembro</h4>
- <p>Sua assinatura já se pagou 2× este mês. Os créditos estão esperando no Lojão.</p>
+ <p>Sua assinatura já se pagou 2× este mês. Os créditos estão esperando na Loja.</p>
  <a class="bt">Trocar meus créditos ${arr}</a></div>`;
 const chances=`${hdPg('Mais chances')}
 <section class="rc"><small>Recarga Trilha · vale para tudo no app</small>
  <div class="ics"><img src="${COIN}" alt=""><img src="${I}trevo.webp" alt=""><img src="${I}presente.webp" alt=""></div>
  <p>A cada R$ 20 você leva</p><h4>2.000 créditos</h4>
- <div class="g3"><div><img src="${COIN}" alt=""><b>2.000</b><span>para Lojão,<br>sorteios e jogos</span></div><div><span style="font-size:26px;line-height:30px">🚙</span><b>+3 números</b><span>no sorteio da<br>Hilux 0 km</span></div><div><img src="${I}trevo.webp" alt=""><b>+2 números</b><span>no sorteio de<br>R$ 1 milhão</span></div></div>
+ <div class="g3"><div><img src="${COIN}" alt=""><b>2.000</b><span>para Loja,<br>sorteios e jogos</span></div><div><span style="font-size:26px;line-height:30px">🚙</span><b>+3 números</b><span>no sorteio da<br>Hilux 0 km</span></div><div><img src="${I}trevo.webp" alt=""><b>+2 números</b><span>no sorteio de<br>R$ 1 milhão</span></div></div>
 </section>
 <div class="qt"><div class="st"><a>−</a><b>1</b><a>+</a></div><a class="btn">Eu quero · R$ 20</a></div>
 <div class="live" style="margin:10px 16px 0;color:var(--ink2)"><i></i>João, de Campinas, pegou 1 pacote · 2.341 hoje</div>
@@ -1259,8 +1259,8 @@ const OUT=[
  ['Trilha',trilha,'',['O mapa ocupa a tela; placar, mundos e check-in flutuam por cima.','A gaveta de baixo mostra o próximo baú, a missão e o atalho “pacote extra dá +60 XP”.']],
  ['Sorteios',sorteios,'',['O milhão no topo com “Quero Ganhar!” e “Meus Números”.','Os 6 sorteios dos parceiros com os banners oficiais, do mais próximo ao mais distante, cada um com contagem e o preço em créditos no botão.','O que sorteia hoje ganha o selo “Sorteio hoje”.']],
  ['Mais chances',chances,'',['A compra em uma tela: o que cada R$ 20 dá (2.000 créditos, +3 números da Hilux, +2 do milhão), a quantidade e o “Eu quero · R$ 20”.','Prova social colada no botão e, logo abaixo, os sorteios dos parceiros pagos com os créditos.']],
- ['Story aberto',story,'',['Os stories abrem em tela cheia, como no Instagram, e cada um termina num botão de compra ou de troca de créditos.','Aqui, o “R$ 40 de volta” leva direto ao Lojão.']],
- ['Lojão',lojao,'loja',['O saldo vira uma carteira com “+ Créditos” em destaque.','Vitrines por marca em cartões brancos; o preço em créditos é o que mais aparece.']],
+ ['Story aberto',story,'',['Os stories abrem em tela cheia, como no Instagram, e cada um termina num botão de compra ou de troca de créditos.','Aqui, o “R$ 40 de volta” leva direto à Loja.']],
+ ['Loja',lojao,'loja',['O saldo vira uma carteira com “+ Créditos” em destaque.','Vitrines por marca em cartões brancos; o preço em créditos é o que mais aparece.']],
 ];
 const shot=(t,h,on,b,tr)=>`<div class="shot"><h2>${t}</h2><div class="ph ${tr?'fx':''}">${tr?h+nav('',0):`<div class="sc">${h}</div>${nav(on)}`}</div><ul>${b.map(x=>`<li>${x}</li>`).join('')}</ul></div>`;
 document.addEventListener('click',e=>{const a=e.target.closest('.modo a');if(!a)return;document.body.classList.toggle('full',a.dataset.m==='full');document.querySelectorAll('.modo a').forEach(x=>x.classList.toggle('on',x===a))});
