@@ -84,13 +84,13 @@
   /* =====================================================================
      MISSÕES e QUIZZES
      ===================================================================== */
-  const FIG = ["Luciano Huck", "Ana Maria", "Angélica", "Thiaguinho", "Bianca", "Giovanna", "Seu Jorge", "Dona Cida", "Correria", "Fitness", "Esotérica", "Churrasqueiro", "Vovó", "Torcedor", "Viajante", "Cozinheira"];
-  const figNome = (n) => (n === 48 ? "Luciano Huck" : n === 23 ? "Correria" : n === 42 ? "Esotérica" : FIG[(n - 1) % 16]);
+  const FIG = ["Silvio Santos", "Ratinho", "Celso Portiolli", "Patricia Abravanel", "Danilo Gentili", "Roda a Roda", "Seu Jorge", "Dona Cida", "Correria", "Fitness", "Esotérica", "Churrasqueiro", "Vovó", "Torcedor", "Viajante", "Cozinheira"];
+  const figNome = (n) => (n === 48 ? "Silvio Santos" : n === 23 ? "Correria" : n === 42 ? "Esotérica" : FIG[(n - 1) % 16]);
   const QUIZ = {
     "quiz-trilha": { titulo: "Responda o quiz sobre a Trilha", sub: "Teste seus conhecimentos e veja se sabe aproveitar todos os benefícios", emo: "🎙️", ic: "microfone", fig: 48, perguntas: [
       { q: "No plano padrão com 20 créditos, quais benefícios você ganha além de concorrer ao milhão?", o: ["Concorrer a viagens, créditos na Loja, cupons e figurinhas", "Uma aula de yoga", "Show exclusivo com camarote", "Visita à fazenda do artista"], c: 0 },
-      { q: "Além dos benefícios do plano padrão, quais são os do plano da celebridade?", o: ["Acesso ao Globoplay", "20 créditos na Loja", "Um livro de receitas", "Experiência e conteúdos exclusivos"], c: 3 },
-      { q: "Quais os benefícios da Trilha de Prêmios + Globoplay?", o: ["20 créditos em bônus de celular", "Acesso ao Globoplay com 4 telas", "Um livro de receitas", "Visita à fazenda do artista"], c: 1 } ] },
+      { q: "Além dos benefícios do plano padrão, quais são os do plano do SBT?", o: ["Acesso ao +SBT", "20 créditos na Loja", "Um livro de receitas", "Experiência e conteúdos exclusivos"], c: 3 },
+      { q: "Quais os benefícios da Trilha de Prêmios + +SBT?", o: ["20 créditos em bônus de celular", "Acesso ao +SBT com 4 telas", "Um livro de receitas", "Visita à fazenda do artista"], c: 1 } ] },
     "quiz-indique": { titulo: "Responda o quiz sobre o Indique e Ganhe", sub: "Saiba como ganhar créditos indicando amigos", emo: "🏃", ic: "cofrinho", fig: 9, perguntas: [
       { q: "Quantos créditos você ganha por indicação concluída?", o: ["5", "10", "20", "50"], c: 1 },
       { q: "Quando a indicação conta?", o: ["Quando o amigo abre o link", "Quando o amigo se cadastra e assina", "Na hora do convite", "Nunca"], c: 1 } ] },

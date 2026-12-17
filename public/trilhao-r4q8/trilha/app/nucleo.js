@@ -162,7 +162,7 @@
     if (/Ficou com dúvida/.test(tx)) return X.vai("ajuda"), true;
     if (/Cupom do mês|Escolha 1 de 4|Cinépolis|Avon|Stanley|Cinemark/.test(tx)) return X.vai("cupons"), true;
     if (/Livro do mês|O Poder do Hábito/.test(tx)) return X.vai("beneficios"), true;
-    if (/Fluency/.test(tx)) return X.vai("parceiro"), true;
+    if (/Fluency|Portiolli/.test(tx)) return X.vai("parceiro"), true;
     if (/Suas missões|Missão|Marque 3 gols|Vença 1|Troque 1 item|Jogue 2|Baú da semana|missões/.test(tx)) return X.vai("missoes"), true;
     const jogo = (T.GAMES || []).find(([, n]) => tx.startsWith(n) || tx.includes(n + " "));
     if (jogo) return X.vai("jogo/" + jogo[0]), true;

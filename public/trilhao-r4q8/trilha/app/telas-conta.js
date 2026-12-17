@@ -99,7 +99,7 @@
       { ic: "trofeu", t: "0/23", s: "medalhas", r: "conquistas" },
       { ic: "📒", t: "0/48", s: "figurinhas", r: "album" },
     ], "ct-colecao"))
-    + X.sec("", X.lista([{ ic: AI + "cofrinho.webp", t: "Meus dados e assinatura", s: "Trilha + Fluency · Pix", r: "conta" }])),
+    + X.sec("", X.lista([{ ic: AI + "cofrinho.webp", t: "Meus dados e assinatura", s: "Trilha + Celso Portiolli · Pix", r: "conta" }])),
   ));
   X.titulo("perfil", "Meu perfil");
   X.acoes.ct_elo = (b) => {
@@ -111,22 +111,22 @@
   /* ================= CONTA ================= */
   const PACOTES = [
     ["lojao", "Loja", "Loja", "20 créditos para trocar por produtos e serviços na Loja", AI + "sacola.webp"],
-    ["globoplay", "Streaming", "Trilha com Globoplay", "assinatura Globoplay padrão com anúncios", AI + "tv.webp"],
-    ["bianca-andrade", "Celebridade", "Experiências com a Bianca Andrade", "conteúdos exclusivos da Boca Rosa", AI + "batom.webp"],
-    ["giovanna-antonelli", "Celebridade", "Experiências com a Giovanna Antonelli", "conteúdos exclusivos da Gio", AI + "brilho.webp"],
-    ["ana-maria", "Celebridade", "Experiências com a Ana Maria", "receitas e conteúdos exclusivos", AI + "panela.webp"],
-    ["angelica", "Celebridade", "Experiências com a Angélica", "conteúdos exclusivos da Angélica", "estrela"],
-    ["thiaguinho", "Celebridade", "Experiências com o Thiaguinho", "shows e bastidores exclusivos", AI + "microfone.webp"],
+    ["globoplay", "Streaming", "Trilha com +SBT", "streaming +SBT com novelas, programas e ao vivo", AI + "tv.webp"],
+    ["bianca-andrade", "SBT", "Participe do Programa do Ratinho", "lugar na plateia e bastidores do programa", AI + "batom.webp"],
+    ["giovanna-antonelli", "SBT", "Bastidores do Domingo Legal", "um domingo no estúdio com o Celso Portiolli", AI + "brilho.webp"],
+    ["ana-maria", "SBT", "Plateia do Programa Silvio Santos", "um programa ao vivo com a Patricia Abravanel", AI + "panela.webp"],
+    ["angelica", "SBT", "Jogue no Roda a Roda Jequiti", "concorra a uma vaga para rodar a roda", "estrela"],
+    ["thiaguinho", "SBT", "Visita aos estúdios do SBT", "tour pelos cenários das novelas e programas", AI + "microfone.webp"],
   ];
   const endTxt = () => (S.end ? `${S.end.rua}, ${S.end.num || "s/n"}${S.end.comp ? " · " + S.end.comp : ""} · ${S.end.bairro} · ${S.end.cidade}/${S.end.uf}` : "");
 
   const contaHub = () => X.pg("Meus dados",
     X.topo({
-      k: "Assinatura ativa", t: "Trilha + Fluency", sub: "R$ 20/mês · pagamento por Pix",
+      k: "Assinatura ativa", t: "Trilha + Celso Portiolli", sub: "R$ 20/mês · pagamento por Pix",
       dados: [["26/12", "próxima cobrança"], ["Pix", "forma de pagamento"], ["R$ 20", "por mês"]],
     })
     + X.sec("Pagamento", X.lista([
-      { ic: AI + "cofrinho.webp", t: "Gerenciar assinatura", s: "Trilha + Fluency · R$ 20/mês", r: "!ct_assin" },
+      { ic: AI + "cofrinho.webp", t: "Gerenciar assinatura", s: "Trilha + Celso Portiolli · R$ 20/mês", r: "!ct_assin" },
       { ic: "💠", t: "Alterar forma de pagamento", s: "Pix · próxima cobrança em 26/12/2026", r: "!ct_pagto" },
       { ic: "🧾", t: "Histórico", s: "Pagamentos dos últimos 3 meses", r: "conta/historico" },
     ]))
@@ -145,8 +145,8 @@
     ])),
   );
   X.acoes.ct_assin = () => sheet("Gerenciar assinatura",
-    `<div class="ct-plano"><small class="x-k">Fluency</small><b>Trilha + Fluency</b><span>R$ 20/mês</span></div>
-    <ul class="ct-check">${["30 dias para aprender inglês com o Luciano Huck (Fluency)", "1 número da sorte para concorrer a R$ 1 milhão", "1 número da sorte para concorrer a viagens toda semana", "Desconto de até 50% em grandes marcas (1 cupom)", "2 figuras colecionáveis para o álbum", "Livro e audiolivro do mês (Ubook Go)"].map((b) => `<li>${b}</li>`).join("")}</ul>
+    `<div class="ct-plano"><small class="x-k">SBT</small><b>Trilha + Celso Portiolli</b><span>R$ 20/mês</span></div>
+    <ul class="ct-check">${["30 dias de aulas de comunicação com o Celso Portiolli", "1 número da sorte para concorrer a R$ 1 milhão", "1 número da sorte para concorrer a viagens toda semana", "Desconto de até 50% em grandes marcas (1 cupom)", "2 figuras colecionáveis para o álbum", "Livro e audiolivro do mês (Ubook Go)"].map((b) => `<li>${b}</li>`).join("")}</ul>
     <a class="ct-novos" data-ir="beneficios"><span>Quer conhecer novos benefícios?</span><b>Eu quero!</b></a>
     <a class="ct-perigo" data-acao="demo" data-msg="Demonstração: no app real, o cancelamento pede confirmação e mostra o que você perde.">Cancelar minha assinatura</a>`);
   X.acoes.ct_pagto = () => sheet("Alterar pagamento",
@@ -221,7 +221,7 @@
   const contaHistorico = () => X.pg("Histórico",
     X.topo({ k: "Assinatura ativa", t: "Histórico de pagamento", sub: "Próxima cobrança: 26/12/2026" })
     + X.sec("Movimentações", `<p class="ct-sub">Últimos 3 meses</p>` + X.lista([
-      { ic: "💠", t: "Assinatura Trilha + Fluency", s: "novembro de 2026 · Pagamento via Pix · 26/11/2026", d: "R$ 20,00" },
+      { ic: "💠", t: "Assinatura Trilha + Celso Portiolli", s: "novembro de 2026 · Pagamento via Pix · 26/11/2026", d: "R$ 20,00" },
     ]) + `<div class="ct-status"><em class="x-tag ok">✓ Pagamento realizado</em></div>`)
     + `<div class="ct-acoes">${X.btn2("Extrato completo", "extrato")}</div>`,
   );
@@ -305,12 +305,12 @@
   const MAN = [
     ["assinatura", "Assinatura", AI + "cofrinho.webp", [
       ["O que é", "A Trilha de Prêmios é uma assinatura mensal de R$ 20 que entrega um pacote de benefícios todo mês."],
-      ["O que vem no plano Trilha + Fluency", "1 número da sorte para concorrer a R$ 1 milhão · 1 número da sorte para concorrer a viagens toda semana · desconto de até 50% em grandes marcas (1 cupom) · 2 figuras colecionáveis para o álbum · livro e audiolivro do mês (Ubook Go) · 30 dias de inglês com a Fluency."],
+      ["O que vem no plano Trilha + Celso Portiolli", "1 número da sorte para concorrer a R$ 1 milhão · 1 número da sorte para concorrer a viagens toda semana · desconto de até 50% em grandes marcas (1 cupom) · 2 figuras colecionáveis para o álbum · livro e audiolivro do mês (Ubook Go) · 30 dias de aulas com o Celso Portiolli."],
       ["Pagamento por Pix", "A cada cobrança enviamos um código Pix novo, com validade de 24 horas. Se ele vencer, você fica sem as chances daquele mês."],
     ], ["Meus dados e assinatura", "conta"]],
     ["pacotes", "Pacotes", "presente", [
       ["Pacotes de boas notícias", "Pacotes chegam com a mensalidade, os pacotes extras e as missões. A cada pacote, novas boas notícias: números, créditos, cupons e figurinhas."],
-      ["Pacotes extras", "Cada pacote extra custa 2.000 créditos e soma chances, figuras e benefícios: Loja, Globoplay e experiências com celebridades."],
+      ["Pacotes extras", "Cada pacote extra custa 2.000 créditos e soma chances, figuras e benefícios: Loja, +SBT e experiências nos programas do SBT."],
       ["Vale Trilha", "Tem um Vale Trilha? Digite o código em Sua conta e aproveite todos os benefícios."],
     ], ["Meus pacotes", "conta/pacotes"]],
     ["trilha", "Trilha e XP", "estrela", [

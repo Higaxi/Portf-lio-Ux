@@ -11,7 +11,7 @@
   --b9:#0c1f4a;--b8:#13306a;--b7:#1b42ad;--b5:#0B78B8;--b4:#2a5bd7;--b2:#BFE0F5;--b1:#DBEEFA;--b0:#F0F7FC;
   --bg:#F3F7FA;--sf:#FFFFFF;--ink:#0B2238;--ink2:#334B61;--mu:#6A7F92;--ln:#E2EAF1;
   --cta:#FF6400;--cta2:#E85A00;--gold:#E2A23B;--gold0:#FFF4DE;--ok:#139A5B;--ok0:#E3F6EC;--red:#E5313B;
-  --arco:linear-gradient(90deg,#db322d,#ff6400,#f5eb20,#00a21b,#006eff,#9b00ff);
+  --arco:linear-gradient(90deg,#F7B733,#EE5B00);
   --sh1:0 1px 2px rgba(11,34,56,.05),0 6px 18px -10px rgba(11,34,56,.16);
   --sh2:0 2px 4px rgba(11,34,56,.05),0 18px 36px -18px rgba(11,34,56,.32);
 }
@@ -663,7 +663,7 @@ svg{flex:none}
 .sto{display:flex;gap:12px;overflow-x:auto;scrollbar-width:none;padding:14px 16px 2px}
 .sto::-webkit-scrollbar{display:none}
 .sto a{flex:none;width:66px;display:flex;flex-direction:column;align-items:center;gap:5px}
-.sto .rg{padding:3px;border-radius:50%;background:conic-gradient(#f26a12,#f7b733,#8a5cf6,#2f6fd6,#f26a12)}
+.sto .rg{padding:3px;border-radius:50%;background:linear-gradient(160deg,#F7B733,#EE5B00)}
 .sto .rg span{display:block;padding:2px;border-radius:50%;background:var(--bg)}
 .sto img{width:56px;height:56px;border-radius:50%;object-fit:cover;background:#fff;display:block}
 .sto img.ct{object-fit:contain;padding:9px;background:linear-gradient(160deg,#13306a,#07122f)}
@@ -857,7 +857,7 @@ const RESTO=`<a class="pk"><img src="${I}presente.webp" alt=""><div><b>É hora d
  <div class="hs">
   <a class="bn"><div class="t"><img src="${I}cupom.webp" alt=""><span class="tag t-ok">Economize até R$ 40</span></div><small class="k">Cupom do mês</small><b>Até 70% off em marcas parceiras</b><small class="d">Escolha 1 de 4 marcas</small><div class="chips"><span>Cinépolis</span><span>Avon</span><span>Stanley</span><span>Cinemark</span></div></a>
   <a class="bn"><div class="t"><img src="${I}capelo.webp" alt=""><span class="tag t-ok">Vale R$ 45 na livraria</span></div><small class="k">Livro do mês</small><b>O Poder do Hábito</b><small class="d">E-book e audiolivro liberados</small></a>
-  <a class="bn"><div class="t"><img src="${I}estrela.webp" alt=""><span class="tag t-ok">Economize R$ 49</span></div><small class="k">Parceiro</small><b>Inglês com a Fluency</b><small class="d">30 dias de curso no pacote extra</small></a>
+  <a class="bn"><div class="t"><img src="${I}estrela.webp" alt=""><span class="tag t-ok">Economize R$ 49</span></div><small class="k">Parceiro</small><b>Aulas com o Celso Portiolli</b><small class="d">30 dias de aulas no pacote extra</small></a>
  </div>
  <p class="nt">Economia estimada com preços de referência. Sorteio do milhão: sábado, 26 de dezembro, 20h.</p>
 </section>
@@ -971,7 +971,7 @@ const lojao=`${hdPg('Loja',false)}
 <div class="srch">${s('search',20)}Buscar produto, marca ou tipo</div>
 <div class="cats"><span class="on">Todos os tipos</span><span>Revendedor</span><span>Cama e banho</span><span>Casa e cozinha</span><span>Eletrônicos</span><span>Eletrodomésticos</span><span>Beleza</span><span>Alimentos</span><span>Pet</span><span>Viagens</span><span>Livros</span></div>
 <section class="sec">${sh('Pedidos recentes','Ver todos')}
- <div class="card od"><img src="${I}estrela.webp" alt=""><div><b>Acesso exclusivo a Fluency</b><small>26/11/2026 · 20 créditos</small></div><span class="tag t-ok">Confirmado</span></div>
+ <div class="card od"><img src="${I}estrela.webp" alt=""><div><b>Aulas com o Celso Portiolli</b><small>26/11/2026 · 20 créditos</small></div><span class="tag t-ok">Confirmado</span></div>
 </section>
 <section class="sec shelf">${sh('Black Friday Trilha','Ver tudo')}
  <div class="hs">${pr(['toalhas','BUETTNER','Kit 2 Toalhas Sociais Buettner Platine',50,20],1)}${pr(['bule','TRAMONTINA','Bule Térmico Tramontina Exata Preto',75,20],1)}${pr(['frigideira','TRAMONTINA','Frigideira Tramontina Turim 24 cm',70,20],1)}${pr(PROD[0])}${pr(PROD[1])}</div>
@@ -1342,12 +1342,12 @@ window.TRI={I,C,FACE,BAU,COIN,ic,s,stat,hdHome,hdPg,nav,sh,fmt,MIS,GAMES,PROD,pr
 addEventListener('DOMContentLoaded',()=>(window.TRI_INICIO||render)());
 }
 </script>
-<link rel="stylesheet" href="/trilhao-r4q8/trilha/app/app.css?v=20261217u"><link rel="stylesheet" href="/trilhao-r4q8/trilha/app/telas-entrada.css?v=20261217u"><link rel="stylesheet" href="/trilhao-r4q8/trilha/app/telas-sorteios.css?v=20261217u"><link rel="stylesheet" href="/trilhao-r4q8/trilha/app/telas-lojao.css?v=20261217u"><link rel="stylesheet" href="/trilhao-r4q8/trilha/app/telas-trilha.css?v=20261217u"><link rel="stylesheet" href="/trilhao-r4q8/trilha/app/telas-conta.css?v=20261217u">
-<script src="/trilhao-r4q8/trilha/app/nucleo.js?v=20261217u"></script>
-<script src="/trilhao-r4q8/trilha/app/telas-entrada.js?v=20261217u"></script>
-<script src="/trilhao-r4q8/trilha/app/telas-sorteios.js?v=20261217u"></script>
-<script src="/trilhao-r4q8/trilha/app/telas-lojao.js?v=20261217u"></script>
-<script src="/trilhao-r4q8/trilha/app/telas-trilha.js?v=20261217u"></script>
-<script src="/trilhao-r4q8/trilha/app/telas-conta.js?v=20261217u"></script>
+<link rel="stylesheet" href="/trilhao-r4q8/trilha/app/app.css?v=20261217v"><link rel="stylesheet" href="/trilhao-r4q8/trilha/app/telas-entrada.css?v=20261217v"><link rel="stylesheet" href="/trilhao-r4q8/trilha/app/telas-sorteios.css?v=20261217v"><link rel="stylesheet" href="/trilhao-r4q8/trilha/app/telas-lojao.css?v=20261217v"><link rel="stylesheet" href="/trilhao-r4q8/trilha/app/telas-trilha.css?v=20261217v"><link rel="stylesheet" href="/trilhao-r4q8/trilha/app/telas-conta.css?v=20261217v">
+<script src="/trilhao-r4q8/trilha/app/nucleo.js?v=20261217v"></script>
+<script src="/trilhao-r4q8/trilha/app/telas-entrada.js?v=20261217v"></script>
+<script src="/trilhao-r4q8/trilha/app/telas-sorteios.js?v=20261217v"></script>
+<script src="/trilhao-r4q8/trilha/app/telas-lojao.js?v=20261217v"></script>
+<script src="/trilhao-r4q8/trilha/app/telas-trilha.js?v=20261217v"></script>
+<script src="/trilhao-r4q8/trilha/app/telas-conta.js?v=20261217v"></script>
 </body>
 </html>

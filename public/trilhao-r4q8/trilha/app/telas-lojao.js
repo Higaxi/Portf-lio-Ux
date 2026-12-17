@@ -1,4 +1,4 @@
-/* telas-lojao: produto, troca (resgate), pedidos, extrato, favoritos, cupons, mais benefícios e Trilha + Fluency.
+/* telas-lojao: produto, troca (resgate), pedidos, extrato, favoritos, cupons, mais benefícios e Trilha + Celso Portiolli.
    Mesmas informações da Loja do app antigo (/trilhao-r4q8/app/lojao/...); visual da Trilha.
    O estado (pedidos feitos, favoritos, cupom resgatado, pacote escolhido) vale só para esta sessão do protótipo. */
 (() => {
@@ -33,7 +33,7 @@
 
   /* ---------- estado da sessão ---------- */
   const S = (X.D.lojao = X.D.lojao || { favs: [], pedidos: [], cupom: null, pacote: null });
-  const FLUENCY = { id: "76751607", nome: "Acesso exclusivo a Fluency", cr: 20, data: "26/11/2026", r: "parceiro", img: "estrela" };
+  const FLUENCY = { id: "76751607", nome: "Aulas com o Celso Portiolli", cr: 20, data: "26/11/2026", r: "parceiro", img: "estrela" };
   const gasto = () => S.pedidos.reduce((t, x) => t + x.cr, 0);
   const saldo = () => X.D.creditos - gasto();
   const ehFav = (id) => S.favs.includes(id);
@@ -136,7 +136,7 @@
     return X.pg("Meus pedidos", `
       ${X.topo({ k: "Loja", t: "Meus pedidos", sub: "Tudo o que você trocou com seus créditos.", dados: [[todos.length, todos.length > 1 ? "pedidos" : "pedido"], [fmt(gasto() + FLUENCY.cr), "créditos usados"]] })}
       ${X.sec("Pedidos", X.lista(todos.map((o) => ({ ic: o.img, t: esc(o.nome), s: `Pedido feito em ${o.data} · ${o.cr} créditos<br>Pedido # ${o.id}`, tag: "Confirmado", tagc: "ok", r: o.r }))))}
-      ${X.nota("O acesso à Fluency também fica em Trilha + Fluency: toque no pedido para abrir.")}
+      ${X.nota("As aulas também ficam em Trilha + Celso Portiolli: toque no pedido para abrir.")}
       <div class="lj-cta">${X.btn2("Continuar na Loja", "lojao")}</div>`);
   }, { on: "loja" });
   X.titulo("pedidos", "Meus pedidos");
@@ -232,12 +232,12 @@
   /* ---------- mais benefícios ---------- */
   const PACOTES = [
     ["Loja", "20 créditos", "para trocar por produtos e serviços na Loja", "moeda"],
-    ["Streaming", "Trilha com Globoplay", "assinatura Globoplay padrão com anúncios", "📺"],
-    ["Celebridade", "Experiências com a Bianca Andrade", "conteúdos exclusivos da Boca Rosa", "estrela"],
-    ["Celebridade", "Experiências com a Giovanna Antonelli", "conteúdos exclusivos da Gio", "estrela"],
-    ["Celebridade", "Experiências com a Ana Maria", "receitas e conteúdos exclusivos", "estrela"],
-    ["Celebridade", "Experiências com a Angélica", "conteúdos exclusivos da Angélica", "estrela"],
-    ["Celebridade", "Experiências com o Thiaguinho", "shows e bastidores exclusivos", "estrela"],
+    ["Streaming", "Trilha com +SBT", "streaming +SBT com novelas, programas e ao vivo", "📺"],
+    ["SBT", "Participe do Programa do Ratinho", "lugar na plateia e bastidores do programa", "estrela"],
+    ["SBT", "Bastidores do Domingo Legal", "um domingo no estúdio com o Celso Portiolli", "estrela"],
+    ["SBT", "Plateia do Programa Silvio Santos", "um programa ao vivo com a Patricia Abravanel", "estrela"],
+    ["SBT", "Jogue no Roda a Roda Jequiti", "concorra a uma vaga para rodar a roda", "estrela"],
+    ["SBT", "Visita aos estúdios do SBT", "tour pelos cenários das novelas e programas", "estrela"],
   ];
   const PRECO_PAC = 2000;
   X.tela("beneficios", () => {
@@ -251,7 +251,7 @@
       ${X.sec("", X.blocos([
         { ic: "cupom", k: "Cupom do mês", t: "Até 70% off em marcas parceiras", s: "Escolha 1 de 4 marcas · Cinépolis, Avon, Stanley, Cinemark", v: "Economize até R$ 40", r: "cupons" },
         { ic: "capelo", k: "Livro do mês", t: "O Poder do Hábito", s: "E-book e audiolivro liberados", v: "Vale R$ 45 na livraria", r: "produto/livro" },
-        { ic: "estrela", k: "Parceiro", t: "Inglês com a Fluency", s: "30 dias de curso no pacote extra", v: "Economize R$ 49", r: "parceiro" },
+        { ic: "estrela", k: "Parceiro", t: "Aulas com o Celso Portiolli", s: "30 dias de aulas no pacote extra", v: "Economize R$ 49", r: "parceiro" },
       ], "lj-benef"))}
       ${X.nota("Economia estimada com preços de referência.")}
       ${X.sec("Escolha o seu pacote de benefícios", `<p class="lj-sub">Cada pacote extra custa 2.000 créditos e soma chances, figuras e benefícios.</p>
@@ -275,10 +275,10 @@
     X.toast("Demonstração: pacote adicionado.");
   };
 
-  /* ---------- parceiro: Trilha + Fluency ---------- */
-  X.tela("parceiro", () => X.pg("Trilha + Fluency", `
-    ${X.topo({ ic: "capelo", k: "Trilha + Fluency", t: "Fluency ativo", sub: "Seu acesso está liberado: 30 dias de inglês com o Luciano Huck. Bons estudos!", cta: ["Acessar a Fluency", "!lj_fluency"] })}
-    <div class="lj-cta">${X.btn2("Compartilhe a Trilha de Prêmios + Fluency no WhatsApp", "!lj_whats")}</div>
+  /* ---------- parceiro: Trilha + Celso Portiolli ---------- */
+  X.tela("parceiro", () => X.pg("Trilha + Celso Portiolli", `
+    ${X.topo({ ic: "capelo", k: "Trilha + Celso Portiolli", t: "Aulas liberadas", sub: "Seu acesso está liberado: 30 dias de aulas com o Celso Portiolli. Bons estudos!", cta: ["Assistir às aulas", "!lj_fluency"] })}
+    <div class="lj-cta">${X.btn2("Compartilhe a Trilha de Prêmios + Celso Portiolli no WhatsApp", "!lj_whats")}</div>
     ${X.sec("E tem mais!", X.blocos([
       { ic: "trevo", v: String(X.D.numerosMilhao), t: "chances nos sorteios", r: "meus-numeros" },
       { ic: "moeda", v: fmt(saldo()), t: "créditos na Loja", r: "lojao" },
@@ -287,7 +287,7 @@
     ], "lj-mais4"))}
     <div class="lj-cta">${X.btn2("Ver outros pacotes", "beneficios")}</div>
     ${X.nota("Pedido de 26/11/2026 · 20 créditos · Pedido # 76751607.")}`), { on: "loja" });
-  X.titulo("parceiro", "Trilha + Fluency");
-  X.acoes.lj_fluency = () => X.toast("Demonstração: no app real abre a Fluency.");
+  X.titulo("parceiro", "Trilha + Celso Portiolli");
+  X.acoes.lj_fluency = () => X.toast("Demonstração: no app real abre as aulas.");
   X.acoes.lj_whats = () => X.toast("Demonstração: no app real abre o WhatsApp para compartilhar.");
 })();

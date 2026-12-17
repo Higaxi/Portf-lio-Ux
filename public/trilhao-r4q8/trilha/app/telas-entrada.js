@@ -17,17 +17,17 @@
   const EXTRAS = [
     { id: "creditos", titulo: "20 créditos", resumo: "para trocar por produtos e serviços na Loja", selo: "Loja", ic: "moeda",
       itens: ["20 créditos para resgatar produtos e serviços na Loja", "1 número da sorte para concorrer a R$ 1 milhão", "1 número da sorte para concorrer a viagens toda semana", "1 número da sorte do R$ 1 milhão de Ano Novo", "1 número da sorte de R$ 1.000 por dia", "1 número da sorte de R$ 10.000 toda semana", "2 números da sorte para os 2 BYD", "Desconto de até 50% em grandes marcas", "2 figuras colecionáveis", "Livro digital do mês"] },
-    { id: "globoplay", titulo: "Trilha com Globoplay", resumo: "assinatura Globoplay padrão com anúncios", selo: "Streaming", ic: "📺",
-      itens: ["Assinatura Globoplay por 30 dias", "1 número da sorte para concorrer a R$ 1 milhão", "1 número da sorte para concorrer a viagens", "2 números da sorte para os 2 BYD", "2 figuras colecionáveis"] },
-    { id: "bianca", titulo: "Experiências com a Bianca Andrade", resumo: "conteúdos exclusivos da Boca Rosa", selo: "Celebridade", ic: "💄",
-      itens: ["Conteúdos e experiências exclusivas", "1 número da sorte para concorrer a R$ 1 milhão", "Concurso Trilha da Bianca Boca Rosa", "2 figuras colecionáveis"] },
-    { id: "giovanna", titulo: "Experiências com a Giovanna Antonelli", resumo: "conteúdos exclusivos da Gio", selo: "Celebridade", ic: "🎬",
+    { id: "globoplay", titulo: "Trilha com +SBT", resumo: "streaming +SBT com novelas, programas e ao vivo", selo: "Streaming", ic: "📺",
+      itens: ["Assinatura +SBT por 30 dias", "1 número da sorte para concorrer a R$ 1 milhão", "1 número da sorte para concorrer a viagens", "2 números da sorte para os 2 BYD", "2 figuras colecionáveis"] },
+    { id: "bianca", titulo: "Participe do Programa do Ratinho", resumo: "lugar na plateia e bastidores do programa", selo: "SBT", ic: "💄",
+      itens: ["Conteúdos e experiências exclusivas", "1 número da sorte para concorrer a R$ 1 milhão", "Concurso para participar do Programa do Ratinho", "2 figuras colecionáveis"] },
+    { id: "giovanna", titulo: "Bastidores do Domingo Legal", resumo: "um domingo no estúdio com o Celso Portiolli", selo: "SBT", ic: "🎬",
       itens: ["Conteúdos e experiências exclusivas", "1 número da sorte para concorrer a R$ 1 milhão", "2 figuras colecionáveis"] },
-    { id: "anamaria", titulo: "Experiências com a Ana Maria", resumo: "receitas e conteúdos exclusivos", selo: "Celebridade", ic: "🍳",
+    { id: "anamaria", titulo: "Plateia do Programa Silvio Santos", resumo: "um programa ao vivo com a Patricia Abravanel", selo: "SBT", ic: "🍳",
       itens: ["Conteúdos e experiências exclusivas", "1 número da sorte para concorrer a R$ 1 milhão", "2 figuras colecionáveis"] },
-    { id: "angelica", titulo: "Experiências com a Angélica", resumo: "conteúdos exclusivos da Angélica", selo: "Celebridade", ic: "⭐",
+    { id: "angelica", titulo: "Jogue no Roda a Roda Jequiti", resumo: "concorra a uma vaga para rodar a roda", selo: "SBT", ic: "⭐",
       itens: ["Conteúdos e experiências exclusivas", "1 número da sorte para concorrer a R$ 1 milhão", "2 figuras colecionáveis"] },
-    { id: "thiaguinho", titulo: "Experiências com o Thiaguinho", resumo: "shows e bastidores exclusivos", selo: "Celebridade", ic: "🎤",
+    { id: "thiaguinho", titulo: "Visita aos estúdios do SBT", resumo: "tour pelos cenários das novelas e programas", selo: "SBT", ic: "🎤",
       itens: ["Conteúdos e experiências exclusivas", "1 número da sorte para concorrer a R$ 1 milhão", "2 figuras colecionáveis"] },
   ];
   const extra = (id) => EXTRAS.find((e) => e.id === id);
@@ -161,7 +161,7 @@
     const lojao = secSite("lojao", "Loja", "Seu dinheiro volta em créditos", "Cada pacote traz créditos para trocar por produtos e serviços na Loja.",
       `<div class="en-rail">${LOJA.map(([im, n, c]) => `<div class="en-prod"><div class="en-prod__im"><img src="${A}covers/loja/${im}.webp" alt=""></div><b>${n}</b>${X.moeda(c + " créditos")}</div>`).join("")}</div>`, "en-s--larga");
 
-    const planos = secSite("planos", "Planos", "Escolha o seu plano", "O plano base mais pacotes extras de R$ 20 com parceiros e celebridades.",
+    const planos = secSite("planos", "Planos", "Escolha o seu plano", "O plano base mais pacotes extras de R$ 20 com parceiros e programas do SBT.",
       `<div class="en-plano"><span class="x-tag la">Mais escolhido</span><div class="en-plano__l"><div><b>${BASE.titulo}</b><small>Tudo do clube, todo mês</small></div><strong>R$ 20<small>/mês</small></strong></div>${btnAzul("Assinar", "cadastro")}</div>
        <div class="en-extras">${EXTRAS.slice(0, 3).map((e) => `<a class="en-extra" data-ir="cadastro"><span class="x-tag">${e.selo}</span>${X.ico(e.ic)}<b>${e.id === "creditos" ? "Loja" : e.titulo}</b><small>${e.id === "creditos" ? "20 créditos para trocar por produtos e serviços na Loja" : e.resumo}</small><strong>+ R$ 20</strong></a>`).join("")}</div>`, "en-s--larga");
 
@@ -169,7 +169,7 @@
       X.lista(GANHADORES.map(([n, c, d, num, f]) => ({ ic: `<img src="${A}avatar-faces/face-${f}.svg" alt="">`, t: n, s: `${c} · nº ${num}`, d: `<span class="en-ganh">R$ 1 mi<small>${d}</small></span>` })), "en-ganhl"));
 
     const tudo = secSite("tudo", "", "É tudo isso por R$ 20 por mês", "",
-      `<div class="en-tudo"><ul>${[["trevo", "Números da sorte", "para o milhão e as viagens"], ["moeda", "Créditos na Loja", "produtos, viagens e livros"], ["cupom", "Cupom de desconto", "até 70% em grandes marcas"], ["estrela", "Álbum de figurinhas", "metas que dão créditos"], ["bola8", "Jogos do clube", "Chute a Gol, Raspadinha e mais"], ["capelo", "Inglês com a Fluency", "30 dias no plano com Fluency"]].map(([ic, t, d]) => `<li>${X.ico(ic)}<span><b>${t}</b><small>${d}</small></span></li>`).join("")}</ul>
+      `<div class="en-tudo"><ul>${[["trevo", "Números da sorte", "para o milhão e as viagens"], ["moeda", "Créditos na Loja", "produtos, viagens e livros"], ["cupom", "Cupom de desconto", "até 70% em grandes marcas"], ["estrela", "Álbum de figurinhas", "metas que dão créditos"], ["bola8", "Jogos do clube", "Chute a Gol, Raspadinha e mais"], ["capelo", "Aulas com o Celso Portiolli", "30 dias no plano com o SBT"]].map(([ic, t, d]) => `<li>${X.ico(ic)}<span><b>${t}</b><small>${d}</small></span></li>`).join("")}</ul>
        <div class="en-preco"><small>Tudo isso por apenas</small><strong>R$ 20<small>/mês</small></strong><p>Pix ou cartão de crédito · Cancele quando quiser</p>${btnAzul("Quero assinar", "cadastro", "en-azul--claro")}</div>
        <p class="en-tudo__n">Também nas lotéricas, farmácias e mercados parceiros.</p></div>`);
 
