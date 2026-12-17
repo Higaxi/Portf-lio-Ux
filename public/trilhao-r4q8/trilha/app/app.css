@@ -282,3 +282,7 @@ a.x-card{display:block;cursor:pointer}
 .ph .c7:not([data-car]){padding-left:16px;padding-right:16px;scroll-padding:0 16px}
 .ph .c7:not([data-car])>a{scroll-snap-align:start}
 .ph .hs,.ph .c7s,.ph .sto{scroll-padding-inline:16px}
+/* cartões do topo do 7A/7B: crescem até caber tudo (todos na altura do maior), botão nunca cortado */
+.ph .c7>a:not(.tk){height:auto!important;min-height:432px}
+.ph .c7{align-items:stretch}
+.ph .c7>a.tk{height:auto!important;min-height:432px}
