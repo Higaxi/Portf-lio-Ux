@@ -487,3 +487,10 @@
 .ph .so-tk.holo-on{box-shadow:0 8px 16px -10px rgba(150,100,0,.55)!important}
 .ph .so-mini__li{box-shadow:0 3px 10px -8px rgba(12,31,74,.3)}
 .ph[data-fam=e] .so-cart{box-shadow:inset 0 0 0 1px rgba(255,255,255,.08)!important}
+/* fotos de quem ganhou: duas linhas passando devagar */
+.ph .so-gw__hs{display:grid;grid-auto-flow:column;grid-template-rows:repeat(2,150px);grid-auto-columns:118px;gap:8px;scroll-snap-type:none}
+.ph .so-gw__c{width:auto;height:auto}
+.ph .so-gw__play{width:36px;height:36px;margin:-18px 0 0 -18px;font-size:13px}
+.ph .so-gw__pr{font-size:11.5px;padding:3px 8px}
+.ph .so-gw__tx b{font-size:13px}
+.ph .so-gw__dur{top:auto;bottom:46px;right:8px}

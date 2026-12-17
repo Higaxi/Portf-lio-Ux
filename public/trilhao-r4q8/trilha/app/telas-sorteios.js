@@ -436,3 +436,31 @@ ${X.sec("", X.card(`<p class="so-res__fr">“${ULTIMO.frase}”</p><small class=
   addEventListener("pointerup", (e) => { if (e.pointerType !== "mouse") fim(); });
   addEventListener("pointercancel", fim);
 })();
+
+/* fotos de quem ganhou: passam sozinhas, devagar e em loop, como os carrosséis */
+(() => {
+  const T = window.TRI, X = window.X;
+  if (!T || !X) return;
+  const liga = (c) => {
+    if (c.dataset.loop) return;
+    c.dataset.loop = "1";
+    [...c.children].forEach((x) => { const k = x.cloneNode(true); k.setAttribute("aria-hidden", "true"); c.append(k); });
+    let pos = null, ult = 0, parado = 0, toca = false;
+    c.addEventListener("pointerdown", () => { toca = true; });
+    addEventListener("pointerup", () => { if (toca) { toca = false; parado = performance.now() + 1800; } });
+    c.addEventListener("wheel", () => { parado = performance.now() + 1800; }, { passive: true });
+    const anda = (t) => {
+      if (!c.isConnected) return;
+      requestAnimationFrame(anda);
+      const dt = ult ? Math.min(64, t - ult) : 16; ult = t;
+      if (!c.offsetParent || toca || t < parado || c.matches(":hover") || T.ph.classList.contains("x-arrastando") || document.hidden) { pos = null; return; }
+      const meio = c.scrollWidth / 2;
+      if (pos === null) pos = c.scrollLeft;
+      pos += 20 * dt / 1000;
+      if (pos >= meio) pos -= meio;
+      c.scrollLeft = pos;
+    };
+    requestAnimationFrame(anda);
+  };
+  X.depois.push((tela, arg, ph) => { if (tela === "meus-numeros") ph.querySelectorAll(".so-gw__hs").forEach(liga); });
+})();

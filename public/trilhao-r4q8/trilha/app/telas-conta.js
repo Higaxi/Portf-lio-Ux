@@ -6,7 +6,7 @@
   const U = X.D.usuaria;
   const AI = "/trilhao-r4q8/app/arte/icones/"; // ícones 3D do app do Trilhão
   const FACE = T.FACE;
-  const CORPO = "/trilhao-r4q8/app/character/feminino.svg";
+  const CORPO = "/trilhao-r4q8/trilha/a/personagem-padrao.svg";
 
   // estado da demonstração (some ao recarregar a página)
   const S = { cel: U.cel, end: null, emailEnviado: false, lidas: false, celPasso: 0, celNovo: "" };

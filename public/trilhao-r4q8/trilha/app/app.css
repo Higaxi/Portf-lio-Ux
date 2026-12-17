@@ -289,3 +289,7 @@ a.x-card{display:block;cursor:pointer}
 /* 7B "Sua trilha": tudo numa visão só, um cartão embaixo do outro, sem rolar para o lado */
 .ph .c7:not([data-car]){display:grid!important;grid-template-columns:1fr;gap:14px;overflow:visible!important;padding:4px 16px 4px!important;scroll-snap-type:none}
 .ph .c7:not([data-car])>a{width:auto!important;min-height:0!important;height:auto!important}
+/* sombra dos cartões do carrossel não corta mais: espaço embaixo e sombra mais leve */
+.ph .c7[data-car]{padding-bottom:22px!important;margin-bottom:-10px}
+.ph .c7>a:not(.tk){box-shadow:0 8px 16px -10px rgba(7,18,47,.45)!important}
+.ph .c7>a.tk{box-shadow:0 0 0 2px #ef6a1a,0 8px 16px -10px rgba(239,106,26,.55)!important}
