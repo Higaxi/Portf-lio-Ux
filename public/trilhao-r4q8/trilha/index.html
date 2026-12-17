@@ -721,9 +721,18 @@ svg{flex:none}
 .qt .st b{width:26px;text-align:center;font-size:18px}
 .qt .btn{flex:1;margin:0;height:52px}
 .ok7{margin:12px 16px 0;padding:12px 14px;border-radius:16px;background:var(--b0);border:1px solid var(--b2);font-size:13.5px;color:var(--ink)}
+
+.modo{position:sticky;top:12px;z-index:50;display:flex;gap:4px;width:max-content;margin:0 auto 6px;padding:4px;border-radius:99px;background:#fff;box-shadow:0 10px 24px -12px rgba(12,31,74,.45)}
+.modo a{height:38px;padding:0 18px;border-radius:99px;display:flex;align-items:center;font-weight:700;font-size:14px;color:var(--b8);cursor:pointer}
+.modo a.on{background:var(--b8);color:#fff}
+.row{align-items:flex-start}
+body.full .ph:not(.fx){height:auto}
+body.full .ph:not(.fx) .sc{height:auto;overflow:visible}
+body.full .ph:not(.fx):after{content:"fim da primeira dobra";position:absolute;left:0;right:0;top:726px;z-index:20;border-top:2px dashed rgba(239,106,26,.9);font-size:10.5px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:#ef6a1a;text-align:right;padding:2px 10px 0;pointer-events:none}
+body.full .ph:not(.fx) .gift{display:none}
 </style>
 </head>
-<body>
+<body class="full">
 <div class="deck">
 <header>
   <div>
@@ -739,7 +748,7 @@ svg{flex:none}
     </div>
   </div>
 </header>
-<h2 class="grp">Home · as 6 versões escolhidas</h2><div class="row" id="row0"></div><div id="row" hidden></div><h2 class="grp">As outras telas no mesmo padrão</h2><div class="row" id="row2"></div>
+<h2 class="grp">Home · as 6 versões escolhidas</h2><div class="modo"><a class="on" data-m="full">Tela inteira</a><a data-m="dobra">Primeira dobra</a></div><div class="row" id="row0"></div><div id="row" hidden></div><h2 class="grp">As outras telas no mesmo padrão</h2><div class="row" id="row2"></div>
 </div>
 
 <script>
@@ -1226,7 +1235,8 @@ const OUT=[
  ['Story aberto',story,'',['Os stories abrem em tela cheia, como no Instagram, e cada um termina num botão de compra ou de troca de créditos.','Aqui, o “R$ 40 de volta” leva direto ao Lojão.']],
  ['Lojão',lojao,'loja',['O saldo vira uma carteira com “+ Créditos” em destaque.','Vitrines por marca em cartões brancos; o preço em créditos é o que mais aparece.']],
 ];
-const shot=(t,h,on,b,tr)=>`<div class="shot"><h2>${t}</h2><div class="ph">${tr?h+nav('',0):`<div class="sc">${h}</div>${nav(on)}`}</div><ul>${b.map(x=>`<li>${x}</li>`).join('')}</ul></div>`;
+const shot=(t,h,on,b,tr)=>`<div class="shot"><h2>${t}</h2><div class="ph ${tr?'fx':''}">${tr?h+nav('',0):`<div class="sc">${h}</div>${nav(on)}`}</div><ul>${b.map(x=>`<li>${x}</li>`).join('')}</ul></div>`;
+document.addEventListener('click',e=>{const a=e.target.closest('.modo a');if(!a)return;document.body.classList.toggle('full',a.dataset.m==='full');document.querySelectorAll('.modo a').forEach(x=>x.classList.toggle('on',x===a))});
 const ESC=['7A','7B','5A','5B','5E','5F'];const NOV2=ESC.map(k=>NOVAS.find(v=>v[0].startsWith(k+' ')));
 document.getElementById('row0').innerHTML=NOV2.map(([t,h,b])=>shot(t,h,'home',b)).join('');
 document.querySelectorAll('[data-car]').forEach(c=>{const ds=c.nextElementSibling&&c.nextElementSibling.classList.contains('dt7')?[...c.nextElementSibling.children]:[];const w=312;let k=0;
