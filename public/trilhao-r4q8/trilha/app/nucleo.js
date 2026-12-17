@@ -383,3 +383,21 @@
     }
   });
 })();
+
+/* ---------- carrosséis: o encaixe respeita o recuo, então o 1º cartão começa alinhado ao título ---------- */
+(() => {
+  const X = window.X;
+  if (!X) return;
+  X.depois.push((tela, arg, ph) => {
+    {
+      for (const el of ph.querySelectorAll(".sc *")) {
+        const cs = getComputedStyle(el);
+        if (!/(auto|scroll)/.test(cs.overflowX) || cs.scrollSnapType === "none" || el.scrollWidth <= el.clientWidth + 2) continue;
+        if (el.matches(".c7[data-car]")) continue; // carrossel em loop cuida de si
+        el.style.scrollPaddingLeft = cs.paddingLeft;
+        el.style.scrollPaddingRight = cs.paddingRight;
+        el.scrollLeft = 0;
+      }
+    }
+  });
+})();

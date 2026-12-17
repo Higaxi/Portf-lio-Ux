@@ -1172,7 +1172,7 @@ const S_MIL=`<a><div class="art"><img src="/trilhao-r4q8/trilha/a/arte/banners/h
  <span class="bt o" style="margin-top:auto">Eu quero ${arr}</span></div></a>`;
 const S_TRI=`<a><div class="art"><img src="/trilhao-r4q8/trilha/a/arte/banners/hero-2.webp" alt=""><span class="pin">Trilha de dezembro</span><span class="me"><img src="${FACE}" alt=""></span></div>
  <div class="bd"><span class="tg">Praia do Rio · Parada 0 de 30</span><h4>Cada ação abre um baú</h4>
- <p>Próximo baú: <b>Regata Marinho</b> · faltam 100 XP</p><div class="prog"><i></i></div>
+ <p>Próximo baú: <b>Regata Marinho</b> · <span style="white-space:nowrap">faltam 100 XP</span></p><div class="prog"><i></i></div>
  <span class="bt">Ver trilha ${arr}</span></div></a>`;
 const S_PAR=`<a><div class="art"><div class="par3">${bimg('sonhos-buq')}</div><span class="pin"><i></i>Hoje às 20h · faltam ${falta('2026-12-16T20:00:00-03:00')}</span></div>
  <div class="bd"><span class="tg hot">Sorteio hoje</span><h4>Virada de Sonhos<span>e mais 5 sorteios dos parceiros</span></h4>
@@ -1271,7 +1271,16 @@ if(!HV[ver])ver='7A';
 let tela='home',arg='',tms=[];
 const ph=document.getElementById('ph'),lsel=document.getElementById('lsel');
 function carros(){tms.forEach(clearInterval);tms=[];
- ph.querySelectorAll('[data-car]').forEach(c=>{const ds=c.nextElementSibling&&c.nextElementSibling.classList.contains('dt7')?[...c.nextElementSibling.children]:[];const w=312;let k=0;
+ ph.querySelectorAll('.c7[data-car]').forEach(c=>{const ds=c.nextElementSibling&&c.nextElementSibling.classList.contains('dt7')?[...c.nextElementSibling.children]:[];const n=c.children.length;if(n<2)return;
+  /* loop infinito: cópias antes e depois, sempre com um cartão aparecendo dos dois lados */
+  const orig=[...c.children];orig.slice().reverse().forEach(x=>{const k=x.cloneNode(true);k.setAttribute('aria-hidden','true');k.dataset.clone='1';c.prepend(k)});orig.forEach(x=>{const k=x.cloneNode(true);k.setAttribute('aria-hidden','true');k.dataset.clone='1';c.append(k)});
+  const w=()=>{const a=c.children[0],b=c.children[1];return b.offsetLeft-a.offsetLeft};
+  const idx=()=>Math.round(c.scrollLeft/w());
+  const pula=i=>{const s=c.style.scrollSnapType,bh=c.style.scrollBehavior;c.style.scrollSnapType='none';c.style.scrollBehavior='auto';c.scrollLeft=i*w();requestAnimationFrame(()=>{c.style.scrollSnapType=s;c.style.scrollBehavior=bh})};
+  requestAnimationFrame(()=>pula(n));let fim;
+  c.addEventListener('scroll',()=>{const i=idx();const r=((i-n)%n+n)%n;ds.forEach((d,j)=>d.classList.toggle('on',j===r));clearTimeout(fim);fim=setTimeout(()=>{const j=idx();if(j<n||j>=2*n)pula(((j-n)%n+n)%n+n)},140)},{passive:true});
+  tms.push(setInterval(()=>{if(c.matches(':hover')||ph.classList.contains('x-arrastando'))return;c.scrollTo({left:(idx()+1)*w(),behavior:'smooth'})},3800));});
+ ph.querySelectorAll('[data-car]:not(.c7)').forEach(c=>{const ds=c.nextElementSibling&&c.nextElementSibling.classList.contains('dt7')?[...c.nextElementSibling.children]:[];const w=312;let k=0;
   c.addEventListener('scroll',()=>{const i=Math.round(c.scrollLeft/w);ds.forEach((d,j)=>d.classList.toggle('on',j===i));k=i},{passive:true});
   tms.push(setInterval(()=>{if(c.matches(':hover'))return;k=(k+1)%c.children.length;c.scrollTo({left:k*w,behavior:'smooth'})},3800));});}
 function render(){let h,on,tr;
@@ -1311,12 +1320,12 @@ window.TRI={I,C,FACE,BAU,COIN,ic,s,stat,hdHome,hdPg,nav,sh,fmt,MIS,GAMES,PROD,pr
 addEventListener('DOMContentLoaded',()=>(window.TRI_INICIO||render)());
 }
 </script>
-<link rel="stylesheet" href="/trilhao-r4q8/trilha/app/app.css?v=20261217l"><link rel="stylesheet" href="/trilhao-r4q8/trilha/app/telas-entrada.css?v=20261217l"><link rel="stylesheet" href="/trilhao-r4q8/trilha/app/telas-sorteios.css?v=20261217l"><link rel="stylesheet" href="/trilhao-r4q8/trilha/app/telas-lojao.css?v=20261217l"><link rel="stylesheet" href="/trilhao-r4q8/trilha/app/telas-trilha.css?v=20261217l"><link rel="stylesheet" href="/trilhao-r4q8/trilha/app/telas-conta.css?v=20261217l">
-<script src="/trilhao-r4q8/trilha/app/nucleo.js?v=20261217l"></script>
-<script src="/trilhao-r4q8/trilha/app/telas-entrada.js?v=20261217l"></script>
-<script src="/trilhao-r4q8/trilha/app/telas-sorteios.js?v=20261217l"></script>
-<script src="/trilhao-r4q8/trilha/app/telas-lojao.js?v=20261217l"></script>
-<script src="/trilhao-r4q8/trilha/app/telas-trilha.js?v=20261217l"></script>
-<script src="/trilhao-r4q8/trilha/app/telas-conta.js?v=20261217l"></script>
+<link rel="stylesheet" href="/trilhao-r4q8/trilha/app/app.css?v=20261217o"><link rel="stylesheet" href="/trilhao-r4q8/trilha/app/telas-entrada.css?v=20261217o"><link rel="stylesheet" href="/trilhao-r4q8/trilha/app/telas-sorteios.css?v=20261217o"><link rel="stylesheet" href="/trilhao-r4q8/trilha/app/telas-lojao.css?v=20261217o"><link rel="stylesheet" href="/trilhao-r4q8/trilha/app/telas-trilha.css?v=20261217o"><link rel="stylesheet" href="/trilhao-r4q8/trilha/app/telas-conta.css?v=20261217o">
+<script src="/trilhao-r4q8/trilha/app/nucleo.js?v=20261217o"></script>
+<script src="/trilhao-r4q8/trilha/app/telas-entrada.js?v=20261217o"></script>
+<script src="/trilhao-r4q8/trilha/app/telas-sorteios.js?v=20261217o"></script>
+<script src="/trilhao-r4q8/trilha/app/telas-lojao.js?v=20261217o"></script>
+<script src="/trilhao-r4q8/trilha/app/telas-trilha.js?v=20261217o"></script>
+<script src="/trilhao-r4q8/trilha/app/telas-conta.js?v=20261217o"></script>
 </body>
 </html>
