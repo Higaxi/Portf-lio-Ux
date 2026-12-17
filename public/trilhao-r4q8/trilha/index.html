@@ -1279,7 +1279,15 @@ function carros(){tms.forEach(clearInterval);tms=[];
   const pula=i=>{const s=c.style.scrollSnapType,bh=c.style.scrollBehavior;c.style.scrollSnapType='none';c.style.scrollBehavior='auto';c.scrollLeft=i*w();requestAnimationFrame(()=>{c.style.scrollSnapType=s;c.style.scrollBehavior=bh})};
   requestAnimationFrame(()=>pula(n));let fim;
   c.addEventListener('scroll',()=>{const i=idx();const r=((i-n)%n+n)%n;ds.forEach((d,j)=>d.classList.toggle('on',j===r));clearTimeout(fim);fim=setTimeout(()=>{const j=idx();if(j<n||j>=2*n)pula(((j-n)%n+n)%n+n)},140)},{passive:true});
-  tms.push(setInterval(()=>{if(c.matches(':hover')||ph.classList.contains('x-arrastando'))return;c.scrollTo({left:(idx()+1)*w(),behavior:'smooth'})},3800));});
+  /* passa sozinho de forma contínua e suave, o tempo todo; para enquanto a pessoa mexe e volta logo depois */
+  c.style.scrollSnapType='none';c.style.scrollBehavior='auto';
+  let pos=null,ult=0,parado=0,toca=false;const VEL=32;
+  c.addEventListener('pointerdown',()=>{toca=true});addEventListener('pointerup',()=>{if(toca){toca=false;parado=performance.now()+1800}});
+  c.addEventListener('wheel',()=>{parado=performance.now()+1800},{passive:true});
+  const anda=t=>{if(!c.isConnected)return;requestAnimationFrame(anda);const dt=ult?Math.min(64,t-ult):16;ult=t;
+   if(toca||t<parado||c.matches(':hover')||ph.classList.contains('x-arrastando')||document.hidden){pos=null;return}
+   if(pos===null)pos=c.scrollLeft;pos+=VEL*dt/1000;const W=w();if(pos>=2*n*W)pos-=n*W;if(pos<n*W-W)pos+=n*W;c.scrollLeft=pos;};
+  requestAnimationFrame(()=>requestAnimationFrame(anda));});
  ph.querySelectorAll('[data-car]:not(.c7)').forEach(c=>{const ds=c.nextElementSibling&&c.nextElementSibling.classList.contains('dt7')?[...c.nextElementSibling.children]:[];const w=312;let k=0;
   c.addEventListener('scroll',()=>{const i=Math.round(c.scrollLeft/w);ds.forEach((d,j)=>d.classList.toggle('on',j===i));k=i},{passive:true});
   tms.push(setInterval(()=>{if(c.matches(':hover'))return;k=(k+1)%c.children.length;c.scrollTo({left:k*w,behavior:'smooth'})},3800));});}
@@ -1320,12 +1328,12 @@ window.TRI={I,C,FACE,BAU,COIN,ic,s,stat,hdHome,hdPg,nav,sh,fmt,MIS,GAMES,PROD,pr
 addEventListener('DOMContentLoaded',()=>(window.TRI_INICIO||render)());
 }
 </script>
-<link rel="stylesheet" href="/trilhao-r4q8/trilha/app/app.css?v=20261217o"><link rel="stylesheet" href="/trilhao-r4q8/trilha/app/telas-entrada.css?v=20261217o"><link rel="stylesheet" href="/trilhao-r4q8/trilha/app/telas-sorteios.css?v=20261217o"><link rel="stylesheet" href="/trilhao-r4q8/trilha/app/telas-lojao.css?v=20261217o"><link rel="stylesheet" href="/trilhao-r4q8/trilha/app/telas-trilha.css?v=20261217o"><link rel="stylesheet" href="/trilhao-r4q8/trilha/app/telas-conta.css?v=20261217o">
-<script src="/trilhao-r4q8/trilha/app/nucleo.js?v=20261217o"></script>
-<script src="/trilhao-r4q8/trilha/app/telas-entrada.js?v=20261217o"></script>
-<script src="/trilhao-r4q8/trilha/app/telas-sorteios.js?v=20261217o"></script>
-<script src="/trilhao-r4q8/trilha/app/telas-lojao.js?v=20261217o"></script>
-<script src="/trilhao-r4q8/trilha/app/telas-trilha.js?v=20261217o"></script>
-<script src="/trilhao-r4q8/trilha/app/telas-conta.js?v=20261217o"></script>
+<link rel="stylesheet" href="/trilhao-r4q8/trilha/app/app.css?v=20261217p"><link rel="stylesheet" href="/trilhao-r4q8/trilha/app/telas-entrada.css?v=20261217p"><link rel="stylesheet" href="/trilhao-r4q8/trilha/app/telas-sorteios.css?v=20261217p"><link rel="stylesheet" href="/trilhao-r4q8/trilha/app/telas-lojao.css?v=20261217p"><link rel="stylesheet" href="/trilhao-r4q8/trilha/app/telas-trilha.css?v=20261217p"><link rel="stylesheet" href="/trilhao-r4q8/trilha/app/telas-conta.css?v=20261217p">
+<script src="/trilhao-r4q8/trilha/app/nucleo.js?v=20261217p"></script>
+<script src="/trilhao-r4q8/trilha/app/telas-entrada.js?v=20261217p"></script>
+<script src="/trilhao-r4q8/trilha/app/telas-sorteios.js?v=20261217p"></script>
+<script src="/trilhao-r4q8/trilha/app/telas-lojao.js?v=20261217p"></script>
+<script src="/trilhao-r4q8/trilha/app/telas-trilha.js?v=20261217p"></script>
+<script src="/trilhao-r4q8/trilha/app/telas-conta.js?v=20261217p"></script>
 </body>
 </html>
