@@ -94,7 +94,7 @@
   const bilhetes = (nums, cls = "") => {
     if (!nums.length) return "";
     const mais = nums.length > 6;
-    return `<div class="so-bilw"><div class="so-bils ${mais ? "so-curto" : ""} ${cls}">${nums.map((n, i) => `<div class="so-bil" data-n="${n.replace(/\D/g, "")}"><span class="so-bil__ic"><img src="${TREVO}" alt=""></span><span class="so-bil__tx"><small>Nº da sorte ${i + 1}</small><b>${n}</b></span></div>`).join("")}</div>${mais ? `<button type="button" class="so-vermais" data-acao="so_todos">Ver os ${nums.length} números</button>` : ""}</div>`;
+    return `<div class="so-bilw"><div class="so-bils ${mais ? "so-curto" : ""} ${cls}">${nums.map((n, i) => `<div class="so-bil" data-n="${n.replace(/\D/g, "")}" style="--i:${i}"><i class="so-holo" aria-hidden="true"></i><span class="so-bil__ic"><img src="${TREVO}" alt=""></span><span class="so-bil__tx"><small>Nº da sorte ${i + 1}</small><b>${n}</b></span></div>`).join("")}</div>${mais ? `<button type="button" class="so-vermais" data-acao="so_todos">Ver os ${nums.length} números</button>` : ""}</div>`;
   };
   const prova = () => `<div class="so-prova" data-so-prova><i></i><span>${PROVA[0]} · <b>2.341 hoje</b></span></div>`;
   const wn = ([id, p, n, o]) => `<div class="so-wn"><div class="so-wn__im"><img src="${foto(id)}" alt=""><span class="x-tag ou">${p}</span></div><div class="so-wn__tx"><b>${n}</b><small>${o}</small></div></div>`;
@@ -363,4 +363,33 @@ ${X.sec("", X.card(`<p class="so-res__fr">“${ULTIMO.frase}”</p><small class=
       if (nada) nada.hidden = !q || achou > 0;
     });
   });
+})();
+
+/* holográfico: o brilho e a inclinação seguem o mouse ou o dedo em cada número da sorte */
+(() => {
+  const T = window.TRI;
+  if (!T || !T.ph) return;
+  const ph = T.ph;
+  const solta = (b) => { b.classList.remove("holo-on"); b.style.removeProperty("--rx"); b.style.removeProperty("--ry"); b.style.removeProperty("--mx"); b.style.removeProperty("--my"); b.style.removeProperty("--pos"); };
+  let atual = null;
+  const move = (e) => {
+    const b = e.target.closest && e.target.closest(".so-bil");
+    if (atual && atual !== b) { solta(atual); atual = null; }
+    if (!b) return;
+    const r = b.getBoundingClientRect();
+    const x = Math.min(1, Math.max(0, (e.clientX - r.left) / r.width)), y = Math.min(1, Math.max(0, (e.clientY - r.top) / r.height));
+    b.classList.add("holo-on");
+    b.style.setProperty("--mx", (x * 100).toFixed(1) + "%");
+    b.style.setProperty("--my", (y * 100).toFixed(1) + "%");
+    b.style.setProperty("--pos", (x * 100).toFixed(1) + "%");
+    b.style.setProperty("--ry", ((x - 0.5) * 16).toFixed(2) + "deg");
+    b.style.setProperty("--rx", ((0.5 - y) * 14).toFixed(2) + "deg");
+    atual = b;
+  };
+  ph.addEventListener("pointermove", move, { passive: true });
+  ph.addEventListener("pointerdown", move, { passive: true });
+  const fim = () => { if (atual) { solta(atual); atual = null; } };
+  ph.addEventListener("pointerleave", fim);
+  addEventListener("pointerup", (e) => { if (e.pointerType !== "mouse") fim(); });
+  addEventListener("pointercancel", fim);
 })();

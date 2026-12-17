@@ -340,3 +340,26 @@
 .ph .so-ok .x-ok .so-bil .so-bil__tx small{color:#5c4300!important;font-size:11.5px!important}
 .ph[data-pk] .so-ok .x-ok .so-bil .so-bil__tx small{color:var(--pk-ac2)!important}
 .ph .so-ok .x-ok .so-bil .so-bil__tx b{color:var(--pk-bg2,#0c1f4a)!important}
+
+/* ===== Números da sorte holográficos: folha dourada com brilho que segue o mouse ou o dedo ===== */
+.ph .so-bils{perspective:700px}
+.ph .so-bil{--mx:50%;--my:50%;--rx:0deg;--ry:0deg;--pos:0%;isolation:isolate;transform:rotateX(var(--rx)) rotateY(var(--ry));transform-style:preserve-3d;transition:transform .35s cubic-bezier(.2,.8,.2,1),box-shadow .35s;
+  background:linear-gradient(135deg,#FFF8E4 0%,#FFE7A3 28%,#FFFDF5 46%,#FFD978 64%,#FFF3CF 100%)!important;border:2px solid #E9B949!important;
+  box-shadow:0 8px 18px -10px rgba(150,100,0,.55),inset 0 1px 0 rgba(255,255,255,.9)}
+.ph .so-bil::before,.ph .so-bil::after{border-style:solid!important;border-color:#E9B949!important;z-index:3}
+.ph .so-holo{position:absolute;inset:0;z-index:0;pointer-events:none;border-radius:inherit;mix-blend-mode:color-dodge;opacity:.75;
+  background:
+   radial-gradient(circle at var(--mx) var(--my),rgba(255,255,255,.95) 0,rgba(255,255,255,.35) 18%,transparent 42%),
+   linear-gradient(115deg,transparent 18%,rgba(255,214,120,.55) 30%,rgba(190,225,255,.75) 42%,rgba(255,205,235,.7) 50%,rgba(255,236,170,.75) 58%,transparent 72%);
+  background-size:100% 100%,260% 260%;background-position:center,var(--pos) 50%;
+  animation:so-holo 4.8s ease-in-out infinite;animation-delay:calc(var(--i,0) * -.35s)}
+.ph .so-holo::after{content:"";position:absolute;inset:0;border-radius:inherit;opacity:.5;
+  background:repeating-linear-gradient(55deg,rgba(255,255,255,0) 0 6px,rgba(255,255,255,.55) 7px,rgba(255,255,255,0) 9px);background-size:200% 200%;background-position:var(--mx) var(--my);mix-blend-mode:overlay}
+.ph .so-bil__ic,.ph .so-bil__tx{position:relative;z-index:1}
+.ph .so-bil__ic{background:#fff!important;box-shadow:0 0 0 1.5px #E9B949,0 3px 8px -3px rgba(150,100,0,.5)}
+.ph .so-bil__tx b{color:#0c1f4a!important;text-shadow:0 1px 0 rgba(255,255,255,.8)}
+.ph .so-bil__tx small{color:#6b4a00!important}
+.ph .so-bil.holo-on{box-shadow:0 16px 28px -12px rgba(150,100,0,.7),0 0 0 3px rgba(255,214,120,.35),inset 0 1px 0 #fff;transition:transform .08s linear,box-shadow .2s}
+.ph .so-bil.holo-on .so-holo{animation-play-state:paused;opacity:1}
+@keyframes so-holo{0%,100%{background-position:center,0% 50%}50%{background-position:center,100% 50%}}
+@media (prefers-reduced-motion:reduce){.ph .so-holo{animation:none}.ph .so-bil{transform:none!important}}
