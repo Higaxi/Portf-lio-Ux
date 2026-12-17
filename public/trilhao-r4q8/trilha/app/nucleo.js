@@ -110,6 +110,25 @@
       return false;
     }
     if (el.matches(".gift")) { X.vai("pacote"); return true; }
+    // botão dos parceiros que passa os banners: abre o sorteio do banner que está aparecendo (ou do que foi tocado)
+    const bann = el.closest(".psq,.pmq,.pbtn,.tk,.t-par") || (el.querySelector && el.querySelector(':scope .fd img[src*="/sorteios/banner-"]') ? el : null);
+    if (bann) {
+      const idDe = (img) => img && (img.getAttribute("src").match(/banner-([\w-]+)\.webp/) || [])[1];
+      let id = idDe(e.target.closest("span")?.querySelector('img[src*="/sorteios/banner-"]'));
+      if (!id || !bann.matches(".pmq,.tk")) {
+        let melhor = -1;
+        bann.querySelectorAll('img[src*="/sorteios/banner-"]').forEach((img) => {
+          const sp = img.closest("span") || img;
+          const op = +getComputedStyle(sp).opacity;
+          const r = sp.getBoundingClientRect(), b = bann.getBoundingClientRect();
+          const dentro = Math.max(0, Math.min(r.right, b.right) - Math.max(r.left, b.left)) * Math.max(0, Math.min(r.bottom, b.bottom) - Math.max(r.top, b.top));
+          const nota = op * dentro;
+          if (nota > melhor) { melhor = nota; id = idDe(img); }
+        });
+      }
+      if (id && T.PARC.some(([p]) => p === id)) { X.vai("sorteio/" + id); return true; }
+      X.vai("sorteios"); return true;
+    }
     if (!ANTIGAS.has(T.tela)) return true; // nas telas novas, só data-ir e data-acao valem
     return antigas(el, texto(el));
   };
