@@ -16,6 +16,10 @@ export const DESTINO_SECRETO = `${CAMINHO_CHAMA}processo`;
 export const CAMINHO_PROPOSTAS = "/trilhao-r4q8/app/home/?propostas=1";
 export const CAMINHO_TRILHAO = "/trilhao-r4q8/";
 
+// Trilha (nome "trilha" na tecla L): protótipo da nova cara do Trilhão, com as 6 versões escolhidas da Home
+// e as outras telas, estático em public/trilhao-r4q8/trilha/
+export const CAMINHO_TRILHA = "/trilhao-r4q8/trilha/index.html";
+
 // ROB RUN: conferidor de coleções (cola o print do inventário e marca o que é de coleção), estático em public/robrun-v3k8/
 export const CAMINHO_ROBRUN = "/robrun-v3k8/";
 
@@ -26,6 +30,7 @@ export const CAMINHO_BARONE = "/barone-b7m4/index.html";
 const PROJETOS_SECRETOS: Record<string, string> = {
   wefit: DESTINO_SECRETO,
   trilhao: CAMINHO_TRILHAO,
+  trilha: CAMINHO_TRILHA,
   propostas: CAMINHO_PROPOSTAS,
   robrun: CAMINHO_ROBRUN,
   barone: CAMINHO_BARONE,
