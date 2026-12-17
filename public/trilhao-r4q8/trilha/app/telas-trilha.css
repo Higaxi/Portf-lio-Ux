@@ -475,3 +475,7 @@
 .ph[data-fam=e] :is(.tw-pr small,.tw-dots small),.ph[data-fam=f] :is(.tw-pr small,.tw-dots small){color:rgba(255,255,255,.88)}
 .ph[data-fam=e] :is(.tw-seta,.tw-q),.ph[data-fam=f] :is(.tw-seta,.tw-q){background:rgba(255,255,255,.12)}
 .ph[data-fam=e] .tw-bar,.ph[data-fam=f] .tw-bar{background:rgba(255,255,255,.18)}
+/* como no Trilhão: topo (progresso e mundos) fixo, só o mapa rola, e o mapa inteiro aparece acima da barra */
+.ph[data-tela=trilha] .sc{background:var(--bg,#F3F6FA)}
+.tw-topo{position:sticky;top:var(--hdh,94px);z-index:6}
+.ph[data-tela=trilha] .tw-mapa{margin-bottom:0}

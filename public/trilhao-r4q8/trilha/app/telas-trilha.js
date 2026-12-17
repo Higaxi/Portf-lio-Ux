@@ -639,3 +639,14 @@
     const sc = T.ph.querySelector(".sc"); if (sc) setTimeout(() => (sc.scrollTop = sc.scrollHeight));
   });
 })();
+
+/* trilha: o cartão de progresso gruda logo abaixo do cabeçalho */
+(() => {
+  const X = window.X;
+  if (!X) return;
+  X.depois.push((tela, arg, ph) => {
+    if (tela !== "trilha") return;
+    const hd = ph.querySelector(".hd");
+    if (hd) ph.style.setProperty("--hdh", hd.offsetHeight + "px");
+  });
+})();
