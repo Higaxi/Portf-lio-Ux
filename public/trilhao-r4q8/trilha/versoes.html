@@ -722,6 +722,21 @@ svg{flex:none}
 .qt .btn{flex:1;margin:0;height:52px}
 .ok7{margin:12px 16px 0;padding:12px 14px;border-radius:16px;background:var(--b0);border:1px solid var(--b2);font-size:13.5px;color:var(--ink)}
 
+/* parceiros no tamanho original de cada mosaico */
+.n5 .pbtn{grid-column:auto;aspect-ratio:auto;min-height:0}
+.pmq{position:relative;display:block!important;overflow:hidden;padding:0!important;border:0!important;background:#13306a!important;box-shadow:0 0 0 2px #ef6a1a,0 14px 26px -12px rgba(239,106,26,.75)!important;animation:pg7 2.4s infinite}
+.pmq .tr{position:absolute;display:flex}
+.pmq .tr span{flex:none;aspect-ratio:2/1;border-radius:10px;overflow:hidden;position:relative;display:block}
+.pmq .tr img{width:100%;height:100%;object-fit:cover;display:block}
+.n5 .pmq{min-height:150px;border-radius:22px!important}
+.pmq.h{height:62px;border-radius:22px!important}
+.pmq.h .tr{top:8px;bottom:8px;left:8px;animation:mqx 16s linear infinite}
+.pmq.h .tr span{height:100%;margin-right:8px}
+.pmq.v .tr{left:8px;right:8px;top:8px;flex-direction:column;animation:mqy 16s linear infinite}
+.pmq.v .tr span{width:100%;margin-bottom:8px}
+@keyframes mqx{to{transform:translateX(-50%)}}
+@keyframes mqy{to{transform:translateY(-50%)}}
+
 .modo{position:sticky;top:12px;z-index:50;display:flex;gap:4px;width:max-content;margin:0 auto 6px;padding:4px;border-radius:99px;background:#fff;box-shadow:0 10px 24px -12px rgba(12,31,74,.45)}
 .modo a{height:38px;padding:0 18px;border-radius:99px;display:flex;align-items:center;font-weight:700;font-size:14px;color:var(--b8);cursor:pointer}
 .modo a.on{background:var(--b8);color:#fff}
@@ -1040,14 +1055,15 @@ ${RESTO}`;
 /* stories (os mesmos do app) e o botão dos parceiros sem texto */
 const STO=`<div class="sto">${[['moeda','R$ de volta',1],['/trilhao-r4q8/trilha/a/maps/capa/praia.webp','Praia do Rio'],[C+'loja/viagem-300.webp','Viagem'],[C+'loja/panettone.webp','Natal'],[C+'games/raspadinha.webp','Raspadinha'],['trevo','R$ 1 milhão',1]].map(([im,n,ct])=>`<a><span class="rg"><span><img class="${ct?'ct':''}" src="${ct?I+im+'.webp':im}" alt=""></span></span><small>${n}</small></a>`).join('')}</div>`;
 const PIN=()=>`${PARC.length?`<div class="fd">${PARC.slice(0,4).map(([id],i)=>`<span style="animation-delay:${i*2.5}s">${bimg(id)}</span>`).join('')}</div>`:''}<i class="sh7"></i><span class="pd">${[0,1,2,3].map(i=>`<i style="animation-delay:${i*2.5}s"></i>`).join('')}</span>`;
+const PMQ=(c)=>`<a class="pmq ${c}" aria-label="Sorteios dos parceiros: concorrer"><div class="tr">${[...PARC.slice(0,4),...PARC.slice(0,4)].map(([id])=>`<span>${bimg(id)}</span>`).join('')}</div><i class="sh7"></i></a>`;
 const PBTN=(c='')=>`<a class="pbtn ${c}" aria-label="Sorteios dos parceiros: concorrer">${PIN()}</a>`;
 /* 5 · Mosaico: o Bronze dá lugar aos sorteios dos parceiros; duas variações (trilha ou carrossel) */
 const PTILE=`<a class="t-par"><div class="fd">${PARC.slice(0,4).map(([id],i)=>`<span style="animation-delay:${i*2.5}s">${bimg(id)}</span>`).join('')}</div><div class="tx"><b>6 sorteios</b><span>dos parceiros</span></div><em>Concorrer ${arr}</em></a>`;
 const MOS=`<div class="sh" style="margin-top:14px"><h3>Minhas recompensas</h3><a>Ver extrato</a></div>
-<section class="n5 pv">
+<section class="n5">
  <a class="t-num"><img class="bg" src="${I}trevo.webp" alt=""><small>Sorteio do milhão</small><b>3</b><span>números</span><div class="cdm">26/12 · faltam 10d 10h</div><em>Ver sorteio ${arr}</em></a>
  <a class="t-cre"><img class="pp" src="${C}loja/panettone.webp" alt=""><img class="mo" src="${COIN}" alt=""><b>1.000</b><span>créditos</span><em>Trocar no Lojão ${arr}</em></a>
- ${PBTN()}
+ ${PMQ("v")}
  <a class="t-jog"><div class="cv">${['chute-a-gol','sinuca','memoria'].map(g=>`<img src="${C}games/${g}.webp" alt="">`).join('')}</div><div class="tx"><b>11 jogos</b><span>Chute a Gol, Sinuca e mais</span></div><em>Jogar agora ${arr}</em></a>
 </section>`;
 const TRAILM=`<a class="trm"><img class="mp" src="/trilhao-r4q8/trilha/a/maps/capa/praia.webp" alt=""><span class="me" style="left:44%;top:30px;width:40px;height:40px"><img src="${FACE}" alt=""></span>
@@ -1110,10 +1126,10 @@ ${RESTO}`;
 /* 5E · Mosaico escuro, premium */
 const n5e=`${hdHome}
 <section class="dk5"><div class="sh" style="padding:0"><h3>Minhas recompensas</h3><a>Ver extrato</a></div>
- <div class="n5 pv" style="padding:0;margin-top:10px">
+ <div class="n5" style="padding:0;margin-top:10px">
   <a class="t-num"><img class="bg" src="${I}trevo.webp" alt=""><small>Sorteio do milhão</small><b>3</b><span>números</span><div class="cdm">26/12 · faltam 10d 10h</div><em>Ver sorteio ${arr}</em></a>
   <a class="t-cre g"><img class="pp" src="${C}loja/panettone.webp" alt=""><img class="mo" src="${COIN}" alt=""><b>1.000</b><span>créditos</span><em>Trocar no Lojão ${arr}</em></a>
-  ${PBTN()}
+  ${PMQ("v")}
   <a class="t-jog">${JOG3}<div class="tx"><b>11 jogos</b><span>Chute a Gol, Sinuca e mais</span></div><em>Jogar agora ${arr}</em></a>
  </div>
  ${QBAR('in')}
@@ -1130,7 +1146,7 @@ const n5f=`${hdHome}
  <div class="m5 gl5">
   <a class="num2"><img src="${I}trevo.webp" alt=""><b>3</b><span>números · milhão</span><em>Ver sorteio ${arr}</em></a>
   <a class="cre2"><img src="${COIN}" alt=""><b>1.000</b><span>créditos</span><em>Trocar no Lojão ${arr}</em></a>
-  ${PBTN("w")}
+  ${PMQ("w h")}
   <a class="w jogw">${JOG3}<div class="tx"><b>11 jogos</b><span>Chute a Gol, Sinuca e mais</span></div><em>Jogar agora ${arr}</em></a>
  </div></div></section>
 ${STO}
@@ -1170,7 +1186,7 @@ const R7=`<div class="sh" style="margin-top:14px"><h3>Minhas recompensas</h3><a>
 <div class="c7s">
  <a style="--c1:#f2a91c;--c2:#fff1c7"><span class="ic"><img src="${I}trevo.webp" alt=""></span><b>3</b><small>números · milhão</small><em>Ver sorteio</em></a>
  <a style="--c1:#ef6a1a;--c2:#ffe3cf"><span class="ic"><img src="${COIN}" alt=""></span><b>1.000</b><small>créditos</small><em>Trocar no Lojão</em></a>
- ${PBTN("pc")}
+ ${PMQ("pc v")}
  <a style="--c1:#23995a;--c2:#d9f2e3"><span class="ic"><img src="${I}bola8.webp" alt=""></span><b>11</b><small>jogos</small><em>Jogar agora</em></a>
 </div>`;
 const PARC7=`<section class="sec">${sh('Sorteios dos parceiros','Ver todos')}<div class="hs c7w" style="padding:2px 37px 6px">${PARC.slice(0,4).map(([id,n,q,d],i)=>`<a class="vt ${i?'':'hot'}"><div class="im">${bimg(id)}${i?'':'<span class="hoje">Sorteio hoje</span>'}</div><div class="ft2"><div><b>${n}</b><small>${d}${falta(q)?` · <em>${falta(q)}</em>`:''}</small></div><span class="cbtn"><img src="${COIN}" alt="">250</span></div></a>`).join('')}</div></section>`;
