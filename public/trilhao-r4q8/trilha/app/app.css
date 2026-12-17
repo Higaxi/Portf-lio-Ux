@@ -278,7 +278,7 @@ a.x-card{display:block;cursor:pointer}
 /* alinhamento: carrosséis começam na mesma linha do título da seção (16px) */
 .ph .hs.c7w{padding-left:16px!important;padding-right:16px!important}
 /* cartão da trilha (7A/7B): texto do próximo baú não quebra em cima da barra */
-.ph .c7 .prog{margin:12px 0 14px}
+.ph .c7 .prog{margin:12px 0 24px}
 .ph .c7:not([data-car]){padding-left:16px;padding-right:16px;scroll-padding:0 16px}
 .ph .c7:not([data-car])>a{scroll-snap-align:start}
 .ph .hs,.ph .c7s,.ph .sto{scroll-padding-inline:16px}

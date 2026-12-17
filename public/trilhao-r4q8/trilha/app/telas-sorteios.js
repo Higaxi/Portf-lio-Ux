@@ -55,6 +55,13 @@
     [36729704, "R$ 50 mil", "Bruno e Lara", "Goiânia, GO · 26/09"],
     [7144214, "Carro 0 km", "Ana P.", "Belém, PA · 19/09"],
   ];
+  const W15 = [
+    [6805162, "R$ 100 mil", "Equipe do Carlos", "Recife, PE"], [40895118, "Carro 0 km", "Família Andrade", "Campinas, SP"], [7579206, "Casa própria", "Rita e João", "Santo André, SP"],
+    [36767059, "R$ 50 mil", "Marcelo T.", "Salvador, BA"], [8348741, "R$ 10 mil", "Diego e amigos", "Campinas, SP"], [6817036, "Carro 0 km", "Paulo e Ana", "Londrina, PR"],
+    [8730048, "Casa própria", "Lúcia e Beto", "Contagem, MG"], [6913298, "R$ 20 mil", "Turma da Jéssica", "Joinville, SC"], [6805156, "R$ 100 mil", "Equipe Norte", "Belém, PA"],
+    [36730210, "Carro 0 km", "Fernanda e Léo", "Goiânia, GO"], [8293693, "Casa própria", "Dona Cida e Seu Zé", "Feira de Santana, BA"], [6914471, "R$ 5 mil", "Bruno e Lara", "Manaus, AM"],
+    [8348628, "R$ 10 mil", "Amigos do Rafa", "Curitiba, PR"], [7654628, "R$ 50 mil", "Equipe da Simone", "Porto Alegre, RS"], [8348737, "R$ 10 mil", "Edson e Marcos", "Fortaleza, CE"],
+  ];
   const foto = (id) => `https://images.pexels.com/photos/${id}/pexels-photo-${id}.jpeg?auto=compress&cs=tinysrgb&w=500`;
   const PROVA = ["Carla, de Recife, pegou 2 pacotes", "João, de Campinas, pegou 1 pacote", "Débora, de Manaus, pegou 3 pacotes", "Rafael, de Goiânia, pegou 1 pacote", "Simone, de Porto Alegre, pegou 2 pacotes"];
   // Loja de Prêmios do checkout: compre no site do parceiro e ganhe 30% de volta em créditos
@@ -79,8 +86,8 @@
 
   /* ---------- números comprados (nesta sessão) ---------- */
   // Exemplo: a Maria já tinha 2 números no 68 Prêmios (sorteado em 13/12)
-  const SEMENTE = { "68-premios": 2 };
-  const ler = () => { try { return JSON.parse(sessionStorage.getItem("so:nums")) || { ...SEMENTE }; } catch { return { ...SEMENTE }; } };
+  const SEMENTE = { "68-premios": 2, "bolada-pix": 15 };
+  const ler = () => { try { return { ...SEMENTE, ...(JSON.parse(sessionStorage.getItem("so:nums")) || {}) }; } catch { return { ...SEMENTE }; } };
   const gravar = (o) => { try { sessionStorage.setItem("so:nums", JSON.stringify(o)); } catch {} };
   let QTD = ler();
   const gera = (id, de, n) => {
@@ -291,31 +298,67 @@ ${X.btn2("Aumentar minhas chances", "chances")}`, "so-res")) +
     ];
     const total = itens.reduce((a, i) => a + i.nums.length, 0);
     const parcN = total - MILHAO.nums.length;
+    /* carteira de números: cada sorteio com arte, contagem ao vivo, números em grade de 3 e ações */
+    const tk = (nums) => `<div class="so-tks">${nums.map((n, j) => `<div class="so-bil so-tk" data-n="${n.replace(/\D/g, "")}" style="--i:${j}"><i class="so-holo" aria-hidden="true"></i><span class="so-bil__tx"><small>Nº ${j + 1}</small><b>${n}</b></span></div>`).join("")}</div>`;
+    /* várias provas sociais por sorteio (dados mocados, fixos por sorteio) */
+    const NOMES = [["Carla", "Recife"], ["João", "Campinas"], ["Débora", "Manaus"], ["Rafael", "Goiânia"], ["Simone", "Porto Alegre"], ["Marcos", "Salvador"], ["Patrícia", "Curitiba"], ["Edson", "Belém"]];
+    const provas = (i, fim) => {
+      const h = [...i.id].reduce((a, c) => a + c.charCodeAt(0), 0);
+      const pessoas = fmt(1800 + (h * 37) % 4200), hoje = fmt(300 + (h * 13) % 2100);
+      const nm = (k) => NOMES[(h + k) % NOMES.length];
+      const w = GANHOU[h % GANHOU.length];
+      const lin = fim
+        ? [["🏆", `<b>${w[2]}</b>, de ${w[3].split(" · ")[0]}, ganhou <b>${w[1]}</b>`], ["🎟️", `<b>${pessoas} pessoas</b> concorreram neste sorteio`], ["📺", "Resultado pela <b>Loteria Federal</b>"]]
+        : [["🔥", `<b>${hoje} números</b> vendidos hoje`], ["👥", `<b>${pessoas} pessoas</b> já estão concorrendo`], ["⚡", `<b>${nm(0)[0]}</b>, de ${nm(0)[1]}, pegou <b>${2 + h % 4} números</b> há ${1 + h % 5} min`], ["⚡", `<b>${nm(3)[0]}</b>, de ${nm(3)[1]}, pegou <b>${1 + h % 3} número${h % 3 ? "s" : ""}</b> há ${6 + h % 9} min`], ["🏆", `Último ganhador: <b>${w[2]}</b> · ${w[1]}`]];
+      const fotos = W15.map((_, k) => W15[(h + k) % W15.length]);
+      return `<div class="so-gw"><div class="so-gw__hd"><b>Gente ganhando de verdade</b><small>15 entregas</small></div>
+      <div class="so-gw__hs">${fotos.map(([id, pr, nome, onde], k) => `<a class="so-gw__c ${k % 2 ? "" : "vid"}" data-acao="so_video" style="--k:${k}"><img src="${foto(id)}" alt="${esc(nome)} recebendo o prêmio" loading="lazy"><span class="so-gw__pr">${pr}</span>${k % 2 ? "" : `<span class="so-gw__play" aria-label="Ver vídeo">▶</span><span class="so-gw__dur">0:${dd(18 + (h + k * 7) % 40)}</span>`}<span class="so-gw__tx"><b>${nome}</b><small>${onde}</small></span></a>`).join("")}</div>
+      <div class="so-gw__live"><i></i><span>${lin[fim ? 1 : 2][1]}</span></div>
+      <p class="so-gw__res">${lin[fim ? 0 : 0][1]} · ${lin[1][1]}</p></div>`;
+    };
     const card = (i) => {
       const fim = passou(i.q);
-      const tem = i.nums.length > 0;
-      const tag = fim ? `<em class="x-tag cz">Sorteado</em>` : tem ? `<em class="x-tag ok">Aguardando sorteio</em>` : `<em class="x-tag la">Ainda não concorre</em>`;
-      return `<article class="so-mn ${fim ? "so-mn--fim" : ""}">
-  <a class="so-mn__hd" data-ir="${i.r}"><span class="so-mn__im ${i.ban ? "ban" : ""}"><img src="${i.img}" alt="" ${i.id === "sonhos-buq" ? 'class="so-zoom"' : ""}></span><span class="so-mn__tx"><small class="x-k">${i.k}</small><b>${i.nome}</b><small>${i.d}${fim ? "" : ` · faltam ${T.falta(i.q) || "--"}`}</small></span></a>
-  <div class="so-mn__st">${tag}<span>${tem ? `Você tem <b>${i.nums.length} ${i.nums.length > 1 ? "números" : "número"}</b>` : fim ? "Você não concorreu" : "Você ainda não concorre"}</span></div>
-  ${tem ? bilhetes(i.nums) : fim ? "" : `<a class="x-btn2 so-mn__bt" data-ir="${i.r}">Concorrer · ${PRECO} créditos por número</a>`}
-  ${fim && tem ? `<a class="so-mn__lk" data-ir="ganhadores">Ver ganhadores ›</a>` : ""}
+      const n = i.nums.length;
+      return `<article class="so-mn so-cart ${fim ? "so-mn--fim" : ""}" data-parc="${i.id}">
+  <a class="so-cart__arte ${i.ban ? "ban" : "mil"}" data-ir="${i.r}">${i.ban ? `<img src="${i.img}" alt="" ${i.id === "sonhos-buq" ? 'class="so-zoom"' : ""}>` : `<img class="so-cart__trevo" src="${i.img}" alt=""><span class="so-cart__mil"><small>Sorteio do</small><b>R$ 1 milhão</b><small>em barras de ouro</small></span>`}
+   <span class="x-tag ${fim ? "cz" : "ok"} so-cart__st">${fim ? "Sorteado" : "Concorrendo"}</span></a>
+  <div class="so-cart__bd">
+   <div class="so-cart__tt"><span><small class="x-k">${i.k}</small><b>${i.nome}</b><small>${i.d}${fim ? " · já sorteado" : ""}</small></span><span class="so-cart__q"><b>${n}</b><small>${n > 1 ? "números" : "número"}</small></span></div>
+   ${fim ? "" : `<div class="so-cart__cd"><small>O sorteio começa em</small>${cd(i.q)}</div>`}
+   <button type="button" class="so-cart__ver" data-acao="so_ver" aria-expanded="false"><b>Ver meus números</b><em>${n}</em><span class="so-cart__seta" aria-hidden="true">▾</span></button>
+   <div class="so-cart__dd" hidden>
+    ${tk(i.nums)}
+    <div class="so-cart__ac">
+     ${fim ? `<a class="so-cart__bt so-cart__bt--2" data-ir="ganhadores">Ver resultado</a>` : `<a class="so-cart__bt" data-ir="${i.r}">Comprar mais${T.arr || ""}</a>`}
+    </div>
+    ${provas(i, fim)}
+   </div>
+  </div>
 </article>`;
     };
-    const ag = itens.filter((i) => !passou(i.q)).sort((a, b) => (b.id === "milhao") - (a.id === "milhao") || (b.nums.length > 0) - (a.nums.length > 0) || new Date(a.q) - new Date(b.q));
-    const so = itens.filter((i) => passou(i.q));
+    const ag = itens.filter((i) => !passou(i.q) && i.nums.length).sort((a, b) => (b.id === "milhao") - (a.id === "milhao") || new Date(a.q) - new Date(b.q));
+    const so = itens.filter((i) => passou(i.q) && i.nums.length);
+    const livres = itens.filter((i) => !passou(i.q) && !i.nums.length).sort((a, b) => new Date(a.q) - new Date(b.q));
+    const prox = ag[0];
+    const resumo = `<section class="so-mnr">
+  <div class="so-mnr__l"><small>Meus números</small><b>${total} ${total === 1 ? "número" : "números"} da sorte</b><span>em ${ag.length} ${ag.length === 1 ? "sorteio" : "sorteios"} · ${MILHAO.nums.length} no milhão</span></div>
+  ${prox ? `<div class="so-mnr__p"><small>Próximo: ${prox.nome}</small>${cd(prox.q)}</div>` : ""}
+</section>`;
+    const livresHtml = livres.length ? X.sec("Você ainda pode concorrer", `<div class="so-mini">${livres.map((i) => `<a class="so-mini__li" data-ir="${i.r}"><span class="so-mini__im"><img src="${i.img}" alt="" ${i.id === "sonhos-buq" ? 'class="so-zoom"' : ""}></span><span class="so-mini__tx"><b>${i.nome}</b><small>${i.d} · faltam <em>${T.falta(i.q)}</em></small></span><span class="so-mini__bt"><b>Concorrer${T.arr}</b><small><img src="${ARTE}icones/moeda.webp" alt="">${PRECO}</small></span></a>`).join("")}</div>`) : "";
     return X.pg("Meus números",
-      X.topo({ k: "Meus números", ic: "trevo", t: `${total} números da sorte`, sub: "Todos os sorteios em que você pode concorrer.", dados: [[MILHAO.nums.length, "no milhão", "milhao"], [parcN, "nos parceiros"], [ag.filter((i) => i.nums.length).length, "sorteios ativos"]] }) +
+      resumo +
       `<div class="so-busca"><label>${T.s ? T.s("search", 18) : "🔍"}<input type="search" inputmode="numeric" placeholder="Procurar um número" aria-label="Procurar um número" data-so-busca></label></div>` +
-      X.abas(["Aguardando", "Sorteados", "Todos"], 0, "so-mn") +
-      `<div class="so-mns" data-painel="so-mn">${ag.map(card).join("")}</div>
-<div class="so-mns" data-painel="so-mn" hidden>${so.length ? so.map(card).join("") : X.nota("Nenhum sorteio realizado ainda.")}</div>
-<div class="so-mns" data-painel="so-mn" hidden>${[...ag, ...so].map(card).join("")}</div>
+      X.abas([`Concorrendo (${ag.length})`, `Já sorteados (${so.length})`], 0, "so-mn") +
+      `<div class="so-mns" data-painel="so-mn">${ag.length ? ag.map(card).join("") : X.nota("Você ainda não tem números em sorteios abertos.")}</div>
+<div class="so-mns" data-painel="so-mn" hidden>${so.length ? so.map(card).join("") : X.nota("Nenhum sorteio seu foi realizado ainda.")}</div>
 <p class="so-nada" data-so-nada hidden>Nenhum número seu tem esses dígitos.</p>` +
-      `<div class="so-pad so-pad--mais">${X.btn("Quero mais chances", "chances")}</div>` +
+      livresHtml +
       X.nota("Os números do milhão valem enquanto a assinatura estiver em dia. Resultado pela Loteria Federal."),
       { cls: "so-pg" });
   });
+  X.acoes.so_copiar = (b) => { const t = b.dataset.nums || ""; try { navigator.clipboard && navigator.clipboard.writeText(t); } catch (e) {} X.toast("Números copiados: " + t); };
+  X.acoes.so_ver = (b) => { const c = b.closest(".so-cart"), d = c.querySelector(".so-cart__dd"), on = b.getAttribute("aria-expanded") !== "true"; b.setAttribute("aria-expanded", on); c.classList.toggle("aberto", on); d.hidden = !on; if (on) setTimeout(() => b.scrollIntoView({ behavior: "smooth", block: "start" }), 60); };
+  X.acoes.so_tkmais = (b) => { b.previousElementSibling && b.previousElementSibling.classList.add("so-tks--todos"); b.remove(); };
 
   /* ---------- ganhadores ---------- */
   X.tela("ganhadores", () => X.pg("Ganhadores",
