@@ -186,14 +186,14 @@ ${LOJAS.map(([k, n, d, em, itens]) => `<div class="so-loja" data-loja="${k}" sty
       const bb = barra.querySelector(".so-barra__bt");
       bb.dataset.acao = falta > 0 ? "so_recarga" : "so_concorrer";
       bb.classList.toggle("so-off", q === 0);
-      bb.querySelector('[data-so="bb"]').textContent = falta > 0 ? "Recarregar" : "Concorrer agora";
+      bb.querySelector('[data-so="bb"]').textContent = falta > 0 ? "Eu quero ganhar" : "Concorrer agora";
       barra.classList.remove("x-pulo"); void barra.offsetWidth; barra.classList.add("x-pulo");
     }
     const bt = card.querySelector(".so-ir");
     bt.classList.toggle("so-off", q === 0);
     if (falta > 0) {
       bt.dataset.acao = "so_recarga";
-      set("bt", `Recarregar · faltam ${fmt(falta)}`);
+      set("bt", `Eu quero ganhar · faltam ${fmt(falta)} créditos`);
       set("dica", "Seus créditos não dão para essa quantidade. Recarregue e volte para concorrer.");
     } else {
       bt.dataset.acao = "so_concorrer";
@@ -254,7 +254,7 @@ ${LOJAS.map(([k, n, d, em, itens]) => `<div class="so-loja" data-loja="${k}" sty
       sub: "em barras de ouro",
       extra: cd(MILHAO.q) + `<p class="so-mil__dt">${MILHAO.data} · ${MILHAO.fonte}</p>
 <a class="so-mil__eu" data-ir="meus-numeros"><span><small>Você concorre com</small><b>${MILHAO.nums.length} números</b></span><em class="x-tag ok">Concorrendo</em></a>`,
-      cta: ["Quero mais chances", "chances"],
+      cta: ["Eu quero ganhar", "chances"],
       cta2: ["Meus números", "meus-numeros"],
     });
     return X.pg("Sorteio do milhão",
@@ -265,7 +265,7 @@ ${LOJAS.map(([k, n, d, em, itens]) => `<div class="so-loja" data-loja="${k}" sty
       X.sec("Como você concorre", X.lista([
         { ic: "trevo", t: "Assinatura paga em dia", s: "R$ 20 por mês. Pagando em dia, seus números entram em todo sorteio do milhão." },
         { ic: "presente", t: "Números da sorte no pacote do mês", s: "Cada pacote traz números para o milhão e as viagens." },
-        { ic: "moeda", t: "Mais chances com a recarga", s: "A cada R$ 20 de recarga: 2.000 créditos e +2 números no milhão.", r: "chances" },
+        { ic: "moeda", t: "Mais chances com uma assinatura", s: "Cada assinatura soma números no milhão, créditos e experiências do SBT.", r: "chances" },
         { ic: "⏰", t: `Pago até ${MILHAO.ate}`, s: "entra neste sorteio." },
         { ic: "🎱", t: "Resultado pela Loteria Federal", s: `${fmt(MILHAO.total)} números concorrendo neste sorteio.` },
       ])) +

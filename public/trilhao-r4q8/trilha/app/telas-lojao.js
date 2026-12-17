@@ -105,7 +105,7 @@
       ${X.sec("", X.card(mini(x)))}
       ${X.sec("Seus créditos", X.card(X.kv([["Saldo atual", cr(s0)], ["Esta troca", `<span class="lj-menos">− ${fmt(x.por)}</span>`], ["Saldo depois", falta ? `<span class="lj-menos">faltam ${fmt(-s1)}</span>` : cr(s1)]])))}
       ${entrega}
-      <div class="lj-cta">${falta ? X.btn("Adicionar créditos", "chances") : X.btn("Confirmar troca", "!lj_confirmar")}${X.btn2("Voltar", "!voltar")}</div>
+      <div class="lj-cta">${falta ? X.btn("Eu quero ganhar", "chances") : X.btn("Confirmar troca", "!lj_confirmar")}${X.btn2("Voltar", "!voltar")}</div>
       ${X.nota(`Vão sair ${x.por} créditos do seu saldo de ${fmt(s0)}. A troca vale para a missão “Troque 1 item na Loja”.`)}`);
   }, { on: "loja" });
   X.titulo("resgate", "Confirmar troca");
@@ -147,7 +147,7 @@
     const usados = [...S.pedidos.map((o) => linha(esc(o.nome), "Usado em " + o.data, o.cr)), linha(FLUENCY.nome, "Usado em " + FLUENCY.data, FLUENCY.cr)];
     const painel = (i, itens) => `<div data-painel="lj-ext" ${i ? "hidden" : ""}>${X.lista(itens)}</div>`;
     return X.pg("Extrato de créditos", `
-      ${X.topo({ ic: "moeda", k: "Saldo atual", t: `${fmt(saldo())} créditos`, sub: "Seus créditos para trocar na Loja.", cta: ["Adicionar créditos", "chances"] })}
+      ${X.topo({ ic: "moeda", k: "Saldo atual", t: `${fmt(saldo())} créditos`, sub: "Seus créditos para trocar na Loja.", cta: ["Eu quero ganhar", "chances"] })}
       ${X.abas(["Recebidos", "Utilizados", "Expirados"], 0, "lj-ext")}
       ${X.sec("Movimentação", painel(0, [linha("Pacote de novembro", "Recebido em 26/11/2026", 20, 1)]) + painel(1, usados) + painel(2, [{ ...linha("Créditos de agosto (90 dias)", "Expirou em 24/11/2026", 5), ic: "⏳" }]))}
       ${X.nota("Créditos de pacote valem enquanto a assinatura estiver ativa; os do álbum expiram em 60 dias.")}`, { bal: false });
@@ -255,7 +255,7 @@
       ], "lj-benef"))}
       ${X.nota("Economia estimada com preços de referência.")}
       ${X.sec("Escolha o seu pacote de benefícios", `<p class="lj-sub">Cada pacote extra custa 2.000 créditos e soma chances, figuras e benefícios.</p>
-        <div class="lj-saldo"><span>Seu saldo</span>${cr(saldo())}${X.btn2("Recarregar", "chances")}</div>
+        <div class="lj-saldo"><span>Seu saldo</span>${cr(saldo())}${X.btn2("Eu quero ganhar", "chances")}</div>
         <div class="x-lista lj-pacs">${pac}</div>`)}
       <div class="lj-total"><span><small>Total</small>${cr(total)}</span>${X.btn("Pagar com créditos", "!lj_pagar")}</div>`);
   }, { on: "loja" });
@@ -271,7 +271,7 @@
   };
   X.acoes.lj_pagar = () => {
     if (S.pacote == null) return X.toast("Escolha um pacote para continuar.");
-    if (saldo() < PRECO_PAC) return X.toast(`Faltam ${fmt(PRECO_PAC - saldo())} créditos para este pacote. Toque em Recarregar.`);
+    if (saldo() < PRECO_PAC) return X.toast(`Faltam ${fmt(PRECO_PAC - saldo())} créditos para este pacote. Toque em Eu quero ganhar.`);
     X.toast("Demonstração: pacote adicionado.");
   };
 

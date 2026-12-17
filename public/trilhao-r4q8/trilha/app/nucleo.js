@@ -9,7 +9,7 @@
   const A = "/trilhao-r4q8/app/"; // artes do app do Trilhão (mesmo deploy)
   const FAM = { "7A": "c", "7B": "c", "5A": "m", "5B": "m", "5E": "e", "5F": "f" };
   const NOMES = { "7A": "Carrossel grande", "7B": "Recompensas em carrossel", "5A": "Mosaico + trilha", "5B": "Mosaico + sorteios", "5E": "Mosaico escuro", "5F": "Mosaico sobre vídeo" };
-  const ANTIGAS = new Set(["home", "lojao", "sorteios", "trilha", "chances", "story"]);
+  const ANTIGAS = new Set(["home", "lojao", "sorteios", "trilha", "story"]);
   const esc = (t) => String(t ?? "").replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]);
 
   const X = (window.X = { A, I, C, COIN, s, fmt, esc, FAM, NOMES });

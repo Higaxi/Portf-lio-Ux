@@ -422,12 +422,38 @@
       return { k: "Recarga Trilha", t: "Recarga de créditos", valor: 20, ic: "moeda",
         itens: [["2.000 créditos", "para Loja, sorteios e jogos"], ["+3 números", "no sorteio da Hilux 0 km"], ["+2 números", "no sorteio de R$ 1 milhão"]], volta: "chances" };
     if (m && m.startsWith("pacote-")) {
-      const e = extra(m.slice(7)) || EXTRAS[0];
-      return { k: "Pacote extra · " + e.selo, t: e.titulo, valor: 20, ic: e.ic, itens: e.itens.slice(0, 4).map((i) => [i, ""]), volta: "pacote", e };
+      const anual = m.endsWith("-anual");
+      const e = extra(m.slice(7).replace(/-anual$/, "")) || EXTRAS[0];
+      return { k: (anual ? "Assinatura anual · " : "Assinatura mensal · ") + e.selo, t: e.titulo, valor: anual ? PRECO_ANO : 20, ic: e.ic, itens: e.itens.slice(0, 4).map((i) => [i, ""]), volta: "chances", e };
     }
     const itens = [[BASE.titulo, "plano base · R$ 20"], ...st.extras.map((id) => [extra(id).titulo, "pacote extra · R$ 20"])];
     return { k: "Assinatura mensal", t: "Assinatura Trilha de Prêmios", valor: totalAssinatura(), ic: "presente", itens, volta: "cadastro/pagamento" };
   };
+  /* =====================================================================
+     EU QUERO GANHAR · todas as assinaturas, mensal ou anual (substitui a recarga de créditos)
+     ===================================================================== */
+  const PRECO_ANO = 200; // 12 meses pelo preço de 10
+  let modo = "mensal";
+  X.tela("chances", () => {
+    const anual = modo === "anual";
+    const preco = anual ? `<b>R$ 200</b><small>/ano · sai R$ 16,67/mês</small>` : `<b>R$ 20</b><small>/mês</small>`;
+    const card = (e, i) => `<article class="eq-c ${i === 0 ? "eq-c--top" : ""}" style="--k:${i}">
+  ${i === 0 ? `<span class="eq-c__fita">Mais escolhido</span>` : ""}
+  <div class="eq-c__hd">${X.ico(e.ic)}<span><small>${e.selo}</small><b>${e.titulo}</b><em>${e.resumo}</em></span></div>
+  <ul class="eq-c__l">${e.itens.slice(0, 3).map((x) => `<li>${s("check", 14, 3)}<span>${x}</span></li>`).join("")}</ul>
+  <div class="eq-c__pe"><span class="eq-c__pr">${preco}</span><a class="eq-c__bt" data-ir="pagar/pacote-${e.id}${anual ? "-anual" : ""}">Assinar ${T.arr}</a></div>
+</article>`;
+    return X.pg("Eu quero ganhar", `
+<section class="eq-hero"><small>Eu quero ganhar</small><h2>Escolha sua assinatura e concorra todo mês</h2><p>Cada assinatura soma números da sorte no sorteio de R$ 1 milhão, créditos e experiências do SBT.</p>
+  <div class="eq-modo" role="tablist"><button type="button" role="tab" class="${anual ? "" : "on"}" aria-selected="${!anual}" data-acao="eq_modo" data-m="mensal">Mensal</button><button type="button" role="tab" class="${anual ? "on" : ""}" aria-selected="${anual}" data-acao="eq_modo" data-m="anual">Anual <em>2 meses grátis</em></button></div>
+</section>
+<div class="eq-live"><i></i><span>João, de Campinas, assinou o +SBT · <b>2.341 assinaturas hoje</b></span></div>
+<div class="eq-lista">${EXTRAS.map(card).join("")}</div>
+${X.nota(anual ? "Anual: 12 meses pelo preço de 10, cobrado uma vez por Pix ou cartão. Cancele quando quiser." : "Mensal: cobrado todo mês por Pix ou cartão. Cancele quando quiser.")}`);
+  });
+  X.titulo("chances", "Eu quero ganhar");
+  X.acoes.eq_modo = (b) => { modo = b.dataset.m; const sc = T.ph.querySelector(".sc"); const y = sc ? sc.scrollTop : 0; T.render(); const n = T.ph.querySelector(".sc"); if (n) n.scrollTop = y; };
+
   const pixCodigo = (m, v) => `00020126580014br.gov.bcb.pix0136trilhadepremios-demo-${(m || "assinatura").slice(0, 12)}520400005303986540${String(v.toFixed(2)).length}${v.toFixed(2)}5802BR5917TRILHA DE PREMIOS6009SAO PAULO62070503***6304DEM0`;
 
   X.tela("pagar", (arg) => {
