@@ -1237,3 +1237,34 @@ canvas.conf{position:absolute;inset:0;z-index:60;pointer-events:none}
 .hxhero .pre{margin-top:178px!important}
 .hxhero::before{background:linear-gradient(180deg,rgba(0,26,64,.45) 0%,rgba(0,26,64,0) 14%,rgba(0,26,64,0) 40%,rgba(0,20,50,.6) 60%,rgba(0,20,50,.9) 85%)!important}.hxbg{filter:none!important}
 .hxbg img{height:52%;object-position:62% 80%}.hxhero .pre{margin-top:205px!important}.hxhero::before{background:linear-gradient(180deg,rgba(0,26,64,.45) 0%,rgba(0,26,64,0) 14%,rgba(0,26,64,0) 38%,rgba(0,20,50,.85) 52%,rgba(0,20,50,.95) 85%)!important}
+
+/* compra: somar +1/+5/+10/+100 e quantidade editável ao lado do botão */
+.qq-dica{margin-top:2px;font:600 12.5px Public;color:var(--cinza)}
+.qq button.pop{animation:qqPop .35s cubic-bezier(.34,1.56,.64,1)}
+@keyframes qqPop{40%{transform:scale(1.08);border-color:var(--lar);background:#fff4ec;color:var(--lar2)}}
+.fixa-q{display:flex;gap:10px;align-items:center}
+.qtbar{display:flex;align-items:center;height:56px;border-radius:18px;background:#fff;box-shadow:0 0 0 2px var(--linha),0 10px 20px -12px rgba(0,26,64,.5);flex-shrink:0}
+.qtbar button{width:38px;height:100%;border:0;background:none;font:700 24px/1 Kumbh;color:var(--azul);cursor:pointer}
+.qtbar input{width:58px;height:100%;border:0;background:none;text-align:center;font:800 22px Kumbh;color:var(--noite);-moz-appearance:textfield;outline:none}
+.qtbar input::-webkit-outer-spin-button,.qtbar input::-webkit-inner-spin-button{-webkit-appearance:none;margin:0}
+.qtbar:focus-within{box-shadow:0 0 0 2px var(--lar),0 10px 20px -12px rgba(222,53,0,.6)}
+.fixa-q .pill{flex:1;min-width:0;height:56px;font-size:15px;white-space:nowrap}
+
+/* SBT de Prêmios: sorteio de Natal em destaque */
+.sbtbg img{height:100%!important;object-position:50% 30%!important}
+.sbthero::before{background:linear-gradient(180deg,rgba(0,26,64,.35) 0%,rgba(0,26,64,0) 20%,rgba(0,20,50,.55) 45%,rgba(0,20,50,.92) 75%)!important}
+.sbthero .am-c{z-index:0}
+.sbthero .pre{margin-top:64px!important}
+.sbt-v{font:900 58px/.95 Kumbh;letter-spacing:-.03em;background:linear-gradient(180deg,#FFF6D6,#FFD866 45%,#E9A520);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 4px 14px rgba(0,0,0,.5));animation:amPulsa 2.4s ease-in-out infinite}
+.sbt-v span{font-size:28px;vertical-align:.7em;margin-right:4px}
+.sbt-sub{margin-top:12px;font:600 13.5px/1.4 Public;color:rgba(255,255,255,.88)}.sbt-sub b{color:#FFE08A}
+.sbt-combos{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:16px}
+.sbt-combos a{position:relative;display:flex;flex-direction:column;align-items:center;gap:2px;padding:10px 4px;border-radius:14px;background:rgba(255,255,255,.1);box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.18);color:#fff;text-decoration:none}
+.sbt-combos a.on{background:linear-gradient(180deg,#FFE08A,#F5B83D);color:#3a2300;box-shadow:0 8px 18px -8px rgba(245,184,61,.9)}
+.sbt-combos b{font:800 15px Kumbh}.sbt-combos small{font:700 11.5px Public;opacity:.8}
+.sbt-combos em{position:absolute;top:-9px;left:50%;transform:translateX(-50%);padding:1px 7px;border-radius:6px;background:var(--lar);color:#fff;font:800 9.5px/16px Public;font-style:normal;white-space:nowrap}
+
+/* rodapé: logo SBT */
+.nav .ic-sbt{width:26px;height:26px;filter:drop-shadow(0 2px 4px rgba(0,0,0,.35))}
+.sbthero .pre{margin-bottom:6px!important}
+.sbt-v{line-height:1.05;padding-top:4px}

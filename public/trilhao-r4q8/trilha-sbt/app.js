@@ -7,6 +7,7 @@ const brl = n => "R$ " + n.toLocaleString("pt-BR", { minimumFractionDigits: 2, m
 
 /* ---------- ícones ---------- */
 const I = {
+  sbt: '<svg class="ic-sbt" viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="15" fill="#fff"/><path d="M16 1a15 15 0 0115 15H16z" fill="#E4002B"/><path d="M31 16a15 15 0 01-15 15V16z" fill="#0057B8"/><path d="M16 31A15 15 0 011 16h15z" fill="#00A651"/><path d="M1 16A15 15 0 0116 1v15z" fill="#FFC20E"/><circle cx="16" cy="16" r="10.2" fill="#fff"/><text x="16" y="19.6" text-anchor="middle" font-family="Kumbh,Arial,sans-serif" font-weight="900" font-size="9.6" fill="#002F6C" letter-spacing="-.3">SBT</text></svg>',
   bilhete: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8a2 2 0 002-2h14a2 2 0 002 2v2a2 2 0 000 4v2a2 2 0 00-2 2H5a2 2 0 00-2-2v-2a2 2 0 000-4z"/><path d="M10 7v2M10 11v2M10 15v2"/></svg>',
   ranking: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M8 21h8M12 17v4M7 4h10v5a5 5 0 01-10 0z"/><path d="M17 6h3v1a4 4 0 01-3 4M7 6H4v1a4 4 0 003 4"/></svg>',
   seta: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>',
@@ -56,8 +57,9 @@ const tiles = () => `<div class="ben3">
 
 
 /* ---------- prova social: 15 ganhadores por sorteio ---------- */
-const PREMIO = { milhao: "R$ 1 milhão", hilux: "Hilux 0 km", cruzeiro: "Cruzeiro", "10mil": "R$ 10 mil", "100dia": "R$ 100" };
+const PREMIO = { sbt: "SBT de Prêmios", milhao: "R$ 1 milhão", hilux: "Hilux 0 km", cruzeiro: "Cruzeiro", "10mil": "R$ 10 mil", "100dia": "R$ 100" };
 const QUANDO = {
+  sbt: ["13/12", "06/12", "29/11", "22/11", "15/11", "08/11", "01/11", "25/10", "18/10", "11/10", "04/10", "27/09", "20/09", "13/09", "06/09"],
   milhao: ["nov/26", "out/26", "set/26", "ago/26", "jul/26", "jun/26", "mai/26", "abr/26", "mar/26", "fev/26", "jan/26", "dez/25", "nov/25", "out/25", "set/25"],
   hilux: ["29/11", "25/10", "27/09", "30/08", "26/07", "28/06", "31/05", "26/04", "29/03", "22/02", "25/01", "28/12", "30/11", "26/10", "28/09"],
   cruzeiro: ["30/11", "31/10", "30/09", "31/08", "31/07", "30/06", "31/05", "30/04", "31/03", "28/02", "31/01", "31/12", "30/11", "31/10", "30/09"],
@@ -65,7 +67,7 @@ const QUANDO = {
   "100dia": ["hoje 21h", "hoje 20h", "hoje 19h", "hoje 18h", "hoje 17h", "hoje 16h", "hoje 15h", "hoje 14h", "hoje 13h", "hoje 12h", "ontem 21h", "ontem 20h", "ontem 19h", "ontem 18h", "ontem 17h"],
 };
 function provas(id) {
-  const off = { milhao: 0, hilux: 3, cruzeiro: 6, "10mil": 9, "100dia": 12 }[id] || 0;
+  const off = { sbt: 4, milhao: 0, hilux: 3, cruzeiro: 6, "10mil": 9, "100dia": 12 }[id] || 0;
   const lista = Array.from({ length: 15 }, (_, i) => GANH[(i + off) % GANH.length]);
   const cards = lista.map(([foto, , n, c], i) => `<div class="pv"><img src="ganhadores/${foto}.jpg" alt="" loading="lazy"><span class="t">${PREMIO[id]}</span><div class="n"><b>${n}</b><small>${c} · ${QUANDO[id][i]}</small></div><span class="sel">${G.ok}Entregue</span></div>`).join("");
   const tit = id === "milhao" ? `Veja os ganhadores <em>do milhão</em>` : `Quem já ganhou <em>${PREMIO[id]}</em>`;
@@ -100,6 +102,7 @@ function proxHora() { const d = agora(); const x = new Date(d); const h = d.getH
 /* ---------- dados ---------- */
 const SORTEIOS = [
   { id: "milhao", nome: "R$ 1 milhão", sub: "em barras de ouro", img: "img/ouro.webp", quando: "Sábado, 26/12 · 20h", alvo: () => new Date("2026-12-26T20:00:00-03:00"), so: true },
+  { id: "sbt", nome: "SBT de Prêmios", sub: "mais de R$ 450 mil em prêmios e até R$ 10 mil no Pião", img: "img/fogos2.webp", quando: "Sábado, 20/12 · 13h", alvo: () => new Date("2026-12-20T13:00:00-03:00"), preco: 200, vend: 72, rot: "Especial de Natal" },
   { id: "hilux", nome: "Hilux 0 km", sub: "cabine dupla, emplacada e com tanque cheio", img: "img/hilux.webp", quando: "Domingo, 27/12 · 20h", alvo: () => new Date("2026-12-27T20:00:00-03:00"), preco: 250, vend: 87, rot: "O mais pedido" },
   { id: "cruzeiro", nome: "Cruzeiro com tudo pago", sub: "você e mais 1, cabine com varanda, comida e bebida liberadas", img: "img/cruzeiro.webp", quando: "Quinta, 31/12 · 20h", alvo: () => new Date("2026-12-31T20:00:00-03:00"), preco: 250, vend: 72, rot: "Virada no mar" },
   { id: "10mil", nome: "R$ 10 mil", sub: "toda semana, direto no seu Pix", img: "img/dez-mil.webp", quando: "Toda sexta · 20h", alvo: proxSexta, preco: 100, vend: 64, rot: "Toda semana" },
@@ -152,7 +155,7 @@ const JOGOS = [
 function gerar(n, seed) { const a = []; let x = seed; for (let i = 0; i < n; i++) { x = (x * 9301 + 49297) % 233280; a.push(String(100000 + (x * 7 + i * 3517) % 899999).replace(/(\d{3})(\d{3})/, "$1.$2")); } return a; }
 const ST = {
   cred: 560,
-  nums: { milhao: gerar(3, 11), hilux: gerar(42, 23), cruzeiro: [], "10mil": gerar(20, 41), "100dia": gerar(10, 53) },
+  nums: { sbt: [], milhao: gerar(3, 11), hilux: gerar(42, 23), cruzeiro: [], "10mil": gerar(20, 41), "100dia": gerar(10, 53) },
   pilha: [], qtAss: 1,
 };
 const totalNums = () => Object.values(ST.nums).reduce((a, b) => a + b.length, 0);
@@ -187,7 +190,7 @@ T.home = () => `${topo()}${urg()}<div class="sc">
     <p class="sub">Cada assinatura de <b>R$ 14,99</b> vale <b>1 número</b> no milhão e <b>2 números</b> na Hilux. Resultado pela Loteria Federal.</p>
     <div class="ctas">
       <a class="bt o pulse" data-go="assinar">Quero ganhar!</a>
-      <a class="bt w" data-go="outros">Outros sorteios <span class="pill-n">4</span></a>
+      <a class="bt w" data-go="numeros">Meus números <span class="pill-n">${totalNums()}</span></a>
     </div>
     <div class="relo"><div class="tt"><span>Faltam para o sorteio</span><b>Sáb 26/12 · 20h</b></div><div class="cdd" data-cd="milhao" data-f="cdd"><div><b>00</b><small>dias</small></div><div><b>00</b><small>horas</small></div><div><b>00</b><small>min</small></div><div><b>00</b><small>seg</small></div></div></div>
   </section>
@@ -196,7 +199,7 @@ T.home = () => `${topo()}${urg()}<div class="sc">
     <div class="kick">Tudo num toque</div>
     <div class="g4">
       <a class="b4 rv" style="--c1:#FF8A3D;--c2:#DE3500;--c3:#9e2600;--d:0" data-go="shop"><img class="bgf" src="img/bt-shop.webp" alt="" loading="lazy"><span class="tinta"></span><span class="ch tx"><b>Entrega</b><small>grátis</small></span><b>Shop</b><small>Troque créditos por prêmios</small><span class="go">${I.seta}</span></a>
-      <a class="b4 rv" style="--c1:#2f6fe0;--c2:#002F6C;--c3:#001A40;--d:1" data-go="numeros"><img class="bgf" src="img/bt-numeros.webp" alt="" loading="lazy"><span class="tinta"></span><span class="ch vivo"><b data-nums>${totalNums()}</b><small>números</small></span><b>Meus Números</b><small>Seus números da sorte</small><span class="go">${I.seta}</span></a>
+      <a class="b4 rv b4sbt" style="--c1:#2f6fe0;--c2:#002F6C;--c3:#001A40;--d:1" data-go="outros"><img class="bgf" src="img/fogos.webp" alt="" loading="lazy"><span class="tinta"></span><span class="ch vivo"><b>R$ 450</b><small>mil</small></span><b>SBT de Prêmios</b><small>Especial de Natal · 20/12</small><span class="go">${I.seta}</span></a>
       <a class="b4 rv" style="--c1:#7a3cff;--c2:#3d0fa8;--c3:#26066b;--d:2" data-go="jogos"><img class="bgf" src="img/bt-jogos.webp" alt="" loading="lazy"><span class="tinta"></span><span class="ch tx"><b>Desafie</b><small>seus amigos</small></span><b>Jogos</b><small>Jogue e ganhe na hora</small><span class="go">${I.seta}</span></a>
       <a class="b4 rv" style="--c1:#13b83a;--c2:#007a14;--c3:#004f0c;--d:3" data-go="parceiros"><img class="bgf" src="img/bt-parceiros.webp" alt="" loading="lazy"><span class="tinta"></span><span class="ch tx verde"><b>Ganhe</b><small>créditos</small></span><b>Parceiros</b><small>Compre e ganhe créditos</small><span class="go">${I.seta}</span></a>
     </div>
@@ -271,18 +274,19 @@ const soBig = ids => `<div class="sobig">${ids.map(id => { const s = S(id), n = 
   <span class="mncd"><i>Faltam</i><span class="mcdd" data-cd="${id}">${["dias", "horas", "min", "seg"].map(u => `<span><b>00</b><small>${u}</small></span>`).join("")}</span></span>
   <span class="sob-bt"><span>${s.preco} créditos por número</span><b>Participar${seta()}</b></span></a>`; }).join("")}</div>`;
 
-T.outros = () => { const s = S("hilux"), n = ST.nums.hilux.length; return `${topo("Outros sorteios")}<div class="sc" style="padding-bottom:120px">
-  <section class="palco mlhero hxhero on">
-    <div class="bg hxbg"><img src="img/hilux.webp" alt="Hilux 0 km"></div>
-    <span class="ao"><i></i>Próximo sorteio · ${s.quando}</span>
-    <p class="pre">Você pode levar uma</p>
-    <h2 class="hx-nome">Hilux 0 km</h2>
-    <p class="pos">emplacada e de tanque cheio</p>
-    <div class="relo"><div class="tt"><span>Faltam para o sorteio</span><b>Dom 27/12 · 20h</b></div><div class="cdd" data-cd="hilux" data-f="cdd"><div><b>00</b><small>dias</small></div><div><b>00</b><small>horas</small></div><div><b>00</b><small>min</small></div><div><b>00</b><small>seg</small></div></div></div>
-    <div class="barra hx-barra"><i data-w="${s.vend}"></i></div><div class="barra-tx hx-btx"><span><b>${s.vend}%</b> dos números já saíram</span><span>corre que tá acabando</span></div>
-    <div class="ctas hx-ctas"><a class="bt o pulse" data-go="sorteio" data-id="hilux">Participar · ${s.preco} créditos</a><span class="hx-seus">${n ? `Você já tem <b>${n} números</b> na Hilux` : "Você ainda não tem números na Hilux"}</span></div>
+T.outros = () => { const s = S("sbt"), n = ST.nums.sbt.length; return `${topo("SBT de Prêmios")}<div class="sc" style="padding-bottom:120px">
+  <section class="palco mlhero hxhero sbthero on">
+    <div class="bg hxbg sbtbg"><img src="img/fogos2.webp" alt=""></div><span class="am-c" style="--x:6%;--w:56px;--d:0s;--t:6.2s;--g:-20deg"><img src="img/nota100.webp" alt=""></span><span class="am-c" style="--x:78%;--w:64px;--d:1.6s;--t:6.8s;--g:25deg"><img src="img/nota100.webp" alt=""></span><span class="am-c" style="--x:88%;--w:50px;--d:3.1s;--t:7.4s;--g:-35deg"><img src="img/nota100.webp" alt=""></span><span class="am-c" style="--x:20%;--w:46px;--d:4.2s;--t:7.8s;--g:40deg"><img src="img/nota100.webp" alt=""></span><span class="am-c" style="--x:64%;--w:52px;--d:2.4s;--t:6.4s;--g:-10deg"><img src="img/nota100.webp" alt=""></span>
+    <span class="ao"><i></i>Especial de Natal · sorteio 20/12 às 13h</span>
+    <p class="pre">Seu presente pode ser</p>
+    <h2 class="sbt-v"><span>R$</span>300 mil</h2>
+    <p class="pos">nesse Natal</p>
+    <p class="sbt-sub">Mais de <b>R$ 450 mil em prêmios</b> e até <b>R$ 10 mil no Pião</b></p>
+    <div class="relo"><div class="tt"><span>Faltam para o sorteio</span><b>Sáb 20/12 · 13h</b></div><div class="cdd" data-cd="sbt" data-f="cdd"><div><b>00</b><small>dias</small></div><div><b>00</b><small>horas</small></div><div><b>00</b><small>min</small></div><div><b>00</b><small>seg</small></div></div></div>
+    <div class="sbt-combos">${[[7, "R$ 13,93"], [15, "R$ 29,85", 1], [25, "R$ 49,75"]].map(([q, v, on]) => `<a class="${on ? "on" : ""}" data-go="sorteio" data-id="sbt">${on ? "<em>mais pedido</em>" : ""}<b>${q} títulos</b><small>${v}</small></a>`).join("")}</div>
+    <div class="ctas hx-ctas"><a class="bt o pulse" data-go="sorteio" data-id="sbt">Participar · R$ 1,99 por título</a><span class="hx-seus">${n ? `Você já tem <b>${n} títulos</b> neste sorteio` : "Você ainda não tem títulos neste sorteio"}</span></div>
   </section>
-  <section class="sec"><div class="sh"><h2>Outros <em>sorteios</em></h2></div>${soBig(["cruzeiro", "10mil", "100dia"])}</section>
+  <section class="sec"><div class="sh"><h2>Outros <em>sorteios</em></h2></div>${soBig(["hilux", "cruzeiro", "10mil", "100dia"])}</section>
   <div class="vazio-sh"></div></div>`; };
 
 T.assinar = () => `${topo("Assinatura")}<div class="sc">
@@ -341,18 +345,18 @@ T.sorteio = p => {
       <details><summary>Os créditos expiram?</summary><p>Não. Os 1.500 créditos ficam na sua conta para usar no Shop, nos jogos e nos outros sorteios.</p></details>
     </section>
     </div><div class="fixa"><a class="pill o full" data-folha-ass><span>Quero mais números</span>${seta()}</a></div>`; }
-  const op = [1, 3, 5, 10];
+  const op = [1, 5, 10, 100];
   return `${topo(s.nome)}<div class="sc" style="padding-bottom:160px">
     <div class="ckh"><img src="${s.img}" alt=""><div class="ckt"><span class="rot">${s.rot}</span><h2>${s.nome}</h2><p>${s.sub} · ${s.quando}</p></div></div>
     <div class="ck">${cdBox(s.id)}
       <div class="barra" style="background:var(--linha)"><i data-w="${s.vend}"></i></div><div class="barra-tx" style="color:var(--cinza)"><span><b style="color:var(--noite)">${s.vend}%</b> dos números já saíram</span><span>corre que tá acabando</span></div>
-      <h3 style="margin-top:20px;font:800 18px Kumbh">Quantos números você quer?</h3>
-      <div class="qq">${op.map((q, i) => `<button data-n="${q}" class="${i === 1 ? "on" : ""}">${i === 2 ? "<em>mais chance</em>" : ""}${q}<small>${fmt(q * s.preco)} cr</small></button>`).join("")}</div>
+      <h3 style="margin-top:20px;font:800 18px Kumbh">Quantos números você quer?</h3><p class="qq-dica">Toque para somar ou digite a quantidade lá embaixo</p>
+      <div class="qq">${op.map((q, i) => `<button data-add="${q}">${i === 2 ? "<em>mais chance</em>" : ""}+${q}<small>${fmt(q * s.preco)} cr</small></button>`).join("")}</div>
       <div class="resumo"><div><span>Seus créditos</span><b data-cred>${fmt(ST.cred)}</b></div><div><span>Custo</span><b data-custo>${fmt(3 * s.preco)}</b></div><div><span>Depois</span><b data-dep style="${ST.cred < 3 * s.preco ? "color:var(--lar2)" : ""}">${ST.cred < 3 * s.preco ? "faltam " + fmt(3 * s.preco - ST.cred) : fmt(ST.cred - 3 * s.preco)}</b></div></div>
     </div>
     <section class="sec lojasec"><div class="sh"><h2>Compre e <em>ganhe créditos</em></h2></div><p class="lsub">Compre nas lojas parceiras, receba <b>30% de volta</b> em créditos e pegue mais números neste sorteio.</p>${lojaParc()}</section>
     ${provas(s.id)}</div>
-    <div class="fixa"><a class="pill o full" data-pegar="${s.id}"><span><span data-pv>${ST.cred < 3 * s.preco ? "Ganhar créditos e pegar" : "Pegar"}</span> <span data-qn2>3</span> números</span>${seta()}</a></div>`;
+    <div class="fixa fixa-q"><div class="qtbar"><button data-q="-1" aria-label="Menos 1">−</button><input type="number" inputmode="numeric" min="1" max="9999" value="3" data-qtd aria-label="Quantidade de números"><button data-q="1" aria-label="Mais 1">+</button></div><a class="pill o" data-pegar="${s.id}"><span><span data-pv>${ST.cred < 3 * s.preco ? "Ganhar créditos e pegar" : "Pegar"}</span> <span data-qn2>3</span></span>${seta()}</a></div>`;
 };
 
 T.parcSorteio = p => { const [id, n] = PARC.find(x => x[0] === p.id); return `${topo(n)}<div class="sc" style="padding-bottom:150px">
@@ -393,7 +397,7 @@ T.parceiros = (p = {}) => `${topo("Parceiros")}<div class="sc">${p.falta ? `<div
   </section><div class="vazio-sh"></div></div>`;
 
 /* ---------- navegação ---------- */
-const NAV = [["home", "Início", I.casa], ["numeros", "Meus números", I.bilhete], ["assinar", "", ""], ["shop", "Shop", I.sacola], ["social", "Social", I.social]];
+const NAV = [["home", "Início", I.casa], ["outros", "SBT", I.sbt], ["assinar", "", ""], ["shop", "Shop", I.sacola], ["social", "Social", I.social]];
 function navHTML(atual) {
   return NAV.map(([id, n, ic]) => id === "assinar"
     ? `<a class="mid" data-go="assinar" aria-label="Assinar"><span>${token("nv")}</span></a>`
@@ -470,7 +474,24 @@ function ligar(tela) {
   $$(".bil", tela).forEach(b => b.addEventListener("pointerleave", () => b.style.transform = ""));
   // quantidade da compra de números
   const qq = $(".qq", tela);
-  if (qq) qq.addEventListener("click", e => { const b = e.target.closest("button"); if (!b) return; $$("button", qq).forEach(x => x.classList.toggle("on", x === b)); const s = S(atual.p.id); const n = +b.dataset.n; $("[data-custo]", tela).textContent = fmt(n * s.preco); $("[data-dep]", tela).textContent = fmt(ST.cred - n * s.preco); $("[data-qn2]", tela).textContent = n; $("[data-pv]", tela).textContent = ST.cred - n * s.preco < 0 ? "Ganhar créditos e pegar" : "Pegar"; const dp = $("[data-dep]", tela); const r = ST.cred - n * s.preco; dp.textContent = r < 0 ? "faltam " + fmt(-r) : fmt(r); dp.style.color = r < 0 ? "var(--lar2)" : ""; });
+  const qi = $("[data-qtd]", tela);
+  if (qi) {
+    const s = S(atual.p.id);
+    const upd = v => {
+      const n = Math.max(1, Math.min(9999, Math.floor(+v || 1)));
+      if (String(n) !== qi.value) qi.value = n;
+      const r = ST.cred - n * s.preco;
+      $("[data-custo]", tela).textContent = fmt(n * s.preco); $("[data-qn2]", tela).textContent = n;
+      $("[data-pv]", tela).textContent = r < 0 ? "Ganhar créditos e pegar" : "Pegar";
+      const dp = $("[data-dep]", tela); dp.textContent = r < 0 ? "faltam " + fmt(-r) : fmt(r); dp.style.color = r < 0 ? "var(--lar2)" : "";
+    };
+    if (qq) qq.addEventListener("click", e => { const b = e.target.closest("button[data-add]"); if (!b) return; b.classList.remove("pop"); void b.offsetWidth; b.classList.add("pop"); upd(+qi.value + +b.dataset.add); });
+    $$("[data-q]", tela).forEach(b => b.addEventListener("click", () => upd(+qi.value + +b.dataset.q)));
+    qi.addEventListener("input", () => { if (qi.value !== "") upd(qi.value); });
+    qi.addEventListener("blur", () => upd(qi.value));
+    qi.addEventListener("focus", () => qi.select());
+    upd(qi.value);
+  }
 }
 function suave() {
   const d = alvoY - sc.scrollTop;
@@ -526,7 +547,7 @@ document.addEventListener("click", e => {
   const sq = t.closest("[data-sq]"); if (sq) { ST.qtAss = Math.max(1, Math.min(20, ST.qtAss + +sq.dataset.sq)); return attFolha(); }
   const q = t.closest("[data-q]"); if (q) { ST.qtAss = Math.max(1, Math.min(10, ST.qtAss + +q.dataset.q)); const tl = q.closest(".tela"); $("[data-qv]", tl).textContent = ST.qtAss + "×"; const q2 = $("[data-qv2]", tl); if (q2) q2.textContent = ST.qtAss + "×"; const md = $("[data-med]", tl); if (md) md.style.setProperty("--m", ST.qtAss / 10); $("[data-qp]", tl).textContent = brl(14.99 * ST.qtAss); $("[data-qc]", tl).textContent = fmt(1500 * ST.qtAss) + " créditos"; $("[data-qn]", tl).textContent = ST.qtAss + (ST.qtAss > 1 ? " números" : " número") + " no milhão"; return; }
   if (t.closest("[data-assinar]")) { fechaFolha(); const n = ST.qtAss; ST.cred += 1500 * n; const novos = gerar(n, Date.now() % 997); ST.nums.milhao.push(...novos); if (ST.nums.hilux) ST.nums.hilux.push(...gerar(2 * n, (Date.now() + 7) % 991)); ST.qtAss = 1; confete(); return ir("ok", { t: "Assinatura feita!", d: `Você ganhou ${fmt(1500 * n)} créditos, ${n} ${n > 1 ? "números" : "número"} no sorteio de R$ 1 milhão e ${2 * n} números na Hilux.`, nums: novos, s: "R$ 1 milhão", ic: "bilhete" }); }
-  const pg = t.closest("[data-pegar]"); if (pg) { const s = S(pg.dataset.pegar); const n = +($(".qq button.on")?.dataset.n || 3); const custo = n * s.preco; if (custo > ST.cred) { aviso(`Faltam ${fmt(custo - ST.cred)} créditos · compre nos parceiros e ganhe 30% de volta`); return ir("parceiros", { falta: custo - ST.cred, s: s.id }); } ST.cred -= custo; const novos = gerar(n, Date.now() % 991); ST.nums[s.id].push(...novos); confete(); return ir("ok", { t: "Números garantidos!", d: `Você está concorrendo a ${s.nome}. Boa sorte!`, nums: novos, s: s.nome }); }
+  const pg = t.closest("[data-pegar]"); if (pg) { const s = S(pg.dataset.pegar); const n = Math.max(1, Math.floor(+($("[data-qtd]")?.value || 3))); const custo = n * s.preco; if (custo > ST.cred) { aviso(`Faltam ${fmt(custo - ST.cred)} créditos · compre nos parceiros e ganhe 30% de volta`); return ir("parceiros", { falta: custo - ST.cred, s: s.id }); } ST.cred -= custo; const novos = gerar(n, Date.now() % 991); ST.nums[s.id].push(...novos); confete(); return ir("ok", { t: "Números garantidos!", d: `Você está concorrendo a ${s.nome}. Boa sorte!`, nums: novos, s: s.nome }); }
   const pp = t.closest("[data-pegarp]"); if (pp) { if (ST.cred < 250) { aviso(`Faltam ${fmt(250 - ST.cred)} créditos · compre nos parceiros e ganhe 30% de volta`); return ir("parceiros", { falta: 250 - ST.cred }); } ST.cred -= 250; confete(); return ir("ok", { t: "Número garantido!", d: "Você já está no sorteio do parceiro.", nums: gerar(1, Date.now() % 983), s: "Parceiro" }); }
   const jg = t.closest("[data-jogo]"); if (jg) { fechaFolha(); return ir("jogo", { id: jg.dataset.jogo }); }
   const pr = t.closest("[data-prod]"); if (pr) return folha(SHOP[+pr.dataset.prod]);
