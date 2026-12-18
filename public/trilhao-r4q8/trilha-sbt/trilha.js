@@ -333,12 +333,19 @@ function telaSocial() {
   const rk = [...S.amigos.map(id => [id, PESSOAS[id][0], PESSOAS[id][5]]), ["eu", "Você", E.xp]].sort((a, b) => b[2] - a[2]);
   const ranking = `<h3 class="mis-h">Ranking dos amigos · XP da trilha</h3><ol class="srank">${rk.map(([id, n, xp], i) => `<li class="${id === "eu" ? "eu" : ""} ${i < 3 ? "top" : ""}"><em>${i + 1}º</em>${id === "eu" ? `<span class="sav eu"><img src="img/face-1.svg" alt=""></span>` : av(id)}<b>${n}</b><span>${fmt(xp)} XP</span></li>`).join("")}</ol>`;
   return `${A.topo("Social")}<div class="sc">
-    <section class="so-hero cv-hero"><span class="cv-luz" aria-hidden="true"></span>
-      <small>Indique e ganhe</small><h2>Convide um amigo</h2>
-      <div class="cv-ganho">${A.token()}<div><b>500 créditos</b><span>por cada amigo que entrar na plataforma e fizer uma assinatura</span></div></div>
-      <ol class="cv-passos"><li><i>1</i>Mande seu link</li><li><i>2</i>O amigo assina</li><li><i>3</i>Você ganha 500</li></ol>
-      <div class="so-bts"><button class="pill o" data-tr="convite">${ic.link}Convidar amigo</button><button class="so-link" data-tr="addamigo">${ic.mais}Adicionar</button></div>
-      <div class="mis-d"><div><b>2</b><small>amigos assinaram</small></div><div><b>1.000</b><small>créditos ganhos</small></div><div><b>1</b><small>aguardando</small></div></div></section>
+    <section class="cvx">
+      <div class="cvx-foto"><img src="ganhadores/6913298.jpg" alt="Amigos comemorando"><span class="cvx-sh"></span>
+        <span class="cvx-tag">Indique e ganhe</span>
+        <div class="cvx-tt"><h2>Convide um amigo</h2><p>Ganhe <b>500 créditos</b> para cada amigo que entrar e assinar</p></div>
+        <span class="cvx-moeda">${A.token()}<b>+500</b></span></div>
+      <div class="cvx-corpo">
+        <div class="cvx-link"><span>${ic.link}trilhadepremios.com.br/c/maria</span><button data-tr="convite">Copiar</button></div>
+        <button class="pill o full cvx-bt" data-tr="convite"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12v7a1 1 0 001 1h14a1 1 0 001-1v-7M16 6l-4-4-4 4M12 2v13"/></svg>Enviar convite</button>
+        <ol class="cvx-passos"><li><i>1</i><span>Envie seu link</span></li><li><i>2</i><span>Amigo assina por R$ 14,99</span></li><li><i>3</i><span>Você ganha 500 créditos</span></li></ol>
+        <div class="cvx-st"><div><b>2</b><small>amigos assinaram</small></div><div><b>1.000</b><small>créditos ganhos</small></div><div><b>1</b><small>aguardando</small></div></div>
+        <button class="cvx-add" data-tr="addamigo">${ic.mais}Adicionar amigo pelo nome</button>
+      </div>
+    </section>
     <div class="mis-ab tres"><button class="${aba === 0 ? "on" : ""}" data-tr="saba" data-a="0">Amigos${S.recebidos.length ? ` <em>${S.recebidos.length}</em>` : ""}</button><button class="${aba === 1 ? "on" : ""}" data-tr="saba" data-a="1">Grupos${S.convitesGrupo.length ? ` <em>${S.convitesGrupo.length}</em>` : ""}</button><button class="${aba === 2 ? "on" : ""}" data-tr="saba" data-a="2">Ranking</button></div>
     <section class="sec mis-s">${[amigos, grupos, ranking][aba]}</section>
     <div class="vazio-sh"></div></div>`;
@@ -476,17 +483,21 @@ E.fogo = 6;
 const FOGO = `<svg class="fogo" viewBox="0 0 24 24" aria-hidden="true"><defs><linearGradient id="fg1" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#DE3500"/><stop offset=".55" stop-color="#FF6400"/><stop offset="1" stop-color="#FFB347"/></linearGradient><linearGradient id="fg2" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#FFB000"/><stop offset="1" stop-color="#FFF3B0"/></linearGradient></defs><path class="f1" fill="url(#fg1)" d="M12 2.5c.6 3.2 3.2 4.7 4.6 7.3 1.6 3 1 6.8-1.6 8.9-2.9 2.3-7.4 1.8-9.6-1.2-1.9-2.6-1.6-6 .2-8.4.3 1.4 1 2.4 2.1 2.9-.4-3.8 1.4-7.2 4.3-9.5z"/><path class="f2" fill="url(#fg2)" d="M12.3 11.2c.3 1.6 1.6 2.4 2.1 3.7.7 1.8-.3 3.9-2.3 4.3-2.1.4-3.9-1.2-3.7-3.2.1-1 .6-1.8 1.3-2.4.1.8.5 1.3 1.1 1.6-.1-1.6.4-3 1.5-4z"/></svg>`;
 const PREMIOS_DIA = [["+15 XP", "xp"], ["+50 créditos", "cr"], ["+15 XP", "xp"], ["1 raspadinha", "rasp"], ["+15 XP", "xp"], ["+100 créditos", "cr"], ["+1 número no milhão", "num"]];
 const DIAS = ["Sex", "Sáb", "Dom", "Seg", "Ter", "Qua", "Qui"];
-function flutHTML() {
-  return `<button class="fl-ck ${E.checkin ? "feito" : ""}" data-tr="ckdia" aria-label="Check-in diário">${FOGO}<span><b>${E.checkin ? E.fogo : E.fogo}</b><small>${E.checkin ? "dias" : "Check-in"}</small></span>${E.checkin ? "" : "<i></i>"}</button>
+const TROFEU = `<svg class="fl-tr" viewBox="0 0 24 24" fill="none" aria-hidden="true"><defs><linearGradient id="trf" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFF1B8"/><stop offset=".5" stop-color="#FFC93C"/><stop offset="1" stop-color="#D98A12"/></linearGradient></defs><path d="M7 3h10v6a5 5 0 01-10 0z" fill="url(#trf)"/><path d="M17 5h3v1.5A4 4 0 0117 10.4M7 5H4v1.5A4 4 0 007 10.4" stroke="#FFC93C" stroke-width="1.8" stroke-linecap="round"/><path d="M10 15h4l.6 3h-5.2z" fill="#E9A520"/><rect x="7.5" y="18" width="9" height="3" rx="1" fill="#C9781F"/></svg>`;
+function flutHTML(nome) {
+  const ck = `<button class="fl-ck ${E.checkin ? "feito" : ""}" data-tr="ckdia" aria-label="Check-in diário">${FOGO}<span><b>${E.fogo}</b><small>${E.checkin ? "dias" : "Check-in"}</small></span>${E.checkin ? "" : "<i></i>"}</button>`;
+  if (nome === "trilha") return ck + "<span></span>";
+  return `<button class="fl-ck fl-rk" data-go="ranking" aria-label="Ranking semanal">${TROFEU}<span><b>${RK.ass.eu[1]}º</b><small>Ranking</small></span></button>
     <button class="fl-chat" data-go="chatg" aria-label="Chat global"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a8 8 0 01-11.6 7.1L4 20l1-4.6A8 8 0 1121 12z"/><path d="M8.5 10.5h7M8.5 13.5h4.5"/></svg><em>${CHATG_NOVAS > 99 ? "99+" : CHATG_NOVAS}</em><span class="fl-on"><i></i>12,4 mil</span></button>`;
 }
 function pintaFlut(nome) {
   const ph = document.getElementById("ph"); let f = document.getElementById("flut");
   if (!f) { f = document.createElement("div"); f.id = "flut"; ph.appendChild(f); }
   const nav = document.getElementById("nav");
-  const esconde = nome !== "home";
+  const esconde = nome !== "home" && nome !== "trilha";
   f.classList.toggle("off", esconde);
-  f.innerHTML = flutHTML();
+  f.classList.toggle("so-ck", nome === "trilha");
+  f.innerHTML = flutHTML(nome);
 }
 function folhaCheckin() {
   const hoje = 6, feito = E.checkin;
@@ -630,18 +641,18 @@ function telaRanking(p = {}) {
   if (p.aba) rkAba = p.aba;
   const R = RK[rkAba], pr = RK_PREMIOS[rkAba];
   const av = (n, i) => i < 0 ? `<span class="rk-av eu"><img src="trilha/personagem-padrao.svg" alt=""></span>` : `<span class="rk-av"><img src="${RK_FOTOS[i % RK_FOTOS.length]}" alt="" loading="lazy"></span>`;
-  const pod = [1, 0, 2].map(i => `<div class="rk-p p${i + 1}">${av(RK_NOMES[i], i)}<b>${RK_NOMES[i]}</b><small>${R.u(R.top[i])}</small><div class="rk-deg"><i>${i + 1}º</i><span>${pr[i][1]}</span></div></div>`).join("");
-  const lista = R.top.slice(3).map((v, k) => { const i = k + 3; return `<li><i>${i + 1}º</i>${av(RK_NOMES[i], i)}<div><b>${RK_NOMES[i]}</b><small>${R.u(v)}</small></div>${i < 10 ? `<em>${pr[2][1]}</em>` : ""}</li>`; }).join("");
+  const pod = [1, 0, 2].map(i => `<div class="rk-p p${i + 1}">${i === 0 ? `<span class="rk-coroa">👑</span>` : ""}${av(RK_NOMES[i], i)}<b>${RK_NOMES[i]}</b><small>${R.u(R.top[i])}</small><div class="rk-deg"><i>${i + 1}º</i><span>${pr[i][1]}</span></div></div>`).join("");
+  const lista = R.top.slice(3, 10).map((v, k) => { const i = k + 3; return `<li><i>${i + 1}º</i>${av(RK_NOMES[i], i)}<div><b>${RK_NOMES[i]}</b><small>${R.u(v)}</small></div><em>${pr[2][1]}</em></li>`; }).join("");
   const [euV, euPos] = R.eu;
-  return `${A.topo("Ranking")}<div class="sc">
+  const eu = euPos > 10 ? `<li class="rk-eu-li"><i>${euPos}º</i>${av("Maria", -1)}<div><b>Você</b><small>${R.u(euV)} · faltam ${rkAba === "ass" ? `${R.top[9] - euV + 1} assinaturas` : `${fmt(R.top[9] - euV + 1)} cr`} para o top 10</small></div>${rkAba === "ass" ? `<a class="pill o s" data-folha-ass>Assinar</a>` : `<a class="pill o s" data-go="jogos">Jogar</a>`}</li>` : "";
+  return `${A.topo("Ranking")}<div class="sc rk-sc">
+    <div class="mis-ab rk-ab rk-topo"><button class="${rkAba === "ass" ? "on" : ""}" data-tr="rkaba" data-a="ass">Mais ativos</button><button class="${rkAba === "jog" ? "on" : ""}" data-tr="rkaba" data-a="jog">Melhores jogadores</button></div>
+    <section class="sec rk-top"><div class="rk-podio">${pod}</div><ol class="rk-lista">${lista}${eu ? `<li class="rk-gap" aria-hidden="true"><span></span><span></span><span></span></li>${eu}` : ""}</ol></section>
+    <section class="sec rk-pr"><h3 class="mis-h">Prêmios desta semana</h3><div class="rk-prs">${pr.map(([pos, t, img], k) => `<div class="${k < 3 ? "top" : ""}"><span class="rk-fi"><img src="${img}" alt="" loading="lazy"><i>${pos}</i></span><b>${t}</b></div>`).join("")}</div></section>
     <section class="rk-hero"><small>Ranking semanal</small><h2>Suba no ranking e <em>ganhe prêmios</em> toda semana</h2>
       <div class="rk-cd"><span>Fecha em</span><b data-rkcd></b><span>· domingo às 20h</span></div></section>
-    <div class="rk-eu"><i>${euPos}º</i>${av("Maria", -1)}<div><b>Você</b><small>${R.u(euV)} · faltam ${rkAba === "ass" ? `${R.top[9] - euV + 1} assinaturas` : `${fmt(R.top[9] - euV + 1)} cr`} para o top 10</small></div>${rkAba === "ass" ? `<a class="pill o s" data-folha-ass>Assinar</a>` : `<a class="pill o s" data-go="jogos">Jogar</a>`}</div>
-    <section class="sec rk-pr"><h3 class="mis-h">Prêmios desta semana</h3><div class="rk-prs">${pr.map(([pos, t, img], k) => `<div class="${k < 3 ? "top" : ""}"><span class="rk-fi"><img src="${img}" alt="" loading="lazy"><i>${pos}</i></span><b>${t}</b></div>`).join("")}</div></section>
-    <section class="sec"><div class="rk-podio">${pod}</div><ol class="rk-lista">${lista}</ol></section>
     <p class="rk-reg">Ranking zera toda segunda às 0h. Prêmios em créditos caem na hora; Pix em até 2 dias úteis.</p>
-  </div>
-  <div class="mis-ab rk-ab rk-fixo"><button class="${rkAba === "ass" ? "on" : ""}" data-tr="rkaba" data-a="ass">Mais assinaturas</button><button class="${rkAba === "jog" ? "on" : ""}" data-tr="rkaba" data-a="jog">Mais ganhos nos jogos</button></div>`;
+  </div>`;
 }
 function rkRelogio() {
   const el = document.querySelector(".tela:last-child [data-rkcd]"); if (!el) return;

@@ -1211,3 +1211,6 @@ canvas.conf{position:absolute;inset:0;z-index:60;pointer-events:none}
 .sob-bt span{font:700 12.5px Public;color:var(--cinza)}
 .sob-bt b{display:inline-flex;align-items:center;gap:6px;height:42px;padding:0 18px;border-radius:14px;background:linear-gradient(180deg,var(--lar),var(--lar2));color:#fff;font:800 14px Public;box-shadow:0 8px 16px -8px rgba(222,53,0,.7)}
 .sob-bt b svg{width:16px;height:16px}
+/* Home: 1º bloco ocupa toda a área visível, com a mesma folga das laterais (10px) acima do rodapé;
+   embaixo fica o espaço dos botões flutuantes (Ranking e chat) */
+#bh{height:calc(var(--vh,700px) - 102px)!important;max-height:none!important;padding:14px 16px 66px!important;margin-bottom:10px}

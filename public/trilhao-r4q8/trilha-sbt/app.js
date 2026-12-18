@@ -378,7 +378,7 @@ T.parceiros = (p = {}) => `${topo("Parceiros")}<div class="sc">${p.falta ? `<div
   </section><div class="vazio-sh"></div></div>`;
 
 /* ---------- navegação ---------- */
-const NAV = [["home", "Início", I.casa], ["ranking", "Ranking", I.ranking], ["assinar", "", ""], ["shop", "Shop", I.sacola], ["social", "Social", I.social]];
+const NAV = [["home", "Início", I.casa], ["sorteios", "Sorteios", I.trevo], ["assinar", "", ""], ["shop", "Shop", I.sacola], ["social", "Social", I.social]];
 function navHTML(atual) {
   return NAV.map(([id, n, ic]) => id === "assinar"
     ? `<a class="mid" data-go="assinar" aria-label="Assinar"><span>${token("nv")}</span></a>`
