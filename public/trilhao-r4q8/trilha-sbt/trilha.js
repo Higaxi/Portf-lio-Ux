@@ -636,12 +636,12 @@ function telaRanking(p = {}) {
   return `${A.topo("Ranking")}<div class="sc">
     <section class="rk-hero"><small>Ranking semanal</small><h2>Suba no ranking e <em>ganhe prêmios</em> toda semana</h2>
       <div class="rk-cd"><span>Fecha em</span><b data-rkcd></b><span>· domingo às 20h</span></div></section>
-    <div class="mis-ab rk-ab"><button class="${rkAba === "ass" ? "on" : ""}" data-tr="rkaba" data-a="ass">Mais assinaturas</button><button class="${rkAba === "jog" ? "on" : ""}" data-tr="rkaba" data-a="jog">Mais ganhos nos jogos</button></div>
     <div class="rk-eu"><i>${euPos}º</i>${av("Maria", -1)}<div><b>Você</b><small>${R.u(euV)} · faltam ${rkAba === "ass" ? `${R.top[9] - euV + 1} assinaturas` : `${fmt(R.top[9] - euV + 1)} cr`} para o top 10</small></div>${rkAba === "ass" ? `<a class="pill o s" data-folha-ass>Assinar</a>` : `<a class="pill o s" data-go="jogos">Jogar</a>`}</div>
     <section class="sec rk-pr"><h3 class="mis-h">Prêmios desta semana</h3><div class="rk-prs">${pr.map(([pos, t, img], k) => `<div class="${k < 3 ? "top" : ""}"><span class="rk-fi"><img src="${img}" alt="" loading="lazy"><i>${pos}</i></span><b>${t}</b></div>`).join("")}</div></section>
     <section class="sec"><div class="rk-podio">${pod}</div><ol class="rk-lista">${lista}</ol></section>
     <p class="rk-reg">Ranking zera toda segunda às 0h. Prêmios em créditos caem na hora; Pix em até 2 dias úteis.</p>
-  </div>`;
+  </div>
+  <div class="mis-ab rk-ab rk-fixo"><button class="${rkAba === "ass" ? "on" : ""}" data-tr="rkaba" data-a="ass">Mais assinaturas</button><button class="${rkAba === "jog" ? "on" : ""}" data-tr="rkaba" data-a="jog">Mais ganhos nos jogos</button></div>`;
 }
 function rkRelogio() {
   const el = document.querySelector(".tela:last-child [data-rkcd]"); if (!el) return;

@@ -536,3 +536,7 @@
 .rk-prs .top{box-shadow:0 0 0 2px #F5B83D,var(--sh1)}
 .rk-prs .top:nth-child(3) .rk-fi i{background:rgba(0,26,64,.85);color:#fff!important}
 .rk-prs div:nth-child(3).top{box-shadow:var(--sh1)}
+/* Ranking: abas fixas logo acima do rodapé */
+.rk-fixo{position:absolute;left:14px;right:14px;bottom:96px;z-index:30;margin:0!important;padding:5px;border-radius:18px;background:rgba(255,255,255,.92);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);box-shadow:0 12px 28px -10px rgba(0,26,64,.45),0 0 0 1px rgba(0,47,108,.08)}
+.rk-fixo button{height:44px;font-size:13.5px}
+.tela:has(.rk-fixo) .rk-reg{margin-bottom:190px}
