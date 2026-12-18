@@ -186,7 +186,7 @@ T.home = () => `${topo()}${urg()}<div class="sc">
     <p class="pos">em barras de ouro</p>
     <p class="sub">Cada assinatura de <b>R$ 14,99</b> vale <b>1 número</b> no milhão e <b>2 números</b> na Hilux. Resultado pela Loteria Federal.</p>
     <div class="ctas">
-      <a class="bt o pulse" data-go="sorteio" data-id="milhao">Quero ganhar!</a>
+      <a class="bt o pulse" data-go="assinar">Quero ganhar!</a>
       <a class="bt w" data-go="numeros">Meus números <span class="pill-n">${totalNums()}</span></a>
     </div>
     <div class="relo"><div class="tt"><span>Faltam para o sorteio</span><b>Sáb 26/12 · 20h</b></div><div class="cdd" data-cd="milhao" data-f="cdd"><div><b>00</b><small>dias</small></div><div><b>00</b><small>horas</small></div><div><b>00</b><small>min</small></div><div><b>00</b><small>seg</small></div></div></div>
