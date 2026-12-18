@@ -102,7 +102,7 @@ function proxHora() { const d = agora(); const x = new Date(d); const h = d.getH
 /* ---------- dados ---------- */
 const SORTEIOS = [
   { id: "milhao", nome: "R$ 1 milhão", sub: "em barras de ouro", img: "img/ouro.webp", quando: "Sábado, 26/12 · 20h", alvo: () => new Date("2026-12-26T20:00:00-03:00"), so: true },
-  { id: "sbt", nome: "SBT de Prêmios", sub: "mais de R$ 450 mil em prêmios e até R$ 10 mil no Pião", img: "img/fogos2.webp", quando: "Sábado, 20/12 · 13h", alvo: () => new Date("2026-12-20T13:00:00-03:00"), preco: 200, vend: 72, rot: "Especial de Natal" },
+  { id: "sbt", nome: "SBT de Prêmios", sub: "mais de R$ 450 mil em prêmios e até R$ 10 mil no Pião", img: "img/sbt-banner.webp", quando: "Sábado, 20/12 · 13h", alvo: () => new Date("2026-12-20T13:00:00-03:00"), preco: 200, vend: 72, rot: "Especial de Natal" },
   { id: "hilux", nome: "Hilux 0 km", sub: "cabine dupla, emplacada e com tanque cheio", img: "img/hilux.webp", quando: "Domingo, 27/12 · 20h", alvo: () => new Date("2026-12-27T20:00:00-03:00"), preco: 250, vend: 87, rot: "O mais pedido" },
   { id: "cruzeiro", nome: "Cruzeiro com tudo pago", sub: "você e mais 1, cabine com varanda, comida e bebida liberadas", img: "img/cruzeiro.webp", quando: "Quinta, 31/12 · 20h", alvo: () => new Date("2026-12-31T20:00:00-03:00"), preco: 250, vend: 72, rot: "Virada no mar" },
   { id: "10mil", nome: "R$ 10 mil", sub: "toda semana, direto no seu Pix", img: "img/dez-mil.webp", quando: "Toda sexta · 20h", alvo: proxSexta, preco: 100, vend: 64, rot: "Toda semana" },
@@ -199,7 +199,7 @@ T.home = () => `${topo()}${urg()}<div class="sc">
     <div class="kick">Tudo num toque</div>
     <div class="g4">
       <a class="b4 rv" style="--c1:#FF8A3D;--c2:#DE3500;--c3:#9e2600;--d:0" data-go="shop"><img class="bgf" src="img/bt-shop.webp" alt="" loading="lazy"><span class="tinta"></span><span class="ch tx"><b>Entrega</b><small>grátis</small></span><b>Shop</b><small>Troque créditos por prêmios</small><span class="go">${I.seta}</span></a>
-      <a class="b4 rv b4sbt" style="--c1:#2f6fe0;--c2:#002F6C;--c3:#001A40;--d:1" data-go="outros"><img class="bgf" src="img/fogos.webp" alt="" loading="lazy"><span class="tinta"></span><span class="ch vivo"><b>R$ 450</b><small>mil</small></span><b>SBT de Prêmios</b><small>Especial de Natal · 20/12</small><span class="go">${I.seta}</span></a>
+      <a class="b4 rv b4sbt" style="--c1:#2f6fe0;--c2:#002F6C;--c3:#001A40;--d:1" data-go="outros"><img class="bgf sbtf" src="img/sbt-vertical.webp" alt="" loading="lazy"><span class="tinta"></span><b>SBT de Prêmios</b><small>Especial de Natal · 20/12</small><span class="go">${I.seta}</span></a>
       <a class="b4 rv" style="--c1:#7a3cff;--c2:#3d0fa8;--c3:#26066b;--d:2" data-go="jogos"><img class="bgf" src="img/bt-jogos.webp" alt="" loading="lazy"><span class="tinta"></span><span class="ch tx"><b>Desafie</b><small>seus amigos</small></span><b>Jogos</b><small>Jogue e ganhe na hora</small><span class="go">${I.seta}</span></a>
       <a class="b4 rv" style="--c1:#13b83a;--c2:#007a14;--c3:#004f0c;--d:3" data-go="parceiros"><img class="bgf" src="img/bt-parceiros.webp" alt="" loading="lazy"><span class="tinta"></span><span class="ch tx verde"><b>Ganhe</b><small>créditos</small></span><b>Parceiros</b><small>Compre e ganhe créditos</small><span class="go">${I.seta}</span></a>
     </div>
@@ -275,16 +275,11 @@ const soBig = ids => `<div class="sobig">${ids.map(id => { const s = S(id), n = 
   <span class="sob-bt"><span>${s.preco} créditos por número</span><b>Participar${seta()}</b></span></a>`; }).join("")}</div>`;
 
 T.outros = () => { const s = S("sbt"), n = ST.nums.sbt.length; return `${topo("SBT de Prêmios")}<div class="sc" style="padding-bottom:120px">
-  <section class="palco mlhero hxhero sbthero on">
-    <div class="bg hxbg sbtbg"><img src="img/fogos2.webp" alt=""></div><span class="am-c" style="--x:6%;--w:56px;--d:0s;--t:6.2s;--g:-20deg"><img src="img/nota100.webp" alt=""></span><span class="am-c" style="--x:78%;--w:64px;--d:1.6s;--t:6.8s;--g:25deg"><img src="img/nota100.webp" alt=""></span><span class="am-c" style="--x:88%;--w:50px;--d:3.1s;--t:7.4s;--g:-35deg"><img src="img/nota100.webp" alt=""></span><span class="am-c" style="--x:20%;--w:46px;--d:4.2s;--t:7.8s;--g:40deg"><img src="img/nota100.webp" alt=""></span><span class="am-c" style="--x:64%;--w:52px;--d:2.4s;--t:6.4s;--g:-10deg"><img src="img/nota100.webp" alt=""></span>
-    <span class="ao"><i></i>Especial de Natal · sorteio 20/12 às 13h</span>
-    <p class="pre">Seu presente pode ser</p>
-    <h2 class="sbt-v"><span>R$</span>300 mil</h2>
-    <p class="pos">nesse Natal</p>
-    <p class="sbt-sub">Mais de <b>R$ 450 mil em prêmios</b> e até <b>R$ 10 mil no Pião</b></p>
+  <section class="palco mlhero hxhero sbtx on">
+    <div class="sbt-img"><img src="img/sbt-vertical.webp" alt="SBT Prêmios: seu presente pode ser R$ 300 mil nesse Natal, mais de R$ 450 mil em prêmios e até R$ 10 mil no Pião da Sorte"><span class="ao"><i></i>Próximo sorteio · ${s.quando}</span></div>
     <div class="relo"><div class="tt"><span>Faltam para o sorteio</span><b>Sáb 20/12 · 13h</b></div><div class="cdd" data-cd="sbt" data-f="cdd"><div><b>00</b><small>dias</small></div><div><b>00</b><small>horas</small></div><div><b>00</b><small>min</small></div><div><b>00</b><small>seg</small></div></div></div>
-    <div class="sbt-combos">${[[7, "R$ 13,93"], [15, "R$ 29,85", 1], [25, "R$ 49,75"]].map(([q, v, on]) => `<a class="${on ? "on" : ""}" data-go="sorteio" data-id="sbt">${on ? "<em>mais pedido</em>" : ""}<b>${q} títulos</b><small>${v}</small></a>`).join("")}</div>
-    <div class="ctas hx-ctas"><a class="bt o pulse" data-go="sorteio" data-id="sbt">Participar · R$ 1,99 por título</a><span class="hx-seus">${n ? `Você já tem <b>${n} títulos</b> neste sorteio` : "Você ainda não tem títulos neste sorteio"}</span></div>
+    <div class="barra hx-barra"><i data-w="${s.vend}"></i></div><div class="barra-tx hx-btx"><span><b>${s.vend}%</b> dos números já saíram</span><span>corre que tá acabando</span></div>
+    <div class="ctas hx-ctas"><a class="bt o pulse" data-go="sorteio" data-id="sbt">Participar · ${s.preco} créditos</a><span class="hx-seus">${n ? `Você já tem <b>${n} números</b> no SBT de Prêmios` : "Você ainda não tem números no SBT de Prêmios"}</span></div>
   </section>
   <section class="sec"><div class="sh"><h2>Outros <em>sorteios</em></h2></div>${soBig(["hilux", "cruzeiro", "10mil", "100dia"])}</section>
   <div class="vazio-sh"></div></div>`; };

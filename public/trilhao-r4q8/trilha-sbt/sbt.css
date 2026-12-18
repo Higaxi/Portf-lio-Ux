@@ -1268,3 +1268,22 @@ canvas.conf{position:absolute;inset:0;z-index:60;pointer-events:none}
 .nav .ic-sbt{width:26px;height:26px;filter:drop-shadow(0 2px 4px rgba(0,0,0,.35))}
 .sbthero .pre{margin-bottom:6px!important}
 .sbt-v{line-height:1.05;padding-top:4px}
+/* SBT de Prêmios com as imagens do sbtpremios.com */
+.sbthero2{padding:0 16px 22px!important;background:#06122e!important}
+.sbthero2::before,.sbthero2::after{display:none!important}
+.sbthero2>*{opacity:1!important;transform:none!important}
+.sbt-img{position:relative;margin:0 -16px;height:430px;overflow:hidden}
+.sbt-img img{width:100%;height:100%;object-fit:cover;object-position:50% 0;animation:hxZoom 14s ease-in-out infinite alternate}
+.sbt-img::after{content:"";position:absolute;inset:auto 0 0 0;height:110px;background:linear-gradient(180deg,transparent,#06122e)}
+.sbt-img .ao{position:absolute;left:50%;top:12px;transform:translateX(-50%);z-index:2;white-space:nowrap}
+.sbthero2 .sbt-sub{margin-top:-6px;position:relative;z-index:2}
+.sbthero2 .relo{margin-top:14px}
+.b4sbt .sbtf{object-position:50% 8%}
+.sbt-img{height:auto;aspect-ratio:941/1500}
+.b4sbt .sbtf{object-position:50% 0}
+/* SBT no mesmo formato da Hilux: arte do site no topo */
+.sbtx .hxbg img{height:62%;object-fit:cover;object-position:50% 0}
+.sbtx{padding-top:0!important}
+.sbtx .sbt-img{margin:0 -16px;aspect-ratio:941/1380;height:auto}
+.sbtx .sbt-img .ao{top:auto;bottom:22px}
+.sbtx .relo{margin-top:6px}
