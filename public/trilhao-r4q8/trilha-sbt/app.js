@@ -7,7 +7,7 @@ const brl = n => "R$ " + n.toLocaleString("pt-BR", { minimumFractionDigits: 2, m
 
 /* ---------- ícones ---------- */
 const I = {
-  sbt: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9.2"/><path d="M12 2.8v3M21.2 12h-3M12 21.2v-3M2.8 12h3" stroke-width="1.6"/><text x="12" y="14.6" text-anchor="middle" font-family="Kumbh,Arial,sans-serif" font-weight="900" font-size="7.2" fill="currentColor" stroke="none" letter-spacing="-.2">SBT</text></svg>',
+  sbt: '<i class="ic-sbt" aria-hidden="true"></i>',
   bilhete: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8a2 2 0 002-2h14a2 2 0 002 2v2a2 2 0 000 4v2a2 2 0 00-2 2H5a2 2 0 00-2-2v-2a2 2 0 000-4z"/><path d="M10 7v2M10 11v2M10 15v2"/></svg>',
   ranking: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M8 21h8M12 17v4M7 4h10v5a5 5 0 01-10 0z"/><path d="M17 6h3v1a4 4 0 01-3 4M7 6H4v1a4 4 0 003 4"/></svg>',
   seta: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>',

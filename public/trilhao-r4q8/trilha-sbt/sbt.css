@@ -1293,3 +1293,4 @@ canvas.conf{position:absolute;inset:0;z-index:60;pointer-events:none}
 .sbtx .sbt-h::after{height:36px}
 .sbtx .sbt-h .ao{bottom:-26px;top:auto}
 .sbtx .sbt-img.sbt-h{margin-bottom:4px}
+.nav .ic-sbt{display:block;width:23px;height:23px;filter:none;background:currentColor;-webkit-mask:url(img/ic-sbt.png) center/contain no-repeat;mask:url(img/ic-sbt.png) center/contain no-repeat}
