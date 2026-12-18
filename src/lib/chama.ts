@@ -16,9 +16,11 @@ export const DESTINO_SECRETO = `${CAMINHO_CHAMA}processo`;
 export const CAMINHO_PROPOSTAS = "/trilhao-r4q8/app/home/?propostas=1";
 export const CAMINHO_TRILHAO = "/trilhao-r4q8/";
 
-// Trilha (nome "trilha" na tecla L): protótipo da nova cara do Trilhão, com as 6 versões escolhidas da Home
+// Trilha (nome "trilha" na tecla L): versão SBT da Trilha de Prêmios (Home com o milhão, sorteios, Shop, parceiros,
+// trilha com baús, missões, personagem, perfil com Elo, social e chat global), estática em public/trilhao-r4q8/trilha-sbt/.
+// A versão anterior, com as 6 versões escolhidas da Home
 // e as outras telas, estático em public/trilhao-r4q8/trilha/
-export const CAMINHO_TRILHA = "/trilhao-r4q8/trilha/index.html";
+export const CAMINHO_TRILHA = "/trilhao-r4q8/trilha-sbt/index.html";
 // cópia congelada da versão do protótipo Trilha de 17/12 (antes da versão SBT), nome "trilha1" na tecla L
 export const CAMINHO_TRILHA_V1 = "/trilhao-r4q8/trilha-v1/index.html";
 
