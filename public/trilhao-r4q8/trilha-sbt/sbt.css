@@ -599,7 +599,7 @@ canvas.conf{position:absolute;inset:0;z-index:60;pointer-events:none}
 .palco.on .odo .col>span{transform:translateY(calc((var(--n) + 10) * -1em))}
 .odo .col b{background:linear-gradient(180deg,#fff7d0,#FFE08A 40%,#F5B83D 70%,#C9781F);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
 .odo .sep{-webkit-text-fill-color:#FFE08A;width:.22em}
-.palco .pos{display:inline-block;margin-top:10px;padding:7px 14px;border-radius:10px;background:var(--lar);font:800 16px/1 Kumbh;text-transform:uppercase;letter-spacing:.01em;box-shadow:0 4px 0 #9e2600;transform:rotate(-2deg)}
+.palco .pos{display:inline-block;margin-top:10px;padding:7px 14px;border-radius:10px;background:var(--lar);font:800 16px/1 Kumbh;text-transform:uppercase;letter-spacing:.01em;box-shadow:0 4px 0 #9e2600}
 .palco .sub{max-width:290px;margin:14px auto 0;font-size:14px;line-height:1.4;color:#dbe6f8}
 .palco .sub b{color:#fff}
 .palco .ctas{display:grid;gap:14px;margin-top:18px}
@@ -607,7 +607,7 @@ canvas.conf{position:absolute;inset:0;z-index:60;pointer-events:none}
 .palco>.pre,.palco>.odo,.palco>.pos,.palco>.sub,.palco>.ctas,.palco>.relo{opacity:0;transform:translateY(18px);transition:opacity .7s var(--ease),transform .7s var(--ease)}
 .palco.on>.pre{opacity:1;transform:none}
 .palco.on>.odo{opacity:1;transform:none;transition-delay:.05s}
-.palco.on>.pos{opacity:1;transform:rotate(-2deg);transition-delay:1.3s}
+.palco.on>.pos{opacity:1;transform:none;transition-delay:1.3s}
 .palco.on>.sub{opacity:1;transform:none;transition-delay:1.5s}
 .palco.on>.ctas{opacity:1;transform:none;transition-delay:1.65s}
 .palco.on>.relo{opacity:1;transform:none;transition-delay:1.8s}
