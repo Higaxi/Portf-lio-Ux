@@ -1303,3 +1303,17 @@ canvas.conf{position:absolute;inset:0;z-index:60;pointer-events:none}
 .sbt-sp{position:absolute;z-index:3;width:calc(18px*var(--s));height:calc(18px*var(--s));margin:calc(-9px*var(--s)) 0 0 calc(-9px*var(--s));pointer-events:none;background:radial-gradient(circle,#fff 0 9%,rgba(255,230,150,.9) 16%,transparent 46%),linear-gradient(90deg,transparent 46%,#fff7d6 50%,transparent 54%),linear-gradient(0deg,transparent 46%,#fff7d6 50%,transparent 54%);filter:drop-shadow(0 0 4px rgba(255,214,90,.9));opacity:0;transform:scale(.2) rotate(0);animation:sbtSp 2.8s ease-in-out infinite}
 @keyframes sbtSp{0%,100%{opacity:0;transform:scale(.2) rotate(0)}45%{opacity:1;transform:scale(1) rotate(45deg)}70%{opacity:0;transform:scale(.4) rotate(90deg)}}
 @media (prefers-reduced-motion:reduce){.sbtx .sbt-h img,.sbt-luz,.sbt-sp{animation:none}.sbt-sp{opacity:.8;transform:none}}
+
+/* Troque por Créditos: produtos dos parceiros */
+.cf-prod .im.ct{background:#fff}
+.cf-prod .im.ct img{object-fit:contain;padding:14px}
+.cf-prod .bd h3{font-size:20px;line-height:1.1;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;min-height:44px}
+.cf-prod .bd p s{opacity:.6}
+.cf-prod .bd p b{color:#fff;font-weight:800}
+.cf-cr{display:flex;align-items:center;gap:6px;margin:10px 0 12px;padding:7px 10px;border-radius:12px;background:rgba(241,173,0,.14);color:rgba(255,255,255,.85);font:600 12.5px Public}
+.cf-cr b{color:#FFD45A;font-weight:800}
+.cf-cr .tok{width:18px;height:18px}
+
+.cf-sub{margin:-6px 16px 6px}
+.cf-prod{scroll-snap-type:none!important}
+.cf-sub{margin:-6px 0 8px;font:500 13.5px/1.4 Public;color:var(--cinza)}.cf-sub b{color:#E05A00;font-weight:800}

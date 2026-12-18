@@ -209,15 +209,15 @@ T.home = () => `${topo()}${urg()}<div class="sc">
 
   <div class="kin" aria-hidden="true"><div data-kin="1"><span>HILUX 0 KM · CRUZEIRO COM TUDO PAGO · R$ 10 MIL POR SEMANA · R$ 100 TODA HORA · </span><span>HILUX 0 KM · CRUZEIRO COM TUDO PAGO · R$ 10 MIL POR SEMANA · R$ 100 TODA HORA · </span></div><div data-kin="-1" class="o"><span>R$ 1 MILHÃO EM BARRAS DE OURO · 26/12 · </span><span>R$ 1 MILHÃO EM BARRAS DE OURO · 26/12 · </span><span>R$ 1 MILHÃO EM BARRAS DE OURO · 26/12 · </span></div></div>
 
-  <section class="sec"><div class="sh"><h2>Os prêmios que <em>mais saem</em></h2></div>
-    <div class="cf" id="cf" data-drag>${[0, 1, 2].flatMap(() => ["hilux", "cruzeiro", "10mil", "100dia"]).map(id => { const s = S(id); return `
-      <article class="cfc" data-go="sorteio" data-id="${id}">
-        <div class="im"><img src="${s.img}" alt=""><span class="rot">${s.rot}</span><span class="cnt-pill" data-cd="${id}" data-f="pill">--</span></div>
-        <div class="bd"><h3>${s.nome}</h3><p>${s.sub}</p>
-          <div class="barra"><i data-w="${s.vend}"></i></div><div class="barra-tx"><span><b>${s.vend}%</b> dos números já saíram</span></div>
-          <span class="bt o s full">Participar · ${s.preco} créditos</span></div>
-      </article>`; }).join("")}</div>
-    <div class="dots" id="dots"><i class="on"></i><i></i><i></i><i></i></div>
+  <section class="sec"><div class="sh"><h2>Ganhe <em>Créditos</em></h2></div><p class="lsub cf-sub">Compre nas lojas parceiras e receba <b>30% de volta</b> em créditos para pegar números nos sorteios.</p>
+    ${(() => { const L = sortidos(8); return `<div class="cf cf-prod" id="cf" data-n="${L.length}" data-drag>${[0, 1, 2].flatMap(() => L).map(({ l, k, n, por, de, ext }) => `
+      <article class="cfc" data-loja-it="${l.id}:${k}">
+        <div class="im ${l.ct ? "ct" : ""}"><img src="lojas/${l.id}-p${k}.${ext}" alt="${n}" loading="lazy"><span class="rot">${l.nome}</span><span class="cnt-pill">-${Math.round(100 - por / de * 100)}%</span></div>
+        <div class="bd"><h3>${n}</h3><p><s>${brl(de)}</s> por <b>${brl(por)}</b></p>
+          <span class="cf-cr">${token()}Ganhe <b>${fmt(Math.round(100 * por * 0.3))} créditos</b></span>
+          <span class="bt o s full">Ver na loja</span></div>
+      </article>`).join("")}</div>
+    <div class="dots" id="dots">${L.map((_, i) => `<i${i ? "" : ' class="on"'}></i>`).join("")}</div>`; })()}
   </section>
 
   <section class="globo" id="globo"><div class="fx">
@@ -383,6 +383,11 @@ T.jogos = () => `${topo("Jogos")}<div class="sc">
   <section class="sec"><div class="sh"><h2>Todos os <em>jogos</em></h2></div><div class="grid2">${JOGOS.slice(1).map(([img, n, d, c], i) => `<a class="jg rv" style="--d:${i % 2}" data-jogo="${n}"><img src="img/jogos/${img}.webp" alt=""><span class="t">${c} créditos</span><div class="n"><b>${n}</b><small>${d}</small><br><span>Jogar</span></div></a>`).join("")}</div></section>
   <div class="vazio-sh"></div></div>`;
 
+const sortidos = q => {
+  const todos = LOJAS.flatMap(l => l.it.map(([n, por, de], k) => ({ l, k, n, por, de, ext: Array.isArray(l.ext) ? l.ext[k] : l.ext })));
+  for (let i = todos.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); const t = todos[i]; todos[i] = todos[j]; todos[j] = t; }
+  return todos.slice(0, q);
+};
 const lojaParc = () => `<div class="chips logos"><button class="on" data-loja="">Todas</button>${LOJAS.map(l => `<button data-loja="${l.id}" aria-label="${l.nome}" style="--lbg:${l.lbg}">${l.semLogo ? `<b>cobasi</b>` : `<img src="lojas/${l.id}-logo.png" alt="${l.nome}">`}</button>`).join("")}</div>
   ${LOJAS.map(l => `<div class="lj rv" id="lj-${l.id}"><div class="hd2"><span class="lg" style="--lbg:${l.lbg}">${l.semLogo ? `<b style="color:#fff;font:800 13px Kumbh">cobasi</b>` : `<img src="lojas/${l.id}-logo.png" alt="${l.nome}">`}</span><div><b>${l.nome}</b><small>${l.desc}</small></div><span class="vl">30% de volta</span></div>
     <div class="hs auto" data-drag data-auto>${l.it.map(([n, por, de], k) => { const ext = Array.isArray(l.ext) ? l.ext[k] : l.ext; const cr = Math.round(100 * por * 0.3); return `<a class="it" data-loja-it="${l.id}:${k}"><div class="im ${l.ct ? "ct" : ""}"><img src="lojas/${l.id}-p${k}.${ext}" alt="" loading="lazy"><i>-${Math.round(100 - por / de * 100)}%</i></div><div class="tx"><b class="nm">${n}</b><s>${brl(de)}</s><span class="por">${brl(por)}</span><span class="cr">Ganhe<b>${fmt(cr)} créditos</b></span><span class="ir">Ver na loja</span></div></a>`; }).join("")}</div></div>`).join("")}`;
@@ -438,7 +443,25 @@ function ligar(tela) {
   if (window.acenderLuzes) requestAnimationFrame(() => acenderLuzes(tela));
   const cf = $("#cf", tela);
   if (cf) {
-    const n = 4; let auto;
+    const n = +cf.dataset.n || 4; let auto;
+    if (cf.classList.contains("cf-prod")) {
+      cf.style.scrollSnapType = "none"; cf.style.scrollBehavior = "auto";
+      let pausa = 0, x = 0;
+      const bloco = () => { const c = $$(".cfc", cf); return (c[1].offsetLeft - c[0].offsetLeft) * n; };
+      requestAnimationFrame(() => { x = cf.scrollLeft = bloco(); centro(cf); requestAnimationFrame(q); });
+      const parar = () => { pausa = performance.now() + 3500; };
+      ["pointerdown", "touchstart", "wheel"].forEach(ev => cf.addEventListener(ev, parar, { passive: true }));
+      cf.addEventListener("scroll", () => centro(cf), { passive: true });
+      function q(now) {
+        if (!cf.isConnected) return;
+        const b = bloco();
+        if (now > pausa) { x = (Math.abs(x - cf.scrollLeft) > 2 ? cf.scrollLeft : x) + .55; cf.scrollLeft = x; }
+        else x = cf.scrollLeft;
+        if (cf.scrollLeft >= b * 2) { cf.scrollLeft -= b; x = cf.scrollLeft; }
+        if (cf.scrollLeft <= b * .5) { cf.scrollLeft += b; x = cf.scrollLeft; }
+        requestAnimationFrame(q);
+      }
+    } else {
     const passo = () => { const c = $$(".cfc", cf); return c[1].offsetLeft - c[0].offsetLeft; };
     const meio = () => { cf.style.scrollSnapType = "none"; cf.scrollLeft += 0; };
     requestAnimationFrame(() => { cf.scrollLeft = passo() * n; centro(cf); });
@@ -458,6 +481,7 @@ function ligar(tela) {
     const tocar = () => { clearInterval(auto); auto = setInterval(() => { if (!document.body.contains(cf)) return clearInterval(auto); cf.scrollBy({ left: passo(), behavior: "smooth" }); }, 3800); };
     tocar();
     cf.addEventListener("pointerdown", () => clearInterval(auto));
+    }
     cf.addEventListener("pointerup", () => setTimeout(tocar, 4000));
     cf.addEventListener("wheel", e => { if (Math.abs(e.deltaX) > Math.abs(e.deltaY)) { clearInterval(auto); setTimeout(tocar, 4000); } }, { passive: true });
   }
@@ -504,7 +528,7 @@ function efeitos() {
 function centro(cf) {
   const c = cf.scrollLeft + cf.clientWidth / 2; let melhor = 0, md = 1e9;
   $$(".cfc", cf).forEach((el, i) => { const m = el.offsetLeft + el.offsetWidth / 2; const d = Math.abs(m - c); const k = Math.min(1, d / el.offsetWidth); el.style.setProperty("--k", k.toFixed(3)); if (d < md) { md = d; melhor = i; } });
-  $$("#dots i").forEach((d, i) => d.classList.toggle("on", i === melhor % 4));
+  $$("#dots i").forEach((d, i) => d.classList.toggle("on", i === melhor % (+cf.dataset.n || 4)));
 }
 function arrasto(el) {
   let x0, s0, mov = false, down = false;
