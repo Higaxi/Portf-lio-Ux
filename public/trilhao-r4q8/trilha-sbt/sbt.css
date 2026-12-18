@@ -1123,3 +1123,10 @@ canvas.conf{position:absolute;inset:0;z-index:60;pointer-events:none}
 .lj .lg{width:44px;height:44px;border-radius:13px}
 .lj .hd2 b{font-size:16px}
 .mnb .ban .bt{display:flex!important;flex-direction:column;align-items:flex-start;gap:2px;text-align:left}
+/* Home: o 1º bloco cabe inteiro na primeira tela (área visível entre o topo e o check-in/rodapé) */
+#bh{min-height:0!important;height:calc(var(--vh,700px) - 150px);max-height:640px;padding:14px 16px!important;justify-content:space-evenly;gap:0}
+#bh>.ao,#bh>.pre,#bh>.odo,#bh>.pos,#bh>.sub,#bh>.ctas,#bh>.relo{margin-top:0!important;margin-bottom:0!important}
+#bh>.ao{align-self:center}
+#bh>.pre{margin-bottom:-6px!important}
+#bh>.ctas{gap:10px}
+@media (max-height:760px){#bh>.sub{font-size:12.5px;line-height:1.35}}
