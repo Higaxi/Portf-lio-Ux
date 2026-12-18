@@ -611,6 +611,44 @@ function revela() {
   } else res.innerHTML = `<div class="rp-no"><b>Não foi dessa vez</b><span>Tente de novo: 1 em cada 3 raspadinhas tem prêmio.</span></div>`;
 }
 
+
+/* ---------- 9. Ranking semanal (assinaturas e jogos) com prêmios ---------- */
+const RK_NOMES = ["Ana Paula S.", "Carlos E.", "Juliana M.", "Roberto F.", "Patrícia L.", "Marcos V.", "Fernanda R.", "Diego A.", "Luciana T.", "Rafael O.", "Camila B.", "André P.", "Sueli N.", "Thiago C.", "Bruna K."];
+const RK_CORES = ["#f26a12", "#2a52b8", "#8a5cf6", "#0f9d58", "#d6336c", "#0b7285", "#e67700", "#5f3dc4"];
+const RK = {
+  ass: { t: "assinaturas", u: n => `${n} ${n > 1 ? "assinaturas" : "assinatura"}`, top: [42, 37, 31, 26, 22, 19, 17, 15, 13, 12, 11, 10, 9, 8, 7], eu: [5, 38] },
+  jog: { t: "créditos ganhos nos jogos", u: n => `${fmt(n)} cr`, top: [48200, 41750, 36900, 30120, 27480, 23300, 21050, 18760, 16400, 14900, 13350, 12100, 10800, 9900, 8700], eu: [2150, 61] },
+};
+const RK_PREMIOS = {
+  ass: [["1º", "R$ 1.000 no Pix", "🥇"], ["2º", "R$ 500 no Pix", "🥈"], ["3º", "R$ 250 no Pix", "🥉"], ["4º ao 10º", "5.000 créditos", "🎁"], ["11º ao 50º", "+5 números no milhão", "🍀"]],
+  jog: [["1º", "Fone sem fio + 10.000 créditos", "🥇"], ["2º", "8.000 créditos", "🥈"], ["3º", "5.000 créditos", "🥉"], ["4º ao 10º", "2.000 créditos", "🎁"], ["11º ao 50º", "+2 números no milhão", "🍀"]],
+};
+let rkAba = "ass";
+function fimSemana() { const d = new Date(), x = new Date(d); x.setDate(d.getDate() + ((7 - d.getDay()) % 7 || 7)); x.setHours(20, 0, 0, 0); return x; }
+function telaRanking(p = {}) {
+  if (p.aba) rkAba = p.aba;
+  const R = RK[rkAba], pr = RK_PREMIOS[rkAba];
+  const av = (n, i) => `<span class="rk-av" style="--c:${RK_CORES[i % RK_CORES.length]}">${n[0]}</span>`;
+  const pod = [1, 0, 2].map(i => `<div class="rk-p p${i + 1}">${av(RK_NOMES[i], i)}<b>${RK_NOMES[i]}</b><small>${R.u(R.top[i])}</small><div class="rk-deg"><i>${i + 1}º</i><span>${pr[i][1]}</span></div></div>`).join("");
+  const lista = R.top.slice(3).map((v, k) => { const i = k + 3; return `<li><i>${i + 1}º</i>${av(RK_NOMES[i], i)}<div><b>${RK_NOMES[i]}</b><small>${R.u(v)}</small></div><em>${i < 10 ? pr[3][1] : pr[4][1]}</em></li>`; }).join("");
+  const [euV, euPos] = R.eu;
+  return `${A.topo("Ranking")}<div class="sc">
+    <section class="rk-hero"><small>Ranking semanal</small><h2>Suba no ranking e <em>ganhe prêmios</em> toda semana</h2>
+      <div class="rk-cd"><span>Fecha em</span><b data-rkcd></b><span>· domingo às 20h</span></div></section>
+    <div class="mis-ab rk-ab"><button class="${rkAba === "ass" ? "on" : ""}" data-tr="rkaba" data-a="ass">Mais assinaturas</button><button class="${rkAba === "jog" ? "on" : ""}" data-tr="rkaba" data-a="jog">Mais ganhos nos jogos</button></div>
+    <div class="rk-eu"><i>${euPos}º</i>${av("Maria", 2)}<div><b>Você</b><small>${R.u(euV)} · faltam ${rkAba === "ass" ? `${R.top[9] - euV + 1} assinaturas` : `${fmt(R.top[9] - euV + 1)} cr`} para o top 10</small></div>${rkAba === "ass" ? `<a class="pill o s" data-folha-ass>Assinar</a>` : `<a class="pill o s" data-go="jogos">Jogar</a>`}</div>
+    <section class="sec rk-pr"><h3 class="mis-h">Prêmios desta semana</h3><div class="rk-prs">${pr.map(([pos, t, e]) => `<div><span>${e}</span><i>${pos}</i><b>${t}</b></div>`).join("")}</div></section>
+    <section class="sec"><div class="rk-podio">${pod}</div><ol class="rk-lista">${lista}</ol></section>
+    <p class="rk-reg">Ranking zera toda segunda às 0h. Prêmios em créditos caem na hora; Pix em até 2 dias úteis.</p>
+  </div>`;
+}
+function rkRelogio() {
+  const el = document.querySelector(".tela:last-child [data-rkcd]"); if (!el) return;
+  let d = Math.max(0, fimSemana() - new Date()) / 1000 | 0; const z = n => String(n).padStart(2, "0");
+  el.textContent = `${Math.floor(d / 86400)}d ${z(Math.floor(d % 86400 / 3600))}:${z(Math.floor(d % 3600 / 60))}:${z(d % 60)}`;
+}
+setInterval(rkRelogio, 1000);
+
 /* ---------- refazer a tela atual sem animação ---------- */
 function refaz(nome, p = {}) {
   const tela = document.querySelector("#telas .tela:last-child"); if (!tela) return;
@@ -640,6 +678,7 @@ document.addEventListener("click", e => {
   if (k === "pop") { if (b.dataset.t) { b.classList.remove("treme"); void b.offsetWidth; b.classList.add("treme"); return A.aviso("Ganhe no baú: " + b.dataset.t); } E.look[E.look.cat] = isNaN(+b.dataset.v) ? b.dataset.v : +b.dataset.v; return refaz("personagem"); }
   if (k === "psalvar") { A.confete(); return A.aviso("Personagem salvo! Conquista “Estilo próprio”: +30 XP"); }
   if (k === "elo") { const d = document.getElementById("pfdet"); b.parentNode.querySelectorAll("button").forEach(x => { x.classList.toggle("on", x === b); x.setAttribute("aria-pressed", x === b); }); d.classList.remove("troca"); void d.offsetWidth; d.innerHTML = eloDetalhe(+b.dataset.k); d.classList.add("troca"); return; }
+  if (k === "rkaba") { rkAba = b.dataset.a; return refaz("ranking"); }
   if (k === "rpnova") return novaRaspa(true);
   if (k === "rptudo") return revela();
   if (k === "convite") { if (navigator.share) navigator.share({ title: "Trilha de Prêmios", text: "Assina a Trilha de Prêmios pelo meu link e a gente ganha créditos!", url: "https://trilhadepremios.com.br/c/maria" }).catch(() => {}); return A.aviso("Link copiado: trilhadepremios.com.br/c/maria"); }
@@ -677,10 +716,11 @@ window.TRILHA = {
   resumo: () => A ? resumo() : "",
   instalar(app) {
     A = app;
-    Object.assign(A.T, { trilha: telaTrilha, missoes: telaMissoes, personagem: telaPersonagem, social: telaSocial, conversa: telaConversa, perfil: telaPerfil, chatg: telaChatG, jogo: telaJogo });
+    Object.assign(A.T, { trilha: telaTrilha, missoes: telaMissoes, personagem: telaPersonagem, social: telaSocial, conversa: telaConversa, perfil: telaPerfil, chatg: telaChatG, jogo: telaJogo, ranking: telaRanking });
   },
   depois(nome, tela) {
     pintaFlut(nome);
+    if (nome === "ranking") rkRelogio();
     if (nome === "jogo") { const fr = tela.querySelector(".jg-fr"); if (fr) fr.addEventListener("load", () => { const l = tela.querySelector("#jgl"); if (l) l.classList.add("some"); }, { once: true }); if (tela.querySelector(".rasp-sc")) requestAnimationFrame(() => novaRaspa(false)); }
     if (nome === "chatg") { const sc = tela.querySelector(".sc"); setTimeout(() => sc.scrollTop = sc.scrollHeight, 40); }
     if (nome === "trilha") ligarTrilha(tela);

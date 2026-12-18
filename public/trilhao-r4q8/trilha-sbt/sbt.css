@@ -1130,3 +1130,39 @@ canvas.conf{position:absolute;inset:0;z-index:60;pointer-events:none}
 #bh>.pre{margin-bottom:-6px!important}
 #bh>.ctas{gap:10px}
 @media (max-height:760px){#bh>.sub{font-size:12.5px;line-height:1.35}}
+/* Meus Números: contagem em caixinhas, menor que a da Home */
+.mncd{gap:10px}
+.mncd i{font-size:11px;line-height:1.1;width:44px}
+.mcdd{display:flex;gap:5px}
+.mcdd>span{display:flex;flex-direction:column;align-items:center;justify-content:center;width:46px;height:44px;border-radius:11px;background:linear-gradient(180deg,var(--azul2),var(--azul3));box-shadow:inset 0 1px 0 rgba(255,255,255,.15),0 6px 12px -8px rgba(0,26,64,.8)}
+.mcdd b{font:800 18px/1 Kumbh;color:#fff;font-variant-numeric:tabular-nums}
+.mcdd b.flip{animation:flip .45s var(--ease)}
+.mcdd small{margin-top:2px;font:700 9px Public;text-transform:uppercase;letter-spacing:.05em;color:rgba(255,255,255,.65)}
+.mcdd>span:last-child{background:linear-gradient(180deg,var(--lar),var(--lar2))}
+.mn.mlx .mcdd>span{background:linear-gradient(180deg,#FFE08A,#F5B83D 60%,#C9781F)}
+.mn.mlx .mcdd b{color:#3a2300}.mn.mlx .mcdd small{color:#7a4a00}
+.mn.mlx .mcdd>span:last-child{background:linear-gradient(180deg,var(--lar),var(--lar2))}.mn.mlx .mcdd>span:last-child b{color:#fff}.mn.mlx .mcdd>span:last-child small{color:rgba(255,255,255,.75)}
+
+/* Assinatura: Ganhe R$ 1 milhão com dinheiro flutuando e barra de ouro */
+.am{position:relative;margin:14px 0 6px;height:220px;border-radius:22px;overflow:hidden;background:radial-gradient(70% 70% at 72% 55%,rgba(255,200,80,.35),transparent 65%),radial-gradient(120% 90% at 30% 0,#0d55c9,transparent 60%);isolation:isolate}
+.am-n{position:absolute;left:var(--x);top:var(--y);width:76px;transform:rotate(var(--r)) scale(var(--s));opacity:.85;filter:drop-shadow(0 6px 8px rgba(0,0,0,.35));animation:amFlut 5s ease-in-out var(--d) infinite alternate;z-index:0}
+.am-n svg{display:block;width:100%}
+@keyframes amFlut{0%{transform:translateY(0) rotate(var(--r)) scale(var(--s))}100%{transform:translateY(-12px) rotate(calc(var(--r) + 8deg)) scale(var(--s))}}
+.am-tx{position:absolute;left:16px;top:50%;transform:translateY(-50%);z-index:2;text-align:left;color:#fff}
+.am-tx small{display:block;font:800 13px Public;letter-spacing:.14em;text-transform:uppercase;color:#FFE08A}
+.am-tx b{display:block;font:900 46px/.95 Kumbh;letter-spacing:-.03em;background:linear-gradient(180deg,#FFF6D6,#FFD866 45%,#E9A520);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 3px 10px rgba(0,0,0,.45))}
+.am-tx b span{display:block;font-size:22px;letter-spacing:0}
+.am-tx em{display:inline-block;margin-top:8px;padding:4px 10px;border-radius:99px;background:var(--lar);font:800 12px Public;font-style:normal;text-transform:uppercase;letter-spacing:.06em}
+.am-barra{position:absolute;right:-6px;top:50%;width:170px;transform:translateY(-46%) rotate(-8deg);z-index:1;filter:drop-shadow(0 14px 20px rgba(0,0,0,.5));animation:amBarra 4s ease-in-out infinite alternate}
+@keyframes amBarra{to{transform:translateY(-52%) rotate(-5deg)}}
+.am-brilho{animation:amBr 3.2s ease-in-out infinite}
+@keyframes amBr{0%{transform:translateX(0)}60%,100%{transform:translateX(340px)}}
+.am-sel{position:absolute;left:16px;bottom:12px;z-index:2;font:700 11.5px Public;color:rgba(255,255,255,.75)}
+@media (prefers-reduced-motion:reduce){.am-n,.am-barra,.am-brilho{animation:none}}
+
+/* Parceiros: aviso de créditos que faltam */
+.faltacr{display:flex;align-items:center;gap:12px;margin:14px 14px 0;padding:14px;border-radius:18px;background:linear-gradient(135deg,#FFF1E6,#FFE0C7);box-shadow:inset 0 0 0 1.5px rgba(255,100,0,.35)}
+.faltacr b{display:block;font:800 17px Kumbh;color:var(--lar2)}.faltacr small{font-size:12.5px;color:var(--noite)}.faltacr em{font-style:normal;font-weight:800;color:#00701a}
+.am-tx b{font-size:40px}
+.am-tx b span{display:inline;font-size:22px;margin-right:4px;vertical-align:.5em}
+.am-barra{width:132px;right:-14px;top:58%}
