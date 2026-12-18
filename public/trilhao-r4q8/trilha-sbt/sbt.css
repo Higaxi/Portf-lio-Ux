@@ -1190,3 +1190,24 @@ canvas.conf{position:absolute;inset:0;z-index:60;pointer-events:none}
 @keyframes amPulsa{50%{filter:drop-shadow(0 0 18px rgba(255,210,90,.75)) drop-shadow(0 3px 10px rgba(0,0,0,.45))}}
 @media (prefers-reduced-motion:reduce){.am-c,.am-c img,.am-luz,.am-tx b{animation:none}}
 .am-c{width:calc(var(--w) * 1.3)}
+/* Assinatura: sem o título em cima, para o CTA caber acima do botão do meio */
+.rc-am{padding-top:14px}
+.rc-am .am{margin-top:0;height:226px}
+/* sorteios grandes na Assinatura */
+.sobig{display:grid;gap:14px;margin-top:12px}
+.sob{display:block;border-radius:22px;overflow:hidden;background:#fff;box-shadow:var(--sh1);color:inherit;text-decoration:none}
+.sob .ban{position:relative;display:block;height:160px;overflow:hidden}
+.sob .ban img{width:100%;height:100%;object-fit:cover;transition:transform .6s var(--ease)}
+.sob:active .ban img{transform:scale(1.04)}
+.sob .ban .sh{position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,26,64,.05) 30%,rgba(0,26,64,.88))}
+.sob .ban .rot{position:absolute;left:12px;top:12px;z-index:1;padding:3px 10px;border-radius:99px;background:var(--lar);color:#fff;font:800 11px/18px Public;font-style:normal;text-transform:uppercase;letter-spacing:.06em}
+.sob .ban .rot:empty{display:none}
+.sob .ban .ct{position:absolute;right:12px;top:12px;z-index:1;height:28px;padding:0 11px;border-radius:99px;background:rgba(0,26,64,.75);backdrop-filter:blur(6px);color:#fff;font:800 12.5px/28px Public}
+.sob .ban .bt{position:absolute;left:14px;right:14px;bottom:12px;z-index:1;display:flex;flex-direction:column;align-items:flex-start;gap:2px;color:#fff}
+.sob .ban .bt b{font:800 24px/1.05 Kumbh;letter-spacing:-.02em;text-shadow:0 2px 10px rgba(0,0,0,.4)}
+.sob .ban .bt small{font:600 13px Public;opacity:.85}
+.sob .mncd{display:flex;align-items:center;padding:11px 14px 4px}
+.sob-bt{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:8px 14px 14px}
+.sob-bt span{font:700 12.5px Public;color:var(--cinza)}
+.sob-bt b{display:inline-flex;align-items:center;gap:6px;height:42px;padding:0 18px;border-radius:14px;background:linear-gradient(180deg,var(--lar),var(--lar2));color:#fff;font:800 14px Public;box-shadow:0 8px 16px -8px rgba(222,53,0,.7)}
+.sob-bt b svg{width:16px;height:16px}

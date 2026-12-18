@@ -265,8 +265,13 @@ T.sorteios = () => { const m = S("milhao"); return `${topo("Sorteios")}${urg()}<
   
   ${provas("milhao")}${rodape()}</div>`; };
 
+const soBig = ids => `<div class="sobig">${ids.map(id => { const s = S(id), n = ST.nums[id].length; return `<a class="sob rv" data-go="sorteio" data-id="${id}">
+  <span class="ban"><img src="${s.img}" alt="" loading="lazy"><span class="sh"></span><em class="rot">${s.rot || ""}</em><span class="ct">${n ? `${n} ${n > 1 ? "números" : "número"}` : "sem números"}</span><span class="bt"><b>${s.nome}</b><small>${s.quando}</small></span></span>
+  <span class="mncd"><i>Faltam</i><span class="mcdd" data-cd="${id}">${["dias", "horas", "min", "seg"].map(u => `<span><b>00</b><small>${u}</small></span>`).join("")}</span></span>
+  <span class="sob-bt"><span>${s.preco} créditos por número</span><b>Participar${seta()}</b></span></a>`; }).join("")}</div>`;
+
 T.assinar = () => `${topo("Assinatura")}<div class="sc">
-  <section class="rc">${brilhos()}<div class="k1">Assinatura Trilha · vale para tudo no app</div>
+  <section class="rc rc-am">${brilhos()}
     <div class="am"><video class="am-bg" src="video/ouro-lento.mp4" poster="video/ouro-poster.jpg" autoplay muted loop playsinline preload="auto" aria-hidden="true"></video><span class="am-luz" aria-hidden="true"></span><span class="am-sh"></span><span class="am-c" style="--x:48%;--w:70px;--d:0s;--t:5.2s;--g:-20deg"><img src="img/nota100.webp" alt=""></span><span class="am-c" style="--x:72%;--w:58px;--d:1.6s;--t:6.0s;--g:25deg"><img src="img/nota100.webp" alt=""></span><span class="am-c" style="--x:88%;--w:76px;--d:3.1s;--t:5.6s;--g:-35deg"><img src="img/nota100.webp" alt=""></span><span class="am-c" style="--x:60%;--w:50px;--d:4.2s;--t:6.8s;--g:40deg"><img src="img/nota100.webp" alt=""></span><span class="am-c" style="--x:34%;--w:46px;--d:2.4s;--t:7.2s;--g:-10deg"><img src="img/nota100.webp" alt=""></span><span class="am-c" style="--x:80%;--w:64px;--d:5.3s;--t:5.0s;--g:15deg"><img src="img/nota100.webp" alt=""></span><span class="am-c" style="--x:8%;--w:44px;--d:3.8s;--t:7.6s;--g:30deg"><img src="img/nota100.webp" alt=""></span><div class="am-tx"><small>Concorra a</small><b><span>R$</span>1 milhão</b><em>em barras de ouro</em><span class="am-sel">Sorteio · sábado, 26/12 às 20h</span></div></div>
     <p>A cada R$ 14,99 você leva</p><h3>1.500 créditos</h3>
     ${tiles()}
@@ -274,7 +279,7 @@ T.assinar = () => `${topo("Assinatura")}<div class="sc">
   <div class="assbt rv"><a class="pill o full" data-folha-ass><span>Quero assinar · R$ 14,99</span>${seta()}</a>
     <p>Escolha quantas assinaturas quiser e veja na hora o que você leva.</p></div>
   <section class="sec"><div class="sh"><h2>Sorteios</h2><span class="cred">${token()}Seus créditos: <span data-cred>${fmt(ST.cred)}</span></span></div>
-    <div class="usar">Use seus créditos para concorrer</div>${soList(["hilux", "cruzeiro", "10mil", "100dia"])}
+    <div class="usar">Use seus créditos para concorrer</div>${soBig(["hilux", "cruzeiro", "10mil", "100dia"])}
   </section>
   
   <div class="vazio-sh"></div></div>`;
