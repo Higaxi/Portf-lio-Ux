@@ -333,9 +333,12 @@ function telaSocial() {
   const rk = [...S.amigos.map(id => [id, PESSOAS[id][0], PESSOAS[id][5]]), ["eu", "Você", E.xp]].sort((a, b) => b[2] - a[2]);
   const ranking = `<h3 class="mis-h">Ranking dos amigos · XP da trilha</h3><ol class="srank">${rk.map(([id, n, xp], i) => `<li class="${id === "eu" ? "eu" : ""} ${i < 3 ? "top" : ""}"><em>${i + 1}º</em>${id === "eu" ? `<span class="sav eu"><img src="img/face-1.svg" alt=""></span>` : av(id)}<b>${n}</b><span>${fmt(xp)} XP</span></li>`).join("")}</ol>`;
   return `${A.topo("Social")}<div class="sc">
-    <section class="so-hero"><small>Social</small><h2>Chame os amigos, monte seu grupo e jogue junto</h2>
-      <div class="mis-d"><div><b>${S.amigos.length}</b><small>amigos</small></div><div><b>${S.grupos.length}</b><small>grupos</small></div><div><b>${S.recebidos.length + S.convitesGrupo.length}</b><small>convites</small></div></div>
-      <div class="so-bts"><button class="pill o" data-tr="addamigo">${ic.mais}Adicionar amigo</button><button class="so-link" data-tr="link">${ic.link}Meu link</button></div></section>
+    <section class="so-hero cv-hero"><span class="cv-luz" aria-hidden="true"></span>
+      <small>Indique e ganhe</small><h2>Convide um amigo</h2>
+      <div class="cv-ganho">${A.token()}<div><b>500 créditos</b><span>por cada amigo que entrar na plataforma e fizer uma assinatura</span></div></div>
+      <ol class="cv-passos"><li><i>1</i>Mande seu link</li><li><i>2</i>O amigo assina</li><li><i>3</i>Você ganha 500</li></ol>
+      <div class="so-bts"><button class="pill o" data-tr="convite">${ic.link}Convidar amigo</button><button class="so-link" data-tr="addamigo">${ic.mais}Adicionar</button></div>
+      <div class="mis-d"><div><b>2</b><small>amigos assinaram</small></div><div><b>1.000</b><small>créditos ganhos</small></div><div><b>1</b><small>aguardando</small></div></div></section>
     <div class="mis-ab tres"><button class="${aba === 0 ? "on" : ""}" data-tr="saba" data-a="0">Amigos${S.recebidos.length ? ` <em>${S.recebidos.length}</em>` : ""}</button><button class="${aba === 1 ? "on" : ""}" data-tr="saba" data-a="1">Grupos${S.convitesGrupo.length ? ` <em>${S.convitesGrupo.length}</em>` : ""}</button><button class="${aba === 2 ? "on" : ""}" data-tr="saba" data-a="2">Ranking</button></div>
     <section class="sec mis-s">${[amigos, grupos, ranking][aba]}</section>
     <div class="vazio-sh"></div></div>`;
@@ -548,6 +551,66 @@ setInterval(() => {
 }, 3200);
 document.addEventListener("keydown", e => { if (e.key === "Enter" && e.target.matches && e.target.matches("[data-cg]")) { e.preventDefault(); e.stopPropagation(); cgEnviar(); } }, true);
 
+/* ---------- 8. jogos de verdade (os mesmos do app) e raspadinha ---------- */
+const BASE_JOGOS = location.pathname.includes("/trilhao-r4q8/") ? "/trilhao-r4q8/app/games/" : "/games/";
+const achaJogo = n => { const k = String(n || "").toLowerCase(); return A.JOGOS.find(j => j[0] === k || j[1].toLowerCase() === k) || A.JOGOS.find(j => j[1].toLowerCase().includes(k)) || A.JOGOS[0]; };
+function telaJogo(p = {}) {
+  const [id, nome, , custo] = achaJogo(p.id);
+  const hd = `<header class="jg-hd"><button class="voltar" data-back aria-label="Voltar">${ic.chevE}</button><b>${nome}</b><span class="jg-cr">${A.token()}<span data-cred>${fmt(A.ST.cred)}</span></span></header>`;
+  if (id === "raspadinha") return `<div class="sc jg-sc rasp-sc">${hd}
+    <div class="rp-top"><small>Raspadinha premiada</small><h2>Ache 3 iguais e ganhe na hora</h2><p>Cada raspadinha custa <b>${custo} créditos</b>.</p></div>
+    <div class="rp-card"><div class="rp-grade" id="rpg"></div><canvas id="rpc" aria-label="Raspe aqui"></canvas><span class="rp-dica" id="rpd">Raspe com o dedo</span></div>
+    <div class="rp-res" id="rpr"></div>
+    <div class="rp-bts"><button class="pill o full" data-tr="rpnova">Nova raspadinha · ${custo} créditos</button><button class="pill a full" data-tr="rptudo">Revelar tudo</button></div>
+    <p class="rp-tab">${[["💰", "500 créditos"], ["🍀", "1 número no milhão"], ["🎁", "200 créditos"], ["⭐", "+30 XP"]].map(([e, t]) => `<span>${e}${e}${e} = <b>${t}</b></span>`).join("")}</p>
+  </div>`;
+  return `<div class="sc jg-sc">${hd}<div class="jg-load" id="jgl"><img src="img/jogos/${id}.webp" alt=""><span></span><b>Abrindo ${nome}…</b></div><iframe class="jg-fr" src="${BASE_JOGOS}${id}/index.html" title="${nome}" allow="autoplay; fullscreen" loading="eager"></iframe></div>`;
+}
+const SIMB = ["💰", "🍀", "🎁", "⭐", "🎲", "🚙"];
+let RP = null;
+function novaRaspa(cobrar) {
+  const tela = document.querySelector(".tela:last-child .rasp-sc"); if (!tela) return;
+  if (cobrar) { if (A.ST.cred < 50) { A.aviso("Créditos insuficientes · assine e leve 1.500"); return A.folhaAss(); } A.ST.cred -= 50; document.querySelectorAll("[data-cred]").forEach(e => e.textContent = fmt(A.ST.cred)); }
+  // 1 em 3 ganha
+  const ganha = Math.random() < .34, alvo = SIMB[Math.floor(Math.random() * 4)];
+  let g = [];
+  if (ganha) { g = [alvo, alvo, alvo]; while (g.length < 9) { const x = SIMB[Math.floor(Math.random() * SIMB.length)]; if (x !== alvo && g.filter(y => y === x).length < 2) g.push(x); } }
+  else { while (g.length < 9) { const x = SIMB[Math.floor(Math.random() * SIMB.length)]; if (g.filter(y => y === x).length < 2) g.push(x); } }
+  g.sort(() => Math.random() - .5);
+  RP = { g, ganha, alvo, fim: false };
+  tela.querySelector("#rpg").innerHTML = g.map(x => `<span class="${ganha && x === alvo ? "w" : ""}">${x}</span>`).join("");
+  tela.querySelector("#rpr").innerHTML = ""; tela.querySelector("#rpd").style.opacity = 1;
+  const cv = tela.querySelector("#rpc"), box = cv.parentElement, r = box.getBoundingClientRect(), dpr = Math.min(2, devicePixelRatio || 1);
+  cv.width = r.width * dpr; cv.height = r.height * dpr; cv.style.opacity = 1;
+  const c = cv.getContext("2d"); c.globalCompositeOperation = "source-over"; c.setTransform(dpr, 0, 0, dpr, 0, 0);
+  const gr = c.createLinearGradient(0, 0, r.width, r.height); gr.addColorStop(0, "#d9dde5"); gr.addColorStop(.5, "#f4f6fa"); gr.addColorStop(1, "#aeb6c4");
+  c.fillStyle = gr; c.fillRect(0, 0, r.width, r.height);
+  c.fillStyle = "rgba(0,47,108,.12)"; for (let y = 10; y < r.height; y += 22) for (let x = (y / 22 % 2) * 16; x < r.width; x += 32) { c.beginPath(); c.arc(x, y, 3, 0, 6.3); c.fill(); }
+  c.fillStyle = "#003D98"; c.font = "800 22px Kumbh, sans-serif"; c.textAlign = "center"; c.fillText("RASPE AQUI", r.width / 2, r.height / 2 + 2);
+  c.font = "600 12px Public, sans-serif"; c.fillStyle = "#5C6C86"; c.fillText("Trilha de Prêmios", r.width / 2, r.height / 2 + 22);
+  c.globalCompositeOperation = "destination-out";
+  let down = false, cont = 0;
+  const raspa = e => { if (!down || RP.fim) return; const b = cv.getBoundingClientRect(), x = e.clientX - b.left, y = e.clientY - b.top; c.beginPath(); c.arc(x, y, 20, 0, 6.3); c.fill(); tela.querySelector("#rpd").style.opacity = 0; if (++cont % 8 === 0) confere(); };
+  const confere = () => { const d = c.getImageData(0, 0, cv.width, cv.height).data; let v = 0; for (let k = 3; k < d.length; k += 64) if (d[k] < 10) v++; if (v / (d.length / 64) > .55) revela(); };
+  cv.onpointerdown = e => { down = true; cv.setPointerCapture(e.pointerId); raspa(e); };
+  cv.onpointermove = raspa;
+  cv.onpointerup = cv.onpointercancel = () => { down = false; confere(); };
+}
+function revela() {
+  if (!RP || RP.fim) return; RP.fim = true;
+  const tela = document.querySelector(".tela:last-child .rasp-sc"); if (!tela) return;
+  tela.querySelector("#rpc").style.opacity = 0;
+  const PR = { "💰": ["500 créditos", 500], "🍀": ["1 número no sorteio do milhão", 0], "🎁": ["200 créditos", 200], "⭐": ["+30 XP na trilha", 0] };
+  const res = tela.querySelector("#rpr");
+  if (RP.ganha) {
+    const [t, cr] = PR[RP.alvo]; if (cr) { A.ST.cred += cr; document.querySelectorAll("[data-cred]").forEach(e => e.textContent = fmt(A.ST.cred)); }
+    if (RP.alvo === "🍀") A.ST.nums.milhao.push(String(100000 + Math.floor(Math.random() * 899999)).replace(/\B(?=(\d{3})+(?!\d))/g, "."));
+    if (RP.alvo === "⭐") E.xp += 30;
+    tela.querySelector("#rpg").classList.add("ganhou"); A.confete();
+    res.innerHTML = `<div class="rp-ok"><b>Você ganhou!</b><span>${t}</span></div>`;
+  } else res.innerHTML = `<div class="rp-no"><b>Não foi dessa vez</b><span>Tente de novo: 1 em cada 3 raspadinhas tem prêmio.</span></div>`;
+}
+
 /* ---------- refazer a tela atual sem animação ---------- */
 function refaz(nome, p = {}) {
   const tela = document.querySelector("#telas .tela:last-child"); if (!tela) return;
@@ -577,6 +640,9 @@ document.addEventListener("click", e => {
   if (k === "pop") { if (b.dataset.t) { b.classList.remove("treme"); void b.offsetWidth; b.classList.add("treme"); return A.aviso("Ganhe no baú: " + b.dataset.t); } E.look[E.look.cat] = isNaN(+b.dataset.v) ? b.dataset.v : +b.dataset.v; return refaz("personagem"); }
   if (k === "psalvar") { A.confete(); return A.aviso("Personagem salvo! Conquista “Estilo próprio”: +30 XP"); }
   if (k === "elo") { const d = document.getElementById("pfdet"); b.parentNode.querySelectorAll("button").forEach(x => { x.classList.toggle("on", x === b); x.setAttribute("aria-pressed", x === b); }); d.classList.remove("troca"); void d.offsetWidth; d.innerHTML = eloDetalhe(+b.dataset.k); d.classList.add("troca"); return; }
+  if (k === "rpnova") return novaRaspa(true);
+  if (k === "rptudo") return revela();
+  if (k === "convite") { if (navigator.share) navigator.share({ title: "Trilha de Prêmios", text: "Assina a Trilha de Prêmios pelo meu link e a gente ganha créditos!", url: "https://trilhadepremios.com.br/c/maria" }).catch(() => {}); return A.aviso("Link copiado: trilhadepremios.com.br/c/maria"); }
   if (k === "ckdia") return folhaCheckin();
   if (k === "ckfazer") return fazerCheckin();
   if (k === "cgenv") return cgEnviar();
@@ -611,10 +677,11 @@ window.TRILHA = {
   resumo: () => A ? resumo() : "",
   instalar(app) {
     A = app;
-    Object.assign(A.T, { trilha: telaTrilha, missoes: telaMissoes, personagem: telaPersonagem, social: telaSocial, conversa: telaConversa, perfil: telaPerfil, chatg: telaChatG });
+    Object.assign(A.T, { trilha: telaTrilha, missoes: telaMissoes, personagem: telaPersonagem, social: telaSocial, conversa: telaConversa, perfil: telaPerfil, chatg: telaChatG, jogo: telaJogo });
   },
   depois(nome, tela) {
     pintaFlut(nome);
+    if (nome === "jogo") { const fr = tela.querySelector(".jg-fr"); if (fr) fr.addEventListener("load", () => { const l = tela.querySelector("#jgl"); if (l) l.classList.add("some"); }, { once: true }); if (tela.querySelector(".rasp-sc")) requestAnimationFrame(() => novaRaspa(false)); }
     if (nome === "chatg") { const sc = tela.querySelector(".sc"); setTimeout(() => sc.scrollTop = sc.scrollHeight, 40); }
     if (nome === "trilha") ligarTrilha(tela);
     if (nome === "conversa") { const sc = tela.querySelector(".sc"); setTimeout(() => sc.scrollTop = sc.scrollHeight, 40); }

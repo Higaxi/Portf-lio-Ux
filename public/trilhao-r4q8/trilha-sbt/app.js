@@ -77,8 +77,7 @@ function autoRolar(tela) {
     let pausa = 0, x = 0, visto = false;
     new IntersectionObserver(es => { const v = es[0].isIntersecting; if (v && !visto) { visto = true; requestAnimationFrame(q); } visto = v; }).observe(el);
     const parar = () => { pausa = performance.now() + 3500; };
-    ["pointerdown", "wheel", "touchstart", "mouseenter"].forEach(ev => el.addEventListener(ev, parar, { passive: true }));
-    el.addEventListener("mouseleave", () => { pausa = performance.now() + 600; });
+    ["pointerdown", "touchstart"].forEach(ev => el.addEventListener(ev, parar, { passive: true }));
     function q(now) {
       if (!el.isConnected || !visto) return;
       const meio = el.scrollWidth / 2;
@@ -133,7 +132,7 @@ const LOJAS = [
 ];
 
 const SHOP = [
-  ["dinheiro-100", "R$ 100 no Pix", "Pix", 9900, "Dinheiro"], ["fone-bud", "Fone sem fio Bluetooth", "Eletrônicos", 6900, "Eletrônicos"],
+  ["fone-bud", "Fone sem fio Bluetooth", "Eletrônicos", 6900, "Eletrônicos"],
   ["cafeteira", "Cafeteira elétrica", "Casa", 8900, "Casa"], ["viagem-300", "Vale-viagem R$ 300", "Viagem", 29000, "Viagem"],
   ["panettone", "Panettone de Natal", "Mercado", 2900, "Mercado"], ["jogo-cama", "Jogo de cama casal", "Casa", 7900, "Casa"],
   ["frigideira", "Frigideira antiaderente", "Casa", 5900, "Casa"], ["talheres", "Faqueiro 24 peças", "Casa", 6400, "Casa"],
@@ -160,7 +159,7 @@ const totalNums = () => Object.values(ST.nums).reduce((a, b) => a + b.length, 0)
 const bal = () => `<a class="bal" data-go="assinar">${token()}<span data-cred>${fmt(ST.cred)}</span><b>+</b></a>`;
 function topo(titulo) {
   const esq = titulo ? `<button class="voltar" data-back aria-label="Voltar">${I.volta}</button>` : `<span class="av" data-go="perfil" role="button" aria-label="Meu perfil"><img src="img/face-1.svg" alt=""><i></i></span>`;
-  const meio = titulo ? `<span class="ttl">${titulo}</span>` : `<img class="logo" src="img/wordmark-gold.svg" alt="Trilha de Prêmios">`;
+  const meio = titulo ? `<span class="ttl">${titulo}</span>` : `<img class="logo" data-home role="button" src="img/wordmark-gold.svg" alt="Trilha de Prêmios · Início">`;
   return `<header class="hd"><div class="st"><span>9:41</span><i>●●● 5G ▮</i></div>
     <div class="hdr">${esq}${meio}<button class="ib" aria-label="Notificações">${I.sino}${avisosLidos ? "" : "<i></i>"}</button></div></header>`;
 }
@@ -346,14 +345,13 @@ T.ok = p => `${topo("Tudo certo")}<div class="sc"><div class="ok-top"><span clas
   <div style="padding:22px 16px;display:grid;gap:12px"><a class="pill o" data-go="numeros">Ver meus números${seta()}</a><a class="pill w" data-home>Voltar ao início${seta()}</a></div></div>`;
 
 T.numeros = () => `${topo("Meus Números")}<div class="sc">
-  <section class="mil" style="padding:16px"><div class="r" style="margin:0">${gi("bilhete","big")}<div><b>${totalNums()}</b><small>números concorrendo</small></div></div></section>
-  <section class="sec" style="padding-top:18px">${SORTEIOS.map((s, i) => `<div class="mn ${i === 0 ? "open" : ""} ${s.so ? "mlx" : ""}">${s.so ? `<span class="mlx-luz" aria-hidden="true"></span>` : ""}<button data-acc><span class="im"><img src="${s.img}" alt=""></span><span class="tx">${s.so ? `<em class="mlx-tag">${G.trofeu}Prêmio principal</em>` : ""}<b>${s.nome}</b><small>${s.quando}</small></span><span class="ct">${ST.nums[s.id].length}</span><span class="cv">${I.chev}</span></button>
+  <section class="sec" style="padding-top:18px">${SORTEIOS.map((s, i) => `<div class="mn ${i === 0 ? "open" : ""} ${s.so ? "mlx" : ""}">${s.so ? `<span class="mlx-luz" aria-hidden="true"></span>` : ""}<button data-acc class="mnb"><span class="ban"><img src="${s.img}" alt="" loading="lazy"><span class="sh"></span>${s.so ? `<em class="mlx-tag">${G.trofeu}Prêmio principal</em>` : `<em class="rot">${s.rot || ""}</em>`}<span class="ct">${ST.nums[s.id].length} ${ST.nums[s.id].length === 1 ? "número" : "números"}</span><span class="bt"><b>${s.nome}</b><small>${s.quando}</small></span></span><span class="mncd"><i>Faltam</i><b data-cd="${s.id}" data-f="pill"></b><span class="cv">${I.chev}</span></span></button>
     <div class="body"><div>${ST.nums[s.id].length ? `<div class="bils">${ST.nums[s.id].slice(0, 12).map(n => `<div class="bil ${s.so ? "ouro" : ""}">${G.estrela}<span><small>${s.nome}</small><b>${n}</b></span></div>`).join("")}</div>${ST.nums[s.id].length > 12 ? `<p class="vazio">+ ${ST.nums[s.id].length - 12} ${ST.nums[s.id].length - 12 > 1 ? "números" : "número"}</p>` : ""}` : `<p class="vazio">Você ainda não tem números aqui.</p>`}
     <div class="mnbt"><a class="pill o full" ${s.so ? "data-folha-ass" : `data-go="sorteio" data-id="${s.id}"`}>${s.so ? "Assinar e ganhar +1 número" : "Pegar mais números"}${seta()}</a></div><div class="mnprov">${provas(s.id)}</div></div></div></div>`).join("")}</section>
   <div class="vazio-sh"></div></div>`;
 
-T.shop = () => { const cats = ["Tudo", "Dinheiro", "Casa", "Eletrônicos", "Mercado", "Viagem", "Pet"]; return `${topo("Shop")}<div class="sc">
-  <div class="shopban">${gi("sacola","big w")}<div><b>Troque seus créditos por prêmios</b><small>Entrega em casa ou direto no Pix</small></div></div>
+T.shop = () => { const cats = ["Tudo", "Casa", "Eletrônicos", "Mercado", "Viagem", "Pet"]; return `${topo("Shop")}<div class="sc">
+  <div class="shopban">${gi("sacola","big w")}<div><b>Troque seus créditos por prêmios</b><small>Entrega grátis na sua casa</small></div></div>
   <section class="sec" style="padding-top:16px"><div class="chips" data-chips>${cats.map((c, i) => `<button class="${i ? "" : "on"}" data-cat="${c}">${c}<i>${i ? SHOP.filter(x => x[4] === c).length : SHOP.length}</i></button>`).join("")}</div>
   <div data-grid>${cats.slice(1).map(cat => { const itens = SHOP.map((x, i) => [x, i]).filter(([x]) => x[4] === cat); return `<div class="shcat" data-cat="${cat}"><div class="shh"><h3>${cat}</h3><small>${itens.length} ${itens.length > 1 ? "itens" : "item"}</small></div><div class="grid2">${itens.map(([[img, n, m, pr], i]) => `<a class="pr rv" style="--d:${i % 2}" data-cat="${cat}" data-prod="${i}"><div class="im"><img src="${img === "dinheiro-100" ? "img/notas2.webp" : "img/shop/" + img + ".webp"}" alt=""></div><div class="tx"><small class="mr">${m}</small><b class="nm">${n}</b><div class="pz"><strong>${token()}${fmt(pr)}</strong></div><span class="bt o s">Trocar</span></div></a>`).join("")}</div></div>`; }).join("")}</div></section>
   <div class="vazio-sh"></div></div>`; };
@@ -392,7 +390,7 @@ function abrir(nome, p = {}, modo = "in") {
   atual = { nome, p };
   const raiz = NAV.find(n => n[0] === nome) ? nome : (ST.pilha[0]?.nome || "home");
   $("#nav").innerHTML = navHTML(raiz);
-  $("#nav").style.display = ["sorteio", "parcSorteio", "conversa", "chatg"].includes(nome) ? "none" : "";
+  $("#nav").style.display = ["sorteio", "parcSorteio", "conversa", "chatg", "jogo"].includes(nome) ? "none" : "";
   ligar(nova);
   window.TRILHA && TRILHA.depois(nome, nova);
 }
@@ -509,7 +507,7 @@ document.addEventListener("click", e => {
   if (t.closest("[data-assinar]")) { fechaFolha(); const n = ST.qtAss; ST.cred += 1500 * n; const novos = gerar(n, Date.now() % 997); ST.nums.milhao.push(...novos); if (ST.nums.hilux) ST.nums.hilux.push(...gerar(2 * n, (Date.now() + 7) % 991)); ST.qtAss = 1; confete(); return ir("ok", { t: "Assinatura feita!", d: `Você ganhou ${fmt(1500 * n)} créditos, ${n} ${n > 1 ? "números" : "número"} no sorteio de R$ 1 milhão e ${2 * n} números na Hilux.`, nums: novos, s: "R$ 1 milhão", ic: "bilhete" }); }
   const pg = t.closest("[data-pegar]"); if (pg) { const s = S(pg.dataset.pegar); const n = +($(".qq button.on")?.dataset.n || 3); const custo = n * s.preco; if (custo > ST.cred) { aviso("Créditos insuficientes · assine e leve 1.500"); return ir("assinar"); } ST.cred -= custo; const novos = gerar(n, Date.now() % 991); ST.nums[s.id].push(...novos); confete(); return ir("ok", { t: "Números garantidos!", d: `Você está concorrendo a ${s.nome}. Boa sorte!`, nums: novos, s: s.nome }); }
   const pp = t.closest("[data-pegarp]"); if (pp) { if (ST.cred < 250) { aviso("Créditos insuficientes · assine e leve 1.500"); return ir("assinar"); } ST.cred -= 250; confete(); return ir("ok", { t: "Número garantido!", d: "Você já está no sorteio do parceiro.", nums: gerar(1, Date.now() % 983), s: "Parceiro" }); }
-  const jg = t.closest("[data-jogo]"); if (jg) return aviso(jg.dataset.jogo + " · abre o jogo");
+  const jg = t.closest("[data-jogo]"); if (jg) { fechaFolha(); return ir("jogo", { id: jg.dataset.jogo }); }
   const pr = t.closest("[data-prod]"); if (pr) return folha(SHOP[+pr.dataset.prod]);
   const li = t.closest("[data-loja-it]"); if (li) { const [lid, k] = li.dataset.lojaIt.split(":"); return folhaLoja(LOJAS.find(l => l.id === lid), +k); }
   const ch = t.closest("[data-chips] button"); if (ch) { $$("button", ch.parentNode).forEach(b => b.classList.toggle("on", b === ch)); const c = ch.dataset.cat; $$("[data-grid] .shcat").forEach(p => p.style.display = c === "Tudo" || p.dataset.cat === c ? "" : "none"); return; }
@@ -611,6 +609,6 @@ function confete() {
   let f = 0; (function q() { g.clearRect(0, 0, c.width, c.height); ps.forEach(p => { p.vy += 1.1; p.vx *= .985; p.x += p.vx; p.y += p.vy; p.r += p.vr; g.save(); g.translate(p.x, p.y); g.rotate(p.r); g.fillStyle = p.c; g.fillRect(-p.w / 2, -p.h / 2, p.w, p.h); g.restore(); }); if (++f < 140) requestAnimationFrame(q); else c.remove(); })();
 }
 
-window.TRILHA && TRILHA.instalar({ T, topo, ir, abrir, ligar, aviso, abreFolha, fechaFolha, confete, token, folhaAss, atual: () => atual });
+window.TRILHA && TRILHA.instalar({ T, ST, JOGOS, topo, ir, abrir, ligar, aviso, abreFolha, fechaFolha, confete, token, folhaAss, atual: () => atual });
 abrir("home", {}, "none");
 })();
