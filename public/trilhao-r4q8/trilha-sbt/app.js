@@ -259,7 +259,7 @@ function blocoAssinatura() {
 }
 const rodape = () => `<footer class="rod"><div class="fil"></div><img src="img/horizontal-gold.svg" alt="Trilha de Prêmios"><p><b>Trilha de Prêmios</b> · protótipo de apresentação. Sorteios com resultado pela Loteria Federal. Proibida a participação de menores de 18 anos. Imagens meramente ilustrativas.</p></footer>`;
 
-T.sorteios = () => { const m = S("milhao"); return `${topo("Sorteios")}${urg()}<div class="sc">
+T.sorteios = () => { const m = S("milhao"); return `${topo("SBT de Prêmios")}${urg()}<div class="sc">
   <section class="mil">${brilhos(7)}<div class="k1">Último sábado do mês · 20h</div>
     <div class="r">${gi("trofeu","big")}<div><b>R$ 1 milhão</b><small>em barras de ouro</small></div></div>
     ${cdBox("milhao")}<p class="q">${m.quando} · resultado pela Loteria Federal</p>
@@ -292,8 +292,8 @@ T.assinar = () => `${topo("Assinatura")}<div class="sc">
   </section>
   <div class="assbt rv"><a class="pill o full" data-folha-ass><span>Quero assinar · R$ 14,99</span>${seta()}</a>
     <p>Escolha quantas assinaturas quiser e veja na hora o que você leva.</p></div>
-  <section class="sec"><div class="sh"><h2>Sorteios</h2><span class="cred">${token()}Seus créditos: <span data-cred>${fmt(ST.cred)}</span></span></div>
-    <div class="usar">Use seus créditos para concorrer</div>${soBig(["hilux", "cruzeiro", "10mil", "100dia"])}
+  <section class="sec"><div class="sh"><h2>SBT de Prêmios</h2><span class="cred">${token()}Seus créditos: <span data-cred>${fmt(ST.cred)}</span></span></div>
+    <div class="usar">Use seus créditos para concorrer</div>${soBig(["sbt", "hilux", "cruzeiro", "10mil", "100dia"])}
   </section>
   
   <div class="vazio-sh"></div></div>`;
