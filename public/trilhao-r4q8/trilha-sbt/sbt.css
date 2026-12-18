@@ -1166,3 +1166,14 @@ canvas.conf{position:absolute;inset:0;z-index:60;pointer-events:none}
 .am-tx b{font-size:40px}
 .am-tx b span{display:inline;font-size:22px;margin-right:4px;vertical-align:.5em}
 .am-barra{width:132px;right:-14px;top:58%}
+/* Assinatura: destaque do milhão com fotos (ouro sobre notas e notas de R$ 100 flutuando) */
+.am{height:250px;background:#1a1206}
+.am-bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:60% 45%;transform:scale(1.08);animation:amZoom 9s ease-in-out infinite alternate}
+@keyframes amZoom{to{transform:scale(1.16) translateX(-8px)}}
+.am-sh{position:absolute;inset:0;z-index:1;background:linear-gradient(90deg,rgba(0,26,64,.95) 0,rgba(0,26,64,.75) 42%,rgba(0,26,64,0) 75%),linear-gradient(0deg,rgba(0,26,64,.7),transparent 45%)}
+.am-n{position:absolute;left:var(--x);top:var(--y);width:var(--w);height:auto;z-index:2;opacity:1;filter:drop-shadow(0 10px 14px rgba(0,0,0,.55));transform:rotate(var(--r));animation:amFlut2 5.5s ease-in-out var(--d) infinite alternate}
+@keyframes amFlut2{0%{transform:translateY(0) rotate(var(--r))}100%{transform:translateY(-14px) rotate(calc(var(--r) + 10deg))}}
+.am-tx{z-index:3;top:auto;bottom:16px;transform:none}
+.am-tx b{font-size:44px}
+.am-sel{position:static;display:block;margin-top:8px}
+.am-barra{display:none}

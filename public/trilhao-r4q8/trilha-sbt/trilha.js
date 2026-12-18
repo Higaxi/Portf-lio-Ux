@@ -620,15 +620,16 @@ const RK = {
   jog: { t: "créditos ganhos nos jogos", u: n => `${fmt(n)} cr`, top: [48200, 41750, 36900, 30120, 27480, 23300, 21050, 18760, 16400, 14900, 13350, 12100, 10800, 9900, 8700], eu: [2150, 61] },
 };
 const RK_PREMIOS = {
-  ass: [["1º", "R$ 1.000 no Pix", "🥇"], ["2º", "R$ 500 no Pix", "🥈"], ["3º", "R$ 250 no Pix", "🥉"], ["4º ao 10º", "5.000 créditos", "🎁"], ["11º ao 50º", "+5 números no milhão", "🍀"]],
-  jog: [["1º", "Fone sem fio + 10.000 créditos", "🥇"], ["2º", "8.000 créditos", "🥈"], ["3º", "5.000 créditos", "🥉"], ["4º ao 10º", "2.000 créditos", "🎁"], ["11º ao 50º", "+2 números no milhão", "🍀"]],
+  ass: [["1º lugar", "R$ 1.000 no Pix", "img/notas2.webp"], ["2º lugar", "R$ 500 no Pix", "img/dez-mil.webp"], ["3º lugar", "R$ 250 no Pix", "img/notas.webp"], ["4º ao 10º", "5.000 créditos", "img/bt-shop.webp"], ["11º ao 50º", "+5 números no milhão", "img/ouro2.webp"]],
+  jog: [["1º lugar", "Fone sem fio + 10.000 créditos", "img/shop/fone-bud.webp"], ["2º lugar", "8.000 créditos", "img/bt-shop.webp"], ["3º lugar", "5.000 créditos", "img/shop/cafeteira.webp"], ["4º ao 10º", "2.000 créditos", "img/jogos/raspadinha.webp"], ["11º ao 50º", "+2 números no milhão", "img/ouro2.webp"]],
 };
+const RK_FOTOS = ["36730210", "36767059", "40895118", "6805156", "6805162", "6817036", "6913298", "6914471", "7579206", "7654628", "8293693", "8348628", "8348737", "8348741", "8730048"].map(f => `ganhadores/${f}.jpg`);
 let rkAba = "ass";
 function fimSemana() { const d = new Date(), x = new Date(d); x.setDate(d.getDate() + ((7 - d.getDay()) % 7 || 7)); x.setHours(20, 0, 0, 0); return x; }
 function telaRanking(p = {}) {
   if (p.aba) rkAba = p.aba;
   const R = RK[rkAba], pr = RK_PREMIOS[rkAba];
-  const av = (n, i) => `<span class="rk-av" style="--c:${RK_CORES[i % RK_CORES.length]}">${n[0]}</span>`;
+  const av = (n, i) => i < 0 ? `<span class="rk-av eu"><img src="trilha/personagem-padrao.svg" alt=""></span>` : `<span class="rk-av"><img src="${RK_FOTOS[i % RK_FOTOS.length]}" alt="" loading="lazy"></span>`;
   const pod = [1, 0, 2].map(i => `<div class="rk-p p${i + 1}">${av(RK_NOMES[i], i)}<b>${RK_NOMES[i]}</b><small>${R.u(R.top[i])}</small><div class="rk-deg"><i>${i + 1}º</i><span>${pr[i][1]}</span></div></div>`).join("");
   const lista = R.top.slice(3).map((v, k) => { const i = k + 3; return `<li><i>${i + 1}º</i>${av(RK_NOMES[i], i)}<div><b>${RK_NOMES[i]}</b><small>${R.u(v)}</small></div><em>${i < 10 ? pr[3][1] : pr[4][1]}</em></li>`; }).join("");
   const [euV, euPos] = R.eu;
@@ -636,8 +637,8 @@ function telaRanking(p = {}) {
     <section class="rk-hero"><small>Ranking semanal</small><h2>Suba no ranking e <em>ganhe prêmios</em> toda semana</h2>
       <div class="rk-cd"><span>Fecha em</span><b data-rkcd></b><span>· domingo às 20h</span></div></section>
     <div class="mis-ab rk-ab"><button class="${rkAba === "ass" ? "on" : ""}" data-tr="rkaba" data-a="ass">Mais assinaturas</button><button class="${rkAba === "jog" ? "on" : ""}" data-tr="rkaba" data-a="jog">Mais ganhos nos jogos</button></div>
-    <div class="rk-eu"><i>${euPos}º</i>${av("Maria", 2)}<div><b>Você</b><small>${R.u(euV)} · faltam ${rkAba === "ass" ? `${R.top[9] - euV + 1} assinaturas` : `${fmt(R.top[9] - euV + 1)} cr`} para o top 10</small></div>${rkAba === "ass" ? `<a class="pill o s" data-folha-ass>Assinar</a>` : `<a class="pill o s" data-go="jogos">Jogar</a>`}</div>
-    <section class="sec rk-pr"><h3 class="mis-h">Prêmios desta semana</h3><div class="rk-prs">${pr.map(([pos, t, e]) => `<div><span>${e}</span><i>${pos}</i><b>${t}</b></div>`).join("")}</div></section>
+    <div class="rk-eu"><i>${euPos}º</i>${av("Maria", -1)}<div><b>Você</b><small>${R.u(euV)} · faltam ${rkAba === "ass" ? `${R.top[9] - euV + 1} assinaturas` : `${fmt(R.top[9] - euV + 1)} cr`} para o top 10</small></div>${rkAba === "ass" ? `<a class="pill o s" data-folha-ass>Assinar</a>` : `<a class="pill o s" data-go="jogos">Jogar</a>`}</div>
+    <section class="sec rk-pr"><h3 class="mis-h">Prêmios desta semana</h3><div class="rk-prs">${pr.map(([pos, t, img], k) => `<div class="${k < 3 ? "top" : ""}"><span class="rk-fi"><img src="${img}" alt="" loading="lazy"><i>${pos}</i></span><b>${t}</b></div>`).join("")}</div></section>
     <section class="sec"><div class="rk-podio">${pod}</div><ol class="rk-lista">${lista}</ol></section>
     <p class="rk-reg">Ranking zera toda segunda às 0h. Prêmios em créditos caem na hora; Pix em até 2 dias úteis.</p>
   </div>`;

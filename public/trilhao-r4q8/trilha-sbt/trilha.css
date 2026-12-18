@@ -521,3 +521,16 @@
 .rk-eu b,.rk-eu>i{color:#fff}.rk-eu small{color:rgba(255,255,255,.75)}
 .rk-reg{margin:12px 18px 130px;font:500 11.5px Public;color:var(--cinza);text-align:center}
 .rk-eu{position:static;margin:12px 14px 0}
+/* Ranking com fotos */
+.rk-av{overflow:hidden;background:#dde4ef}
+.rk-av img{width:100%;height:100%;object-fit:cover}
+.rk-av.eu{background:linear-gradient(180deg,#FFE08A,#F5B83D)}.rk-av.eu img{object-fit:contain;transform:scale(1.2) translateY(6%)}
+.rk-prs div{padding:0;overflow:hidden;gap:0;background:#fff!important}
+.rk-fi{position:relative;display:block;width:100%;aspect-ratio:1.1;overflow:hidden}
+.rk-fi img{width:100%;height:100%;object-fit:cover}
+.rk-fi i{position:absolute;left:6px;top:6px;padding:2px 7px;border-radius:99px;background:rgba(0,26,64,.85);color:#fff!important;font:800 10px/16px Public!important}
+.rk-prs .top .rk-fi i{background:linear-gradient(180deg,#FFE08A,#F5B83D);color:#3a2300!important}
+.rk-prs .top:nth-child(2) .rk-fi i{background:linear-gradient(180deg,#f4f6fa,#aeb8c8);color:#1b2a44!important}
+.rk-prs .top:nth-child(3) .rk-fi i{background:linear-gradient(180deg,#f4c29a,#c57a3e);color:#3a1a00!important}
+.rk-prs b{display:block;padding:7px 6px 9px;min-height:40px}
+.rk-prs .top{box-shadow:0 0 0 2px #F5B83D,var(--sh1)}
