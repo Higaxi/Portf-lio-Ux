@@ -594,3 +594,28 @@
 .cvx-st small{font:600 11px Public;color:rgba(255,255,255,.75)}
 .cvx-add{display:flex;align-items:center;justify-content:center;gap:6px;width:100%;margin-top:10px;height:40px;border:0;background:none;color:var(--azul);font:800 13.5px Public;cursor:pointer}
 .cvx-add svg{width:18px;height:18px}
+/* Convide um amigo: versão compacta */
+.cvx-foto{height:138px}
+.cvx-tag{top:10px;left:12px;padding:3px 9px;font-size:10px}
+.cvx-tt{left:14px;right:78px;bottom:10px}
+.cvx-tt h2{font-size:22px}
+.cvx-tt p{margin-top:2px;font-size:12px}
+.cvx-moeda{width:56px;height:56px;right:12px;bottom:12px}
+.cvx-moeda .tok{width:20px;height:20px}.cvx-moeda b{font-size:14px}
+.cvx-corpo{padding:12px}
+.cvx-linha{display:flex;gap:8px}
+.cvx-linha .cvx-link{flex:1;min-width:0;padding:4px 4px 4px 10px}
+.cvx-link span{font-size:12px}
+.cvx-link button{width:34px;padding:0;display:grid;place-items:center}
+.cvx-link button svg{width:16px;height:16px}
+.cvx-bt{margin:0;height:44px;padding:0 14px;font-size:14px;flex-shrink:0}
+.cvx-bt svg{width:17px;height:17px}
+.cvx-passos{margin-top:12px;display:flex;justify-content:space-between;gap:4px}
+.cvx-passos::before{display:none}
+.cvx-passos li{flex-direction:row;gap:5px}
+.cvx-passos i{width:20px;height:20px;font-size:11px;box-shadow:none}
+.cvx-passos span{font-size:11px;white-space:nowrap}
+.cvx-st{display:flex;align-items:center;gap:12px;margin-top:10px;padding:8px 8px 8px 12px;border-radius:12px;font:600 11.5px Public;color:rgba(255,255,255,.8)}
+.cvx-st b{display:inline;font-size:14px}
+.cvx-st button{margin-left:auto;display:flex;align-items:center;gap:4px;height:28px;padding:0 10px;border:0;border-radius:9px;background:rgba(255,255,255,.14);color:#fff;font:800 11.5px Public;cursor:pointer}
+.cvx-st button svg{width:14px;height:14px}

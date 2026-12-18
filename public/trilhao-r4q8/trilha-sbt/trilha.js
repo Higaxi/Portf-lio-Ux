@@ -339,11 +339,10 @@ function telaSocial() {
         <div class="cvx-tt"><h2>Convide um amigo</h2><p>Ganhe <b>500 créditos</b> para cada amigo que entrar e assinar</p></div>
         <span class="cvx-moeda">${A.token()}<b>+500</b></span></div>
       <div class="cvx-corpo">
-        <div class="cvx-link"><span>${ic.link}trilhadepremios.com.br/c/maria</span><button data-tr="convite">Copiar</button></div>
-        <button class="pill o full cvx-bt" data-tr="convite"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12v7a1 1 0 001 1h14a1 1 0 001-1v-7M16 6l-4-4-4 4M12 2v13"/></svg>Enviar convite</button>
-        <ol class="cvx-passos"><li><i>1</i><span>Envie seu link</span></li><li><i>2</i><span>Amigo assina por R$ 14,99</span></li><li><i>3</i><span>Você ganha 500 créditos</span></li></ol>
-        <div class="cvx-st"><div><b>2</b><small>amigos assinaram</small></div><div><b>1.000</b><small>créditos ganhos</small></div><div><b>1</b><small>aguardando</small></div></div>
-        <button class="cvx-add" data-tr="addamigo">${ic.mais}Adicionar amigo pelo nome</button>
+        <div class="cvx-linha"><div class="cvx-link"><span>${ic.link}trilhadepremios.com.br/c/maria</span><button data-tr="convite" aria-label="Copiar link"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a1 1 0 011-1h10"/></svg></button></div>
+          <button class="pill o cvx-bt" data-tr="convite"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12v7a1 1 0 001 1h14a1 1 0 001-1v-7M16 6l-4-4-4 4M12 2v13"/></svg>Convidar</button></div>
+        <ol class="cvx-passos"><li><i>1</i><span>Envie o link</span></li><li><i>2</i><span>Amigo assina</span></li><li><i>3</i><span>Você ganha 500</span></li></ol>
+        <div class="cvx-st"><span><b>2</b> assinaram</span><span><b>1.000</b> créditos ganhos</span><button data-tr="addamigo">${ic.mais}Adicionar</button></div>
       </div>
     </section>
     <div class="mis-ab tres"><button class="${aba === 0 ? "on" : ""}" data-tr="saba" data-a="0">Amigos${S.recebidos.length ? ` <em>${S.recebidos.length}</em>` : ""}</button><button class="${aba === 1 ? "on" : ""}" data-tr="saba" data-a="1">Grupos${S.convitesGrupo.length ? ` <em>${S.convitesGrupo.length}</em>` : ""}</button><button class="${aba === 2 ? "on" : ""}" data-tr="saba" data-a="2">Ranking</button></div>
