@@ -178,7 +178,7 @@ const soList = (ids) => `<div class="so-list">${ids.map(id => { const s = S(id);
 const T = {};
 
 T.home = () => `${topo()}${urg()}<div class="sc">
-  <section class="palco" id="bh">
+  <section class="palco hm" id="bh">
     <div class="bg"><video src="video/ouro-lento.mp4" poster="video/ouro-poster.jpg" autoplay muted loop playsinline preload="auto" aria-hidden="true"></video></div><canvas class="luzcv" data-luz="palco"></canvas>
     <span class="ao"><i></i>Sorteio do mês · 26/12 às 20h</span>
     <p class="pre">Concorra a</p>
@@ -187,7 +187,7 @@ T.home = () => `${topo()}${urg()}<div class="sc">
     <p class="sub">Cada assinatura de <b>R$ 14,99</b> vale <b>1 número</b> no milhão e <b>2 números</b> na Hilux. Resultado pela Loteria Federal.</p>
     <div class="ctas">
       <a class="bt o pulse" data-go="assinar">Quero ganhar!</a>
-      <a class="bt w" data-go="numeros">Meus números <span class="pill-n">${totalNums()}</span></a>
+      <a class="bt w" data-go="outros">Outros sorteios <span class="pill-n">4</span></a>
     </div>
     <div class="relo"><div class="tt"><span>Faltam para o sorteio</span><b>Sáb 26/12 · 20h</b></div><div class="cdd" data-cd="milhao" data-f="cdd"><div><b>00</b><small>dias</small></div><div><b>00</b><small>horas</small></div><div><b>00</b><small>min</small></div><div><b>00</b><small>seg</small></div></div></div>
   </section>
@@ -270,6 +270,20 @@ const soBig = ids => `<div class="sobig">${ids.map(id => { const s = S(id), n = 
   <span class="ban"><img src="${s.img}" alt="" loading="lazy"><span class="sh"></span><em class="rot">${s.rot || ""}</em><span class="ct">${n ? `${n} ${n > 1 ? "números" : "número"}` : "sem números"}</span><span class="bt"><b>${s.nome}</b><small>${s.quando}</small></span></span>
   <span class="mncd"><i>Faltam</i><span class="mcdd" data-cd="${id}">${["dias", "horas", "min", "seg"].map(u => `<span><b>00</b><small>${u}</small></span>`).join("")}</span></span>
   <span class="sob-bt"><span>${s.preco} créditos por número</span><b>Participar${seta()}</b></span></a>`; }).join("")}</div>`;
+
+T.outros = () => { const s = S("hilux"), n = ST.nums.hilux.length; return `${topo("Outros sorteios")}<div class="sc" style="padding-bottom:120px">
+  <section class="palco mlhero hxhero on">
+    <div class="bg hxbg"><img src="img/hilux.webp" alt="Hilux 0 km"></div>
+    <span class="ao"><i></i>Próximo sorteio · ${s.quando}</span>
+    <p class="pre">Você pode levar uma</p>
+    <h2 class="hx-nome">Hilux 0 km</h2>
+    <p class="pos">emplacada e de tanque cheio</p>
+    <div class="relo"><div class="tt"><span>Faltam para o sorteio</span><b>Dom 27/12 · 20h</b></div><div class="cdd" data-cd="hilux" data-f="cdd"><div><b>00</b><small>dias</small></div><div><b>00</b><small>horas</small></div><div><b>00</b><small>min</small></div><div><b>00</b><small>seg</small></div></div></div>
+    <div class="barra hx-barra"><i data-w="${s.vend}"></i></div><div class="barra-tx hx-btx"><span><b>${s.vend}%</b> dos números já saíram</span><span>corre que tá acabando</span></div>
+    <div class="ctas hx-ctas"><a class="bt o pulse" data-go="sorteio" data-id="hilux">Participar · ${s.preco} créditos</a><span class="hx-seus">${n ? `Você já tem <b>${n} números</b> na Hilux` : "Você ainda não tem números na Hilux"}</span></div>
+  </section>
+  <section class="sec"><div class="sh"><h2>Outros <em>sorteios</em></h2></div>${soBig(["cruzeiro", "10mil", "100dia"])}</section>
+  <div class="vazio-sh"></div></div>`; };
 
 T.assinar = () => `${topo("Assinatura")}<div class="sc">
   <section class="rc rc-am">${brilhos()}

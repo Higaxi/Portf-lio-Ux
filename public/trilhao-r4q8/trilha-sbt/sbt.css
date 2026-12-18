@@ -1084,9 +1084,9 @@ canvas.conf{position:absolute;inset:0;z-index:60;pointer-events:none}
 .mn.mlx .mnprov .sh h2{color:#fff}.mn.mlx .mnprov .sh h2 em{color:#FFB077}
 
 /* Home: o primeiro bloco ocupa a tela inteira e a rolagem encaixa bloco a bloco */
-.tela:has(#bh) .sc{scroll-snap-type:y proximity}
-.tela:has(#bh) .sc>section,.tela:has(#bh) .sc>.kin{scroll-snap-align:start;scroll-margin-top:8px}
-#bh{min-height:calc(var(--vh, 600px) - 20px);display:flex;flex-direction:column;justify-content:center;scroll-snap-align:start;scroll-snap-stop:always}
+.tela:has(#bh.hm) .sc{scroll-snap-type:y proximity}
+.tela:has(#bh.hm) .sc>section,.tela:has(#bh.hm) .sc>.kin{scroll-snap-align:start;scroll-margin-top:8px}
+#bh.hm{min-height:calc(var(--vh, 600px) - 20px);display:flex;flex-direction:column;justify-content:center;scroll-snap-align:start;scroll-snap-stop:always}
 .hdr .logo[data-home]{cursor:pointer;transition:transform .15s}.hdr .logo[data-home]:active{transform:scale(.94)}
 
 /* Meus Números: banner grande e contagem regressiva em cada sorteio */
@@ -1124,12 +1124,12 @@ canvas.conf{position:absolute;inset:0;z-index:60;pointer-events:none}
 .lj .hd2 b{font-size:16px}
 .mnb .ban .bt{display:flex!important;flex-direction:column;align-items:flex-start;gap:2px;text-align:left}
 /* Home: o 1º bloco cabe inteiro na primeira tela (área visível entre o topo e o check-in/rodapé) */
-#bh{min-height:0!important;height:calc(var(--vh,700px) - 150px);max-height:640px;padding:14px 16px!important;justify-content:space-evenly;gap:0}
-#bh>.ao,#bh>.pre,#bh>.odo,#bh>.pos,#bh>.sub,#bh>.ctas,#bh>.relo{margin-top:0!important;margin-bottom:0!important}
-#bh>.ao{align-self:center}
-#bh>.pre{margin-bottom:-6px!important}
-#bh>.ctas{gap:10px}
-@media (max-height:760px){#bh>.sub{font-size:12.5px;line-height:1.35}}
+#bh.hm{min-height:0!important;height:calc(var(--vh,700px) - 150px);max-height:640px;padding:14px 16px!important;justify-content:space-evenly;gap:0}
+#bh.hm>.ao,#bh.hm>.pre,#bh.hm>.odo,#bh.hm>.pos,#bh.hm>.sub,#bh.hm>.ctas,#bh.hm>.relo{margin-top:0!important;margin-bottom:0!important}
+#bh.hm>.ao{align-self:center}
+#bh.hm>.pre{margin-bottom:-6px!important}
+#bh.hm>.ctas{gap:10px}
+@media (max-height:760px){#bh.hm>.sub{font-size:12.5px;line-height:1.35}}
 /* Meus Números: contagem em caixinhas, menor que a da Home */
 .mncd{gap:10px}
 .mncd i{font-size:11px;line-height:1.1;width:44px}
@@ -1213,5 +1213,27 @@ canvas.conf{position:absolute;inset:0;z-index:60;pointer-events:none}
 .sob-bt b svg{width:16px;height:16px}
 /* Home: 1º bloco ocupa toda a área visível, com a mesma folga das laterais (10px) acima do rodapé;
    embaixo fica o espaço dos botões flutuantes (Ranking e chat) */
-#bh{height:calc(var(--vh,700px) - 102px)!important;max-height:none!important;padding:14px 16px 66px!important;margin-bottom:10px}
+#bh.hm{height:calc(var(--vh,700px) - 102px)!important;max-height:none!important;padding:14px 16px 66px!important;margin-bottom:10px}
 .nav a{white-space:nowrap;letter-spacing:-.01em}
+/* Outros sorteios: Hilux em destaque como o milhão */
+.hxhero{padding:18px 16px 22px!important}
+.hxbg{background:#0b1830!important}
+.hxbg img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 60%;filter:brightness(.8) saturate(1.1);animation:hxZoom 12s ease-in-out infinite alternate}
+@keyframes hxZoom{to{transform:scale(1.1) translateX(-10px)}}
+.hxhero>*{opacity:1!important;transform:none!important}
+.hxhero .pre{margin-top:96px!important}
+.hx-nome{font:900 46px/1 Kumbh;letter-spacing:-.03em;background:linear-gradient(180deg,#fff,#dfe8f7);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 4px 14px rgba(0,0,0,.5))}
+.hxhero .pos{margin-top:10px}
+.hx-barra{margin:16px 4px 0;background:rgba(255,255,255,.18)!important}
+.hx-btx{margin:6px 4px 0;color:rgba(255,255,255,.8)!important}.hx-btx b{color:#fff}
+.hx-ctas{margin-top:16px;display:flex;flex-direction:column;gap:8px;align-items:stretch}
+.hx-seus{font:600 12.5px Public;color:rgba(255,255,255,.8)}.hx-seus b{color:#FFE08A}
+.hxbg{inset:0!important;transform:none!important}
+.hxbg img{filter:brightness(.95) saturate(1.15);object-position:50% 45%}
+.hxbg:after{background:linear-gradient(180deg,rgba(0,26,64,.55) 0%,rgba(0,26,64,0) 22%,rgba(0,26,64,0) 38%,rgba(0,26,64,.7) 58%,rgba(0,26,64,.96) 80%)!important}
+.hxhero .pre{margin-top:150px!important}
+.hxbg img{inset:0 0 auto 0;height:58%;object-position:62% 62%;filter:brightness(1) saturate(1.1)}
+.hxbg:after{background:linear-gradient(180deg,rgba(0,26,64,.5) 0%,rgba(0,26,64,0) 16%,rgba(0,26,64,0) 36%,rgba(0,26,64,.85) 54%,#001A40 62%)!important}
+.hxhero .pre{margin-top:178px!important}
+.hxhero::before{background:linear-gradient(180deg,rgba(0,26,64,.45) 0%,rgba(0,26,64,0) 14%,rgba(0,26,64,0) 40%,rgba(0,20,50,.6) 60%,rgba(0,20,50,.9) 85%)!important}.hxbg{filter:none!important}
+.hxbg img{height:52%;object-position:62% 80%}.hxhero .pre{margin-top:205px!important}.hxhero::before{background:linear-gradient(180deg,rgba(0,26,64,.45) 0%,rgba(0,26,64,0) 14%,rgba(0,26,64,0) 38%,rgba(0,20,50,.85) 52%,rgba(0,20,50,.95) 85%)!important}
