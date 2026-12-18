@@ -7,6 +7,7 @@ const brl = n => "R$ " + n.toLocaleString("pt-BR", { minimumFractionDigits: 2, m
 
 /* ---------- ícones ---------- */
 const I = {
+  bilhete: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8a2 2 0 002-2h14a2 2 0 002 2v2a2 2 0 000 4v2a2 2 0 00-2 2H5a2 2 0 00-2-2v-2a2 2 0 000-4z"/><path d="M10 7v2M10 11v2M10 15v2"/></svg>',
   ranking: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M8 21h8M12 17v4M7 4h10v5a5 5 0 01-10 0z"/><path d="M17 6h3v1a4 4 0 01-3 4M7 6H4v1a4 4 0 003 4"/></svg>',
   seta: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>',
   volta: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg>',
@@ -378,7 +379,7 @@ T.parceiros = (p = {}) => `${topo("Parceiros")}<div class="sc">${p.falta ? `<div
   </section><div class="vazio-sh"></div></div>`;
 
 /* ---------- navegação ---------- */
-const NAV = [["home", "Início", I.casa], ["sorteios", "Sorteios", I.trevo], ["assinar", "", ""], ["shop", "Shop", I.sacola], ["social", "Social", I.social]];
+const NAV = [["home", "Início", I.casa], ["numeros", "Meus números", I.bilhete], ["assinar", "", ""], ["shop", "Shop", I.sacola], ["social", "Social", I.social]];
 function navHTML(atual) {
   return NAV.map(([id, n, ic]) => id === "assinar"
     ? `<a class="mid" data-go="assinar" aria-label="Assinar"><span>${token("nv")}</span></a>`
