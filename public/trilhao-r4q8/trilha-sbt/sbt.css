@@ -1294,3 +1294,12 @@ canvas.conf{position:absolute;inset:0;z-index:60;pointer-events:none}
 .sbtx .sbt-h .ao{bottom:-26px;top:auto}
 .sbtx .sbt-img.sbt-h{margin-bottom:4px}
 .nav .ic-sbt{display:block;width:23px;height:23px;filter:none;background:currentColor;-webkit-mask:url(img/ic-sbt.png) center/contain no-repeat;mask:url(img/ic-sbt.png) center/contain no-repeat}
+/* animação do topo do SBT */
+.sbtx .sbt-h{isolation:isolate}
+.sbtx .sbt-h img{animation:sbtZoom 9s ease-in-out infinite alternate;transform-origin:62% 45%}
+@keyframes sbtZoom{from{transform:scale(1)}to{transform:scale(1.06)}}
+.sbt-luz{position:absolute;inset:0;z-index:2;pointer-events:none;background:linear-gradient(105deg,transparent 35%,rgba(255,236,170,.0) 40%,rgba(255,236,170,.42) 50%,rgba(255,236,170,0) 60%,transparent 65%);background-size:260% 100%;mix-blend-mode:screen;animation:sbtLuz 3.6s ease-in-out infinite}
+@keyframes sbtLuz{0%{background-position:130% 0}60%,100%{background-position:-130% 0}}
+.sbt-sp{position:absolute;z-index:3;width:calc(18px*var(--s));height:calc(18px*var(--s));margin:calc(-9px*var(--s)) 0 0 calc(-9px*var(--s));pointer-events:none;background:radial-gradient(circle,#fff 0 9%,rgba(255,230,150,.9) 16%,transparent 46%),linear-gradient(90deg,transparent 46%,#fff7d6 50%,transparent 54%),linear-gradient(0deg,transparent 46%,#fff7d6 50%,transparent 54%);filter:drop-shadow(0 0 4px rgba(255,214,90,.9));opacity:0;transform:scale(.2) rotate(0);animation:sbtSp 2.8s ease-in-out infinite}
+@keyframes sbtSp{0%,100%{opacity:0;transform:scale(.2) rotate(0)}45%{opacity:1;transform:scale(1) rotate(45deg)}70%{opacity:0;transform:scale(.4) rotate(90deg)}}
+@media (prefers-reduced-motion:reduce){.sbtx .sbt-h img,.sbt-luz,.sbt-sp{animation:none}.sbt-sp{opacity:.8;transform:none}}
