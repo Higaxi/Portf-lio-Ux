@@ -276,7 +276,7 @@ const soBig = ids => `<div class="sobig">${ids.map(id => { const s = S(id), n = 
 
 T.outros = () => { const s = S("sbt"), n = ST.nums.sbt.length; return `${topo("SBT de Prêmios")}<div class="sc" style="padding-bottom:120px">
   <section class="palco mlhero hxhero sbtx on">
-    <div class="sbt-img"><img src="img/sbt-vertical.webp" alt="SBT Prêmios: seu presente pode ser R$ 300 mil nesse Natal, mais de R$ 450 mil em prêmios e até R$ 10 mil no Pião da Sorte"><span class="ao"><i></i>Próximo sorteio · ${s.quando}</span></div>
+    <div class="sbt-img sbt-h"><img src="img/sbt-banner.webp" alt="SBT Prêmios: seu presente pode ser R$ 300 mil nesse Natal, mais de R$ 450 mil em prêmios e até R$ 10 mil no Pião da Sorte"></div>
     <div class="relo"><div class="tt"><span>Faltam para o sorteio</span><b>Sáb 20/12 · 13h</b></div><div class="cdd" data-cd="sbt" data-f="cdd"><div><b>00</b><small>dias</small></div><div><b>00</b><small>horas</small></div><div><b>00</b><small>min</small></div><div><b>00</b><small>seg</small></div></div></div>
     <div class="barra hx-barra"><i data-w="${s.vend}"></i></div><div class="barra-tx hx-btx"><span><b>${s.vend}%</b> dos números já saíram</span><span>corre que tá acabando</span></div>
     <div class="ctas hx-ctas"><a class="bt o pulse" data-go="sorteio" data-id="sbt">Participar · ${s.preco} créditos</a><span class="hx-seus">${n ? `Você já tem <b>${n} números</b> no SBT de Prêmios` : "Você ainda não tem números no SBT de Prêmios"}</span></div>

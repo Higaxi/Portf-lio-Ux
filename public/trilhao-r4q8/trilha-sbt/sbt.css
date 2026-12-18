@@ -1287,3 +1287,9 @@ canvas.conf{position:absolute;inset:0;z-index:60;pointer-events:none}
 .sbtx .sbt-img{margin:0 -16px;aspect-ratio:941/1380;height:auto}
 .sbtx .sbt-img .ao{top:auto;bottom:22px}
 .sbtx .relo{margin-top:6px}
+/* arte horizontal do site: mascote + textos numa faixa só */
+.sbtx .sbt-img.sbt-h{aspect-ratio:1200/725;margin:0 -16px 34px}
+.sbtx .sbt-h img{object-fit:cover;object-position:50% 50%;animation:none}
+.sbtx .sbt-h::after{height:36px}
+.sbtx .sbt-h .ao{bottom:-26px;top:auto}
+.sbtx .sbt-img.sbt-h{margin-bottom:4px}
