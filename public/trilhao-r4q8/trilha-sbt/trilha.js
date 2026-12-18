@@ -176,7 +176,7 @@ function mapa(m) {
 function flutuantes() {
   const pr = prontos();
   return `${pr.length ? `<button class="tw-f tw-pronto" data-tr="bau" data-g="${pr[0].g}"><img src="${R}bau-fechado.svg" alt="">${pr.length === 1 ? "1 baú pronto" : pr.length + " baús"}<i></i></button>` : ""}
-    <button class="tw-f tw-ck ${E.checkin ? "feito" : ""}" data-tr="checkin" ${E.checkin ? "disabled" : ""}>${E.checkin ? ic.ok + "Check-in feito" : ic.cal + "Check-in +15 XP"}</button>`;
+    `;
 }
 function telaTrilha() {
   if (E.mundo === null) E.mundo = prog().mundo;
