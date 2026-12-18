@@ -534,3 +534,5 @@
 .rk-prs .top:nth-child(3) .rk-fi i{background:linear-gradient(180deg,#f4c29a,#c57a3e);color:#3a1a00!important}
 .rk-prs b{display:block;padding:7px 6px 9px;min-height:40px}
 .rk-prs .top{box-shadow:0 0 0 2px #F5B83D,var(--sh1)}
+.rk-prs .top:nth-child(3) .rk-fi i{background:rgba(0,26,64,.85);color:#fff!important}
+.rk-prs div:nth-child(3).top{box-shadow:var(--sh1)}

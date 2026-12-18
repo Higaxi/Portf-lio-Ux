@@ -620,8 +620,8 @@ const RK = {
   jog: { t: "créditos ganhos nos jogos", u: n => `${fmt(n)} cr`, top: [48200, 41750, 36900, 30120, 27480, 23300, 21050, 18760, 16400, 14900, 13350, 12100, 10800, 9900, 8700], eu: [2150, 61] },
 };
 const RK_PREMIOS = {
-  ass: [["1º lugar", "R$ 1.000 no Pix", "img/notas2.webp"], ["2º lugar", "R$ 500 no Pix", "img/dez-mil.webp"], ["3º lugar", "R$ 250 no Pix", "img/notas.webp"], ["4º ao 10º", "5.000 créditos", "img/bt-shop.webp"], ["11º ao 50º", "+5 números no milhão", "img/ouro2.webp"]],
-  jog: [["1º lugar", "Fone sem fio + 10.000 créditos", "img/shop/fone-bud.webp"], ["2º lugar", "8.000 créditos", "img/bt-shop.webp"], ["3º lugar", "5.000 créditos", "img/shop/cafeteira.webp"], ["4º ao 10º", "2.000 créditos", "img/jogos/raspadinha.webp"], ["11º ao 50º", "+2 números no milhão", "img/ouro2.webp"]],
+  ass: [["1º lugar", "R$ 1.000 no Pix", "img/notas2.webp"], ["2º lugar", "R$ 500 no Pix", "img/dez-mil.webp"], ["3º ao 10º", "5.000 créditos", "img/bt-shop.webp"]],
+  jog: [["1º lugar", "Fone sem fio + 10.000 créditos", "img/shop/fone-bud.webp"], ["2º lugar", "8.000 créditos", "img/shop/cafeteira.webp"], ["3º ao 10º", "2.000 créditos", "img/jogos/raspadinha.webp"]],
 };
 const RK_FOTOS = ["36730210", "36767059", "40895118", "6805156", "6805162", "6817036", "6913298", "6914471", "7579206", "7654628", "8293693", "8348628", "8348737", "8348741", "8730048"].map(f => `ganhadores/${f}.jpg`);
 let rkAba = "ass";
@@ -631,7 +631,7 @@ function telaRanking(p = {}) {
   const R = RK[rkAba], pr = RK_PREMIOS[rkAba];
   const av = (n, i) => i < 0 ? `<span class="rk-av eu"><img src="trilha/personagem-padrao.svg" alt=""></span>` : `<span class="rk-av"><img src="${RK_FOTOS[i % RK_FOTOS.length]}" alt="" loading="lazy"></span>`;
   const pod = [1, 0, 2].map(i => `<div class="rk-p p${i + 1}">${av(RK_NOMES[i], i)}<b>${RK_NOMES[i]}</b><small>${R.u(R.top[i])}</small><div class="rk-deg"><i>${i + 1}º</i><span>${pr[i][1]}</span></div></div>`).join("");
-  const lista = R.top.slice(3).map((v, k) => { const i = k + 3; return `<li><i>${i + 1}º</i>${av(RK_NOMES[i], i)}<div><b>${RK_NOMES[i]}</b><small>${R.u(v)}</small></div><em>${i < 10 ? pr[3][1] : pr[4][1]}</em></li>`; }).join("");
+  const lista = R.top.slice(3).map((v, k) => { const i = k + 3; return `<li><i>${i + 1}º</i>${av(RK_NOMES[i], i)}<div><b>${RK_NOMES[i]}</b><small>${R.u(v)}</small></div>${i < 10 ? `<em>${pr[2][1]}</em>` : ""}</li>`; }).join("");
   const [euV, euPos] = R.eu;
   return `${A.topo("Ranking")}<div class="sc">
     <section class="rk-hero"><small>Ranking semanal</small><h2>Suba no ranking e <em>ganhe prêmios</em> toda semana</h2>
